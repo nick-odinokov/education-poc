@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="referrer" content="no-referrer">
+    <title>Общий язык · Консультация</title>
+    <style>
+        *{box-sizing:border-box}body{margin:0;background:#f0f5f4;color:#133631;font:16px/1.45 system-ui,-apple-system,sans-serif}
+        :root{--green:#056249;--ink:#103a34;--muted:#536d69;--line:#d9e5e1;--mint:#e1f6ec}
+        button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}button{background:white;border:1px solid #ccddd7;border-radius:13px;min-height:44px;padding:10px 16px;font-weight:600;transition:.15s}
+        button:hover:not(:disabled){background:#eefaf5;border-color:#4e9a81}button:disabled{cursor:default;opacity:.52}
+        button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #1b90cb;outline-offset:2px}
+        button.primary{background:var(--green);color:white;border-color:transparent}button.primary:hover:not(:disabled){background:#08493d}
+        header,main{max-width:1280px;margin:auto;padding:0 28px}header,.row,.title,.tag,.brand,form,.status{display:flex;align-items:center;gap:12px}
+        header{min-height:92px;justify-content:space-between;flex-wrap:wrap;padding-top:14px;padding-bottom:14px}
+        .brand{font-weight:750;font-size:21px;letter-spacing:-.6px}.brand svg{width:41px;height:41px}
+        .row{flex-wrap:wrap}.right{margin-left:auto}.title{justify-content:space-between;flex-wrap:wrap;margin-bottom:15px}
+        h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,4vw,46px);line-height:1.15;letter-spacing:-1.5px;font-weight:680}h2{font-size:22px;letter-spacing:-.6px}h3{font-size:17px}
+        small,.note{color:var(--muted);font-size:14px}.tag,.status{font-size:14px;font-weight:600;color:var(--green);gap:7px}.tag{background:var(--mint);border-radius:100px;padding:6px 12px}.status:before{content:'';width:9px;height:9px;border-radius:50%;background:#18a676}.status.off{color:var(--muted)}.off:before{background:#9aadab}
+        .grid{display:grid;grid-template-columns:minmax(0,1.48fr) minmax(330px,1fr);gap:22px;align-items:start}
+        .panel{border:1px solid var(--line);border-radius:24px;background:white;padding:24px;box-shadow:0 6px 26px #15443c05;min-width:0}
+        #log{height:clamp(235px,42vh,545px);overflow:auto;border-block:1px solid var(--line);padding:18px 2px;scrollbar-width:thin}
+        .empty{height:100%;display:grid;place-content:center;text-align:center;gap:10px;max-width:340px;margin:auto}.empty svg{justify-self:center;width:42px;height:42px;color:var(--green)}
+        .msg{padding:12px 16px;border-radius:16px 16px 16px 3px;width:fit-content;max-width:88%;margin-bottom:12px;background:#eef3f5;overflow-wrap:anywhere}
+        .mine{margin-left:auto;background:var(--mint);border-radius:16px 16px 3px 16px}.msg b{display:block;font-size:12px;font-weight:650;color:var(--muted);margin-bottom:5px}.msg small{display:block;margin-top:5px}
+        #live:not(:empty),#hint:not(:empty){background:#fff5d9;color:#6b4a0e;padding:10px 14px;border-radius:11px;margin-top:12px;overflow-wrap:anywhere}
+        input[type=text],select{padding:12px;border:1px solid #c8dcd6;border-radius:12px;min-width:0;width:100%;background:white}form{margin-top:12px}form button{flex-shrink:0}
+        #samples{margin-top:14px}#side{display:grid;gap:16px}.option{text-align:left;display:flex;align-items:center;gap:12px;width:100%;padding:12px}.option small{display:block;font-weight:450}
+        .plastic{display:block;width:72px;height:46px;flex:none;border-radius:7px;position:relative;overflow:hidden;background:linear-gradient(120deg,#084b42,#159672)}
+        .plastic:before{content:'';position:absolute;inset:-35% -16% 10% 44%;border:1px solid #b4ffe5;border-radius:48%;transform:rotate(36deg);box-shadow:0 0 0 6px #c1f9d84d,0 0 0 13px #c1f9d845,0 0 0 20px #c1f9d835}
+        .plastic:after{content:'';position:absolute;left:13%;top:38%;width:17%;height:21%;background:linear-gradient(120deg,#fff1bd,#dcb875);border-radius:18%}.blue{background:linear-gradient(140deg,#0d334c,#467da0)}
+        .hero{width:min(100%,300px);height:auto;aspect-ratio:1.6;box-shadow:0 14px 24px #0934321a;border-radius:17px;color:white;padding:18px;margin:0 auto 8px}.hero b{position:absolute;bottom:16px;left:18px}
+        .terms{display:grid;gap:10px;padding:14px 0;border-block:1px solid var(--line)}.terms div{display:flex;justify-content:space-between;gap:12px}.terms b{text-align:right}
+        .ok{color:var(--green);background:var(--mint);padding:12px;border-radius:13px}label{display:flex;gap:10px;align-items:center}input[type=checkbox]{width:21px;height:21px;accent-color:var(--green)}
+        #mic{width:100%;margin-top:15px;display:flex;justify-content:center;align-items:center;gap:12px;padding:15px}#mic.on{background:#a92d37;color:white}#mic svg{width:24px;height:24px}
+        #micnote{margin-top:6px;text-align:center}.foot{margin:18px 0 30px;color:var(--muted);font-size:13px;text-align:center}
+        .welcome{max-width:670px;margin:4vh auto;background:white;border:1px solid var(--line);padding:clamp(20px,5vw,48px);border-radius:28px}.welcome p{margin:10px 0 24px}
+        .lang{width:100%;padding:15px 18px;font-size:18px;text-align:left;margin:5px 0;display:flex;align-items:center;justify-content:space-between}.lang small{font-size:13px;font-weight:500}
+        [hidden]{display:none!important}@media(max-width:850px){main,header{padding-inline:14px}.grid{grid-template-columns:1fr;gap:14px}.panel{padding:17px}.brand{font-size:18px}.brand svg{width:33px}.row{gap:8px}header{min-height:70px}#log{height:32vh}form{gap:6px}button{padding-inline:11px}.client .grid.hasOffer #side{order:-1}.hero{max-width:196px}.client .grid.hasOffer #side{gap:11px}.client .grid.hasOffer .hero{display:flex;max-width:100%;height:78px;aspect-ratio:auto}.client .grid.hasOffer .hero:after{display:none}}
+    </style>
+</head>
+<body>
+<header>
+    <div class="brand"><svg viewBox="0 0 44 44" aria-hidden="true"><path fill="#06644d" d="M2 12Q2 4 10 4H27Q35 4 35 12V21Q35 29 26 29H16L6 37V28Q2 26 2 20Z"/><path fill="#76dcad" d="M16 21Q16 14 23 14H35Q42 14 42 21V28Q42 34 38 35V41L30 35H23Q16 35 16 28Z"/><path stroke="#073f35" stroke-width="2.5" stroke-linecap="round" d="M23 24h12m-12 5h7"/></svg><span id="brand">Общий язык</span></div>
+    <div class="row"><span id="status" class="status off"></span><button id="open" class="primary" hidden>Открыть экран клиента ↗</button><button id="end" hidden>Завершить визит</button></div>
+</header>
+<main>
+    <section id="welcome" class="welcome" hidden></section>
+    <div id="grid" class="grid" hidden>
+        <section class="panel">
+            <div class="title"><h2 id="heading"></h2><span id="badge" class="tag"></span></div>
+            <div id="log" role="log" aria-live="polite"></div>
+            <div id="live" role="status"></div>
+            <div id="voice" hidden><button id="mic" class="primary"></button><div id="micnote" class="note" aria-live="polite"></div></div>
+            <select id="samples"></select>
+            <form id="send"><input type="text" id="entry" autocomplete="off" maxlength="360" required><button class="primary" id="sendbutton"></button></form>
+            <div id="hint" role="status"></div>
+        </section>
+        <aside id="side" class="panel"></aside>
+    </div>
+    <div class="foot" id="foot"></div>
+</main>
+<script>
+    'use strict';
+    const el=id=>document.getElementById(id);
+    const escapeText=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+    const url=new URL(location.href),client=url.searchParams.has('client');
+    const enru=(en,ru)=>client?en:ru;
+    const labels=[['Instant card','Моментальная карта'],['Personalized card','Именная карта']];
+    const timing=[['Today','Сегодня'],['3 business days','3 рабочих дня']];
+    const examples=[
+        ["I would like a debit card.","Хочу заказать дебетовую карту."],
+        ["I need a card today.","Мне нужна карта сегодня."],
+        ["I would like a personalized card.","Мне нужна именная карта."],
+        ["Can I change my choice?","Можно изменить мой выбор?"],
+        ["How much does it cost?","Сколько это стоит?"],
+        ["When can I pick it up?","Когда я смогу её получить?"],
+        ["What documents do I need?","Какие документы мне нужны?"],
+        ["I prefer to type.","Я предпочитаю писать."],
+        ["Thank you!","Спасибо!"]
+    ];
+    const replies=[
+        ["Hello! How can I help you?","Здравствуйте! Чем могу помочь?"],
+        ["Would you like an instant card or a personalized card?","Вам нужна моментальная или именная карта?"],
+        ["You can pick up an instant card today.","Моментальную карту можно получить сегодня."],
+        ["A personalized card takes three business days.","Именная карта будет готова через три рабочих дня."],
+        ["There is no issue fee. Please show your passport.","Выпуск бесплатный. Покажите, пожалуйста, паспорт."],
+        ["Please review the terms on your screen.","Проверьте условия на вашем экране."],
+        ["Could you please rephrase that?","Пожалуйста, уточните ваш запрос."],
+        ["Is there anything else I can help you with?","Чем ещё могу помочь?"]
+    ];
+    function normalize(t){return t.toLowerCase().replace(/[’']/g,'').replace(/[.,!?;:]/g,' ').replace(/\s+/g,' ').trim()}
+    function known(t,english){
+        const x=normalize(t), i=english?0:1;
+        const pair=[...examples,...replies,['Hello','Здравствуйте'],['Hi','Привет'],['Yes','Да'],['No','Нет'],['Thanks','Спасибо'],['Please wait','Подождите, пожалуйста']].find(p=>normalize(p[i])===x);
+        if(pair)return pair[1-i];
+        if(!english)return '';
+        const s=x.replace(/^(?:(?:hello|hi|good morning|good afternoon|please) )+/,'').replace(/ please$/,'');
+        if(/\b(?:not|never|no|dont|cant|without|but|except|wrong|instead)\b/.test(s))return '';
+        const req=s.match(/^(?:(i want|i need|i would like|id like|can i|could i|may i)(?: to)? )?(?:(?:get|order|have|request|open|apply for) )?(?:(?:a|an|the|new) )*(?:(instant|personali[sz]ed|named|physical) )?(?:(debit|bank|credit) )?card( with my name on it| with my name)?( today)?$/);
+        if(req){
+            const type=req[4]?'именную ':({instant:'моментальную ',personalized:'именную ',personalised:'именную ',named:'именную ',physical:'физическую '})[req[2]]||'';
+            const product=({debit:'дебетовую ',bank:'банковскую ',credit:'кредитную '})[req[3]]||'';
+            const q=/^(can|could|may)/.test(req[1]||'');
+            return (q?'Могу ли я получить ':'Хочу получить ')+type+product+'карту'+(req[5]?' сегодня':'')+(q?'?':'.');
+        }
+        if(/^(how much is (it|the card|a card)|what is the fee|is it free)$/.test(s))return 'Сколько стоит выпуск карты?';
+        if(/^(how long (does|will) it take|when will (it|my card) be ready)$/.test(s))return 'Сколько времени займёт выпуск карты?';
+        if(/^(do i need (a |my )?passport|what documents are required)$/.test(s))return 'Какие документы нужно предъявить?';
+        return '';
+    }
+    let translator;
+    async function translate(t){
+        const fast=known(t,client);if(fast)return fast;
+        if(!window.Translator)return '';
+        try{
+            const opt={sourceLanguage:enru('en','ru'),targetLanguage:enru('ru','en')};
+            if(!translator){
+                const state=await Translator.availability(opt);
+                if(state==='unavailable'||(state!=='available'&&!navigator.userActivation?.isActive))return '';
+                translator=await Translator.create(opt);
+            }
+            return (await translator.translate(t)).trim();
+        }catch{return ''}
+    }
+    const prefix='oy-v1-',sid='oy-employee-v1';
+    let id=client?url.searchParams.get('client'):sessionStorage.getItem(sid);
+    let channel,revision='',shownLog='',previewTimer;
+    const read=()=>{try{return JSON.parse(localStorage.getItem(prefix+id))}catch{return null}};
+    function bind(){
+        channel?.close();channel=null;
+        if('BroadcastChannel' in window){
+            channel=new BroadcastChannel(prefix+id);
+            channel.onmessage=({data})=>{if(!client && data.type==='speech' && !read()?.done)preview(data.text);if(data.type==='refresh')render()};
+        }
+    }
+    function start(){
+        if(id&&!client)localStorage.removeItem(prefix+id);
+        id=crypto.randomUUID();sessionStorage.setItem(sid,id);
+        localStorage.setItem(prefix+id,JSON.stringify({language:'',offer:null,approved:false,doc:false,done:false,log:[],changes:false}));
+        bind();revision='';shownLog='';el('entry').value='';hint('');preview('');render();
+    }
+    function update(fn){
+        const v=read();if(!v||v.done)return false;
+        if(fn(v)===false)return false;
+        v.log=v.log.slice(-150);
+        localStorage.setItem(prefix+id,JSON.stringify(v));
+        channel?.postMessage({type:'refresh'});render();return true;
+    }
+    function hint(text){el('hint').textContent=text}
+    function preview(t){
+        clearTimeout(previewTimer);
+        el('live').textContent=t?(client?'Listening… '+t:'Черновик · '+(known(t,true)||t)):'';
+        if(t)previewTimer=setTimeout(()=>{el('live').textContent=''},10000)
+    }
+    let speechDelay,speechSerial=0;
+    function draft(t){
+        preview(t);
+        const serial=++speechSerial;
+        clearTimeout(speechDelay);
+        channel?.postMessage({type:'speech',text:t});
+        if(t && !known(t,true) && window.Translator) speechDelay=setTimeout(async()=>{
+            const ru=await translate(t);
+            if(ru && serial===speechSerial && active)channel?.postMessage({type:'speech',text:ru});
+        },420);
+    }
+    async function send(input){
+        const t=input.trim().slice(0,360);
+        if(!t)return;
+        const room=id, key=crypto.randomUUID(),fast=known(t,client);
+        const message={key,from:client?'c':'e',text:t,translation:fast,pending:!fast};
+        if(!update(v=>{if(!v.language)return false;v.log.push(message)}))return;
+        hint('');
+        if(fast)return;
+        const result=await Promise.race([translate(t),new Promise(r=>setTimeout(()=>r(''),15000))]);
+        if(room!==id)return;
+        update(v=>{const m=v.log.find(x=>x.key===key);if(!m)return false;m.translation=result;m.pending=false});
+        if(!result)hint(enru('Translation unavailable. Please choose a sample phrase or rephrase.','Перевод недоступен. Используйте готовую фразу или уточните запрос.'));
+    }
+    function action(a){
+        if(a==='start'){start();return}
+        update(v=>{
+            if(a==='english' && client && !v.language){v.language='en';return}
+            if(!v.language)return false;
+            if(!client && (a==='0'||a==='1')){
+                v.offer=Number(a);v.changes=false;v.approved=false;v.doc=false;return;
+            }
+            if(v.offer===null)return false;
+            if(a==='accept' && client){v.approved=true;return}
+            if(a==='change' && client){v.offer=null;v.approved=false;v.doc=false;v.changes=true;return}
+            if(a==='doc' && !client){v.doc=!v.doc;return}
+            if(a==='complete' && !client && v.approved && v.doc){v.done=true;return}
+            return false;
+        })
+    }
+    const bubble='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 4h14a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H9l-6 4v-5a3 3 0 0 1-1-2V7a3 3 0 0 1 3-3Z"/><path d="M7 9h10M7 13h6"/></svg>';
+    const button=(a,t,css='',disabled=false)=>'<button class="'+css+'" data-action="'+a+'" '+(disabled?'disabled':'')+'>'+t+'</button>';
+    const card=(k,large=false)=>'<span class="plastic '+(k?'blue ':'')+(large?'hero':'')+'">'+(large?'<b>'+enru(...labels[k])+'</b>':'')+'</span>';
+    function side(v){
+        const k=v.offer;
+        if(!v.language)return '<h2>Начало консультации</h2><p>Откройте экран клиента и предложите выбрать язык.</p><div class="note">Для примера доступен English. Клиент может говорить, печатать или выбирать готовые фразы.</div>';
+        if(k===null && client)return '<h2>How can we help?</h2><p>'+(v.changes?'The advisor received your request. You can tell them what you would like to change.':'Tap the microphone or type a message. Your advisor will see a Russian translation.')+'</p><div class="ok">You can try “I would like a debit card.”</div><p class="note">Your offer will appear here. You decide whether to accept the terms.</p>';
+        if(k===null)return '<h2>Предложение клиенту</h2>'+(v.changes?'<p class="ok">Клиент просит изменить условия. Уточните пожелания.</p>':'')+'<p class="note">Уточните запрос и выберите вариант. Клиент увидит условия на своём экране.</p>'+[0,1].map(n=>button(n,card(n)+'<span>'+labels[n][1]+'<small>'+timing[n][1]+' · 0 ₽</small></span>','option')).join('')+'<small>Сценарий консультации · дебетовая карта</small>';
+        let html='<div class="title"><h2>'+enru('Your offer','Условия предложения')+'</h2></div>'+card(k,true)+'<div class="terms"><div>'+enru('Issue fee','Выпуск')+'<b>0 ₽</b></div><div>'+enru('Ready','Получение')+'<b>'+enru(...timing[k])+'</b></div><div>'+enru('Document','Документ')+'<b>'+enru('Passport','Паспорт')+'</b></div></div>';
+        if(v.done)return html+'<div class="ok">'+enru('Your request is confirmed.','Клиент подтвердил условия. Оформление завершено.')+'</div><small>'+enru('Practice session. No application was sent.','Учебный сценарий. Заявка не отправляется.')+'</small>'+(client?'':button('start','Новый визит','primary'));
+        if(client)return html+(v.approved?'<div class="ok">Terms accepted. Waiting for your advisor to finish.</div>':button('accept','Accept terms','primary'))+button('change','Request changes');
+        return html+'<div class="'+(v.approved?'ok':'note')+'">'+(v.approved?'Клиент принял условия':'Ожидаем согласия клиента')+'</div><label><input type="checkbox" data-action="doc" '+(v.doc?'checked':'')+'>Документ проверен</label>'+button('complete','Завершить оформление','primary',!v.doc||!v.approved)+button(1-k,'Предложить другой вариант');
+    }
+    function render(){
+        const v=read(),ready=!!v?.language,done=!!v?.done;
+        if(client&&(!v||done))stopVoice();
+        el('open').hidden=client;el('end').hidden=client||!ready||done;
+        el('status').className='status'+(ready?'':' off');
+        el('status').textContent=!v?enru('Visit ended','Визит завершён'):done?enru('Finished','Визит завершён'):ready?enru('English','Язык выбран · EN'):enru('Welcome','Выбор языка');
+        const intro=!v||client&&!ready;
+        el('welcome').hidden=!intro;el('grid').hidden=intro;
+        if(intro){
+            el('log').replaceChildren();el('side').replaceChildren();el('entry').value='';revision=shownLog='';
+            el('welcome').innerHTML=!v?'<h2>'+enru('This visit has ended.','Визит завершён')+'</h2><p>'+enru('Please ask your advisor to start a new visit.','Можно начать новую консультацию.')+'</p>'+(client?'':button('start','Начать визит','primary')):
+                '<h1>Choose your language</h1><p class="note">Select English to start this practice session.</p>'+button('english','English <span>→</span>','lang primary')+['中文','O‘zbekcha','Тоҷикӣ','العربية'].map(t=>button('',t+' <small>Coming soon</small>','lang',true)).join('');
+            return;
+        }
+        const next=JSON.stringify([v.language,v.offer,v.approved,v.doc,v.done,v.changes]);
+        if(revision!==next){
+            el('side').innerHTML=side(v);revision=next;
+            el('grid').classList.toggle('hasOffer',v.offer!==null);
+            el('badge').textContent=done?enru('Finished','Завершено'):'EN ⇄ RU';
+            el('entry').disabled=el('sendbutton').disabled=el('samples').disabled=!ready||done;
+            el('voice').hidden=!client||done;
+            if(done){hint('');preview('');el('entry').value=''}
+        }
+        const current=JSON.stringify(v.log);
+        if(current!==shownLog){
+            const log=el('log');
+            const bottom=log.scrollHeight-log.scrollTop-log.clientHeight<65||!shownLog||shownLog==='[]';
+            shownLog=current;
+            log.innerHTML=v.log.map(m=>{
+                const own=m.from===(client?'c':'e');
+                const waiting=m.pending?enru('Translating…','Переводим…'):enru('Translation unavailable','Перевод недоступен');
+                const text=own?m.text:(m.translation||waiting);
+                const second=own?(m.pending||!m.translation?waiting:''):m.text;
+                return '<div class="msg '+(own?'mine':'')+'"><b>'+(own?enru('You','Вы'):enru('Advisor','Клиент'))+'</b>'+escapeText(text)+(second?'<small>'+escapeText(second)+'</small>':'')+'</div>';
+            }).join('')||'<div class="empty">'+bubble+'<h3>'+enru('Start a conversation',ready?'Начните разговор':'Ожидаем клиента')+'</h3><p class="note">'+enru('Speak, type a message or use a sample phrase.',ready?'Напишите приветствие или выберите готовую фразу.':'Здесь появятся реплики клиента и перевод на русский язык.')+'</p></div>';
+            if(bottom)log.scrollTop=log.scrollHeight;
+        }
+    }
+    let active=false,stream=null,recognizer=null,retryTimer,turn=0,failures=0;
+    const micIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3"/></svg>';
+    function micStatus(msg){
+        el('mic').setAttribute('aria-pressed',String(active));
+        el('mic').className=active?'on':'primary';
+        el('mic').innerHTML=micIcon+(active?'Turn off microphone':'Turn on microphone');
+        el('micnote').textContent=msg||(active?'Listening until you turn it off.':'Microphone off. Tap once to start.');
+    }
+    function stopVoice(msg='',finish=false){
+        active=false;turn++;clearTimeout(retryTimer);
+        const rec=recognizer;recognizer=null;
+        if(rec){
+            rec.onend=rec.onerror=null;
+            if(!finish)rec.onresult=null;
+            try{if(finish)rec.stop();else rec.abort()}catch{}
+        }
+        stream?.getTracks().forEach(t=>t.stop());stream=null;
+        if(client){draft('');micStatus(msg)}
+    }
+    async function startVoice(){
+        const Voice=window.SpeechRecognition||window.webkitSpeechRecognition;
+        if(!window.isSecureContext||!navigator.mediaDevices?.getUserMedia||!Voice){
+            micStatus('Use Chrome over HTTPS for speech, or type a message.');return;
+        }
+        active=true;const n=++turn;failures=0;micStatus('Allow microphone access to continue.');
+        try{
+            const audio=await navigator.mediaDevices.getUserMedia({audio:true});
+            if(!active||n!==turn){audio.getTracks().forEach(t=>t.stop());return}
+            stream=audio;
+            audio.getAudioTracks()[0].onended=()=>{if(n===turn)stopVoice('Microphone disconnected. Reconnect and try again.')};
+        }catch{if(n===turn)stopVoice('Microphone unavailable. Check permissions or type a message.');return}
+        function listen(){
+            if(!active||n!==turn)return;
+            let rec;
+            function retry(){
+                if(!active||n!==turn)return;
+                clearTimeout(retryTimer);
+                retryTimer=setTimeout(listen,Math.min(8000,300*Math.pow(2,Math.min(5,failures))));
+            }
+            try{
+                rec=new Voice();recognizer=rec;rec.lang='en-US';rec.continuous=true;rec.interimResults=true;
+                rec.onstart=()=>{if(n===turn)micStatus()};
+                rec.onresult=e=>{
+                    if(n!==turn && (active||n+1!==turn))return;
+                    failures=0;let interim='';
+                    for(let j=e.resultIndex;j<e.results.length;j++){
+                        const r=e.results[j],t=r[0].transcript.trim();
+                        if(r.isFinal){if(t)send(t)}else interim+=t+' ';
+                    }
+                    if(n===turn)draft(interim.trim());
+                };
+                rec.onerror=e=>{
+                    if(n!==turn)return;
+                    if(['not-allowed','service-not-allowed','audio-capture','language-not-supported'].includes(e.error)){
+                        stopVoice('Speech unavailable. Check browser permissions or use the keyboard.');return;
+                    }
+                    if(e.error!=='no-speech'){failures++;micStatus('Speech service unavailable. Retrying while the microphone is on.')}
+                };
+                rec.onend=()=>{if(n===turn && recognizer===rec){recognizer=null;draft('');retry()}};
+                rec.start();
+            }catch{failures++;micStatus('Retrying speech recognition. You can still type.');retry()}
+        }
+        listen();
+    }
+    document.documentElement.lang=enru('en','ru');document.body.classList.toggle('client',client);
+    document.title=enru('Your consultation','Общий язык · Сотрудник');
+    el('brand').textContent=enru('Common Language','Общий язык');
+    el('heading').textContent=enru('Conversation','Диалог с клиентом');
+    el('foot').textContent=enru('Practice only. Do not enter personal data. Speech may be processed by your browser provider.','Учебный прототип. Используйте вымышленные данные. Речь может обрабатываться поставщиком браузера.');
+    if(location.protocol==='file:')el('foot').textContent=enru('To sync both tabs, open the deployed HTTPS link.','Для синхронизации вкладок и микрофона откройте сайт по HTTPS или через localhost.');
+    el('entry').placeholder=enru('Type in English','Напишите по-русски');
+    el('entry').setAttribute('aria-label',el('entry').placeholder);
+    el('sendbutton').textContent=enru('Send','Отправить');
+    const presets=client?examples:replies;
+    el('samples').setAttribute('aria-label',enru('Sample phrases','Готовые фразы'));
+    el('samples').innerHTML='<option value="">'+enru('Sample phrases · select to send','Готовые фразы · выберите для отправки')+'</option>'+presets.map((p,i)=>'<option value="'+i+'">'+escapeText(enru(...p))+'</option>').join('');
+    el('samples').onchange=e=>{const i=e.target.value;if(i!=='')send(enru(...presets[i]));e.target.value=''};
+    el('send').onsubmit=e=>{e.preventDefault();send(el('entry').value);el('entry').value=''};
+    el('mic').onclick=()=>active?stopVoice('',true):startVoice();
+    el('open').onclick=()=>{
+        if(!read()||read().done)start();
+        const target=new URL(location.href);
+        target.search='';target.hash='';target.searchParams.set('client',id);
+        hint('');
+        if(!window.open(target.href,'oyClient'+id.replaceAll('-','')))hint('Разрешите всплывающие окна и повторите попытку.');
+    };
+    el('end').onclick=()=>{if(confirm('Завершить визит и очистить диалог?'))start()};
+    document.addEventListener('click',e=>{const btn=e.target.closest('button[data-action]');if(btn&&!btn.disabled)action(btn.dataset.action)});
+    el('side').onchange=e=>{if(e.target.dataset.action==='doc')action('doc')};
+    window.addEventListener('storage',e=>{if(e.key===prefix+id||e.key===null)render()});
+    window.addEventListener('pagehide',()=>{if(client)stopVoice()});
+    window.addEventListener('pageshow',()=>render());
+    if(client){bind();micStatus();render()}else if(!read()||read().done){start()}else{bind();render()}
+</script>
+</body>
+</html>
