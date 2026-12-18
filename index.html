@@ -115,6 +115,26 @@
         @media(min-width:851px) and (max-height:800px){.product{min-height:84px}.art{top:13px;max-width:125px}}
         @media(max-width:540px){.product{min-height:76px}.art{top:21px;right:3%;width:30%}}
         .product:has(.named) .art{filter:hue-rotate(48deg) drop-shadow(-4px 5px 5px #00364430)}
+        .client .hero b{right:14px;line-height:1.2;text-shadow:0 1px 3px #003d34}
+        .client .lang small{font-weight:500;font-size:12px;text-align:right}
+        .client .terms div{flex-wrap:wrap}
+        .client .terms b{margin-left:auto}
+        .client #mic.on{background:#ae303c}
+        .client #mic.on + #micnote{color:#982838;font-weight:650}
+        .client #samples{min-width:0;max-width:100%}
+        .client .panel{min-width:0}
+        .client .tag{white-space:nowrap}
+        @media(max-width:850px){.client .grid{grid-template-columns:minmax(0,1fr)}.client .grid.hasOffer .hero b{bottom:15px}}
+        @media(max-width:480px){.client .status{position:static}.client .row{width:auto}.client header{min-height:59px}.client .lang{padding:12px}.client .welcome{margin:12px auto;padding:18px}.client .lang small{max-width:110px}.client #sendbutton{padding-inline:12px}.client .brand{font-size:17px}.client #entry{font-size:15px}.client .panel{padding:14px}}
+        .client .welcome{max-width:646px;margin:clamp(15px,7vh,86px) auto;box-shadow:0 12px 36px #15443c08}
+        .welcome h1 span{display:block}.welcome h1 span+span{color:var(--muted);font-size:.65em;line-height:1.3;letter-spacing:-.7px;margin:6px 0 28px;font-weight:550}
+        .choices{display:grid;gap:12px}.choices .lang{font-weight:650;padding:18px 21px;font-size:20px;margin:0;min-height:64px}
+        .choices svg{flex-shrink:0}.inactive{margin:26px 0 10px;font-size:13px;color:var(--muted);font-weight:500}
+        .others{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+        .others .lang{margin:0;padding:10px 1px;font-size:15px;justify-content:center;background:#f3f6f6;color:#61716e;opacity:.8}
+        .client .brand{min-width:0}.client header>.row:has(.status[hidden]){display:none}
+        @media(max-width:540px){.client .brand{font-size:16px}.brand svg{width:32px;height:32px;flex-shrink:0}.others{gap:5px}.others .lang{font-size:13px}.inactive{font-size:12px}.client .welcome{margin:20px auto}.choices .lang{min-height:56px;font-size:18px}}
+        @media(max-width:370px){.client .brand{font-size:15px;gap:8px}.client .row{max-width:37%}body:not(.client) .brand{font-size:17px;gap:7px}body:not(.client) .status{font-size:11px;gap:4px}}
     </style>
 </head>
 <body>
@@ -143,69 +163,285 @@
     const el=id=>document.getElementById(id);
     const escapeText=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
     const url=new URL(location.href),client=url.searchParams.has('client');
-    const enru=(en,ru)=>client?en:ru;
-    const labels=[['Instant card','Моментальная карта'],['Personalized card','Именная карта']];
-    const timing=[['Today','Сегодня'],['3 business days','3 рабочих дня']];
-    const examples=[
-        ["I would like a debit card.","Хочу заказать дебетовую карту."],
-        ["I need a card today.","Мне нужна карта сегодня."],
-        ["I would like a personalized card.","Мне нужна именная карта."],
-        ["Can I change my choice?","Можно изменить мой выбор?"],
-        ["How much does it cost?","Сколько это стоит?"],
-        ["When can I pick it up?","Когда я смогу её получить?"],
-        ["What documents do I need?","Какие документы мне нужны?"],
-        ["I prefer to type.","Я предпочитаю писать."],
-        ["Thank you!","Спасибо!"],
-        ['No, thank you.','Нет, спасибо.'],
-        ['I have one more question.','У меня есть ещё один вопрос.']
-    ];
-    const replies=[
-        ['Hello! Welcome.','Здравствуйте! Рады вас видеть.'],
-        ['What brings you in today?', 'С каким вопросом вы сегодня пришли?'],
-        ["Hello! How can I help you?","Здравствуйте! Чем могу помочь?"],
-        ["Would you like an instant card or a personalized card?","Вам нужна моментальная или именная карта?"],
-        ["You can pick up an instant card today.","Моментальную карту можно получить сегодня."],
-        ["A personalized card takes three business days.","Именная карта будет готова через три рабочих дня."],
-        ["There is no issue fee. Please show your passport.","Выпуск бесплатный. Покажите, пожалуйста, паспорт."],
-        ["Please review the terms on your screen.","Проверьте условия на вашем экране."],
-        ["Could you please rephrase that?","Пожалуйста, уточните ваш запрос."],
-        ["Is there anything else I can help you with?","Чем ещё могу помочь?"]
-    ];
-    function normalize(t){return t.toLowerCase().replace(/[’']/g,'').replace(/[.,!?;:]/g,' ').replace(/\s+/g,' ').trim()}
-    function known(t,english){
-        const x=normalize(t), i=english?0:1;
-        const pair=[...examples,...replies,...Object.values(lines),['Hello','Здравствуйте'],['Hi','Привет'],['Yes','Да'],['No','Нет'],['Thanks','Спасибо'],['Please wait','Подождите, пожалуйста']].find(p=>normalize(p[i])===x);
-        if(pair)return pair[1-i];
-        if(!english)return '';
-        const s=x.replace(/^(?:(?:hello|hi|good morning|good afternoon|please) )+/,'').replace(/ please$/,'');
-        if(/\b(?:not|never|no|dont|cant|without|but|except|wrong|instead)\b/.test(s))return '';
-        const req=s.match(/^(?:(i want|i need|i would like|id like|can i|could i|may i)(?: to)? )?(?:(?:get|order|have|request|open|apply for) )?(?:(?:a|an|the|new) )*(?:(instant|personali[sz]ed|named|physical) )?(?:(debit|bank|credit) )?card( with my name on it| with my name)?( today)?$/);
-        if(req){
-            const type=req[4]?'именную ':({instant:'моментальную ',personalized:'именную ',personalised:'именную ',named:'именную ',physical:'физическую '})[req[2]]||'';
-            const product=({debit:'дебетовую ',bank:'банковскую ',credit:'кредитную '})[req[3]]||'';
-            const q=/^(can|could|may)/.test(req[1]||'');
-            return (q?'Могу ли я получить ':'Хочу получить ')+type+product+'карту'+(req[5]?' сегодня':'')+(q?'?':'.');
-        }
-        if(/^(how much is (it|the card|a card)|what is the fee|is it free)$/.test(s))return 'Сколько стоит выпуск карты?';
-        if(/^(how long (does|will) it take|when will (it|my card) be ready)$/.test(s))return 'Сколько времени займёт выпуск карты?';
-        if(/^(do i need (a |my )?passport|what documents are required)$/.test(s))return 'Какие документы нужно предъявить?';
-        return '';
+    const letters={а:'a',б:'b',в:'v',г:'g',д:'d',е:'e',ё:'yo',ж:'j',з:'z',и:'i',й:'y',к:'k',л:'l',м:'m',н:'n',о:'o',п:'p',р:'r',с:'s',т:'t',у:'u',ф:'f',х:'x',ц:'ts',ч:'ch',ш:'sh',ъ:'',ь:'',э:'e',ю:'yu',я:'ya',қ:'q',ў:'o',ғ:'g',ҳ:'h'};
+    function normalize(t,uz=false){
+        let s=t.normalize('NFC').toLowerCase().replace(/[ʻʼ‘’'´‛\u0060ʹ]/gu,'').replace(/[.,!?;:…“”«»"]/g,' ').replace(/\s+/g,' ').trim();
+        if(uz)s=s.replace(/(^| )е/g,'$1ye').replace(/[а-яёқўғҳ]/g,c=>letters[c]??c);
+        else s=s.replace(/ё/g,'е');
+        return s;
     }
-    let translator;
+    const uzPack=(()=>{
+        const labels=[['Darhol beriladigan karta','Моментальная карта'],['Ism yozilgan karta','Именная карта']];
+        const timing=[['Bugun','Сегодня'],['3 ish kunida','3 рабочих дня']];
+        const examples=[
+            ['Men debet karta olmoqchiman.','Хочу получить дебетовую карту.'],
+            ['Menga bugun karta kerak.','Мне нужна карта сегодня.'],
+            ['Menga ismim yozilgan karta kerak.','Мне нужна именная карта.'],
+            ['Kartani bugun olsam bo‘ladimi?','Можно получить карту сегодня?'],
+            ['Boshqa kartani tanlasam bo‘ladimi?','Можно выбрать другую карту?'],
+            ['Karta chiqarish qancha turadi?','Сколько стоит выпуск карты?'],
+            ['Kartani qachon olsam bo‘ladi?','Когда можно получить карту?'],
+            ['Qanday hujjatlar kerak?','Какие документы нужны?'],
+            ['Menga yozish qulayroq.','Мне удобнее писать.'],
+            ['Menga kredit karta kerak emas.','Мне не нужна кредитная карта.'],
+            ['Ha, roziman.','Да, я согласен.'],
+            ['Yo‘q, rahmat.','Нет, спасибо.'],
+            ['Yana bir savolim bor.','У меня есть ещё один вопрос.'],
+            ['Rahmat!','Спасибо!']
+        ];
+        const replies=[
+            ['Assalomu alaykum! Xush kelibsiz.','Здравствуйте! Рады вас видеть.'],
+            ['Bugun qanday masala bilan keldingiz?','С каким вопросом вы сегодня пришли?'],
+            ['Assalomu alaykum! Sizga qanday yordam bera olaman?','Здравствуйте! Чем могу помочь?'],
+            ['Sizga darhol beriladigan karta kerakmi yoki ismingiz yozilgan kartami?','Вам нужна моментальная или именная карта?'],
+            ['Darhol beriladigan kartani bugun olishingiz mumkin.','Моментальную карту можно получить сегодня.'],
+            ['Ismingiz yozilgan karta uch ish kunida tayyor bo‘ladi.','Именная карта будет готова через три рабочих дня.'],
+            ['Karta chiqarish bepul. Iltimos, pasportingizni ko‘rsating.','Выпуск бесплатный. Покажите, пожалуйста, паспорт.'],
+            ['Ekrandagi shartlarni ko‘rib chiqing.','Проверьте условия на вашем экране.'],
+            ['Iltimos, savolingizni boshqacha ayta olasizmi?','Пожалуйста, уточните ваш запрос.'],
+            ['Yana qanday yordam bera olaman?','Чем ещё могу помочь?']
+        ];
+        const common=[
+            ['Xush kelibsiz!','Добро пожаловать!'],
+            ['Iltimos, sekinroq gapiring.','Говорите помедленнее, пожалуйста.'],
+            ['Kartani qanday olsam bo‘ladi?','Как получить карту?'],
+            ['Karta olish uchun nima kerak?','Что нужно для получения карты?'],
+            ['Debet karta ochish uchun nima kerak?','Что нужно для оформления дебетовой карты?'],
+            ['Karta olish uchun pasport kerakmi?','Для получения карты нужен паспорт?'],
+            ['Men talabaman.','Я студент.'],
+            ['Men chet ellik talabaman.','Я иностранный студент.'],
+            ['Men O‘zbekistondanman.','Я из Узбекистана.'],
+            ['Menga bank kartasi kerak.','Мне нужна банковская карта.'],
+            ['Menga debet karta kerak.','Мне нужна дебетовая карта.'],
+            ['Men kartaga buyurtma bermoqchiman.','Хочу заказать карту.'],
+            ['Men debet kartaga buyurtma bermoqchiman.','Хочу заказать дебетовую карту.'],
+            ['Men bank kartasiga buyurtma bermoqchiman.','Хочу заказать банковскую карту.'],
+            ['Karta ochish qancha turadi?','Сколько стоит оформление карты?'],
+            ['Xizmat haqi qancha?','Сколько стоит обслуживание?'],
+            ['Kartani qachon olishim mumkin?','Когда я могу забрать карту?'],
+            ['Kartani bugun olishim mumkinmi?','Я могу забрать карту сегодня?'],
+            ['Menga bu karta mos kelmaydi.','Эта карта мне не подходит.'],
+            ['Bu karta menga mos keladi.','Мне подходит эта карта.'],
+            ['Ha, tushunarli.','Да, понятно.'],['Hammasi tushunarli.','Всё понятно.'],
+            ['Boshqa savolim yo‘q.','Больше вопросов нет.'],['Yo‘q, katta rahmat.','Нет, большое спасибо.'],
+            ['Assalomu alaykum','Здравствуйте'],['Salom','Привет'],['Va alaykum assalom','И вам добрый день'],
+            ['Xayrli kun','Добрый день'],['Xayrli tong','Доброе утро'],['Xayr','До свидания'],['Salomat bo‘ling','Всего доброго'],
+            ['Yaxshi','Хорошо'],['Rahmat','Спасибо'],['Katta rahmat','Большое спасибо'],['Arzimaydi','Пожалуйста'],
+            ['Ha','Да'],['Yo‘q','Нет'],['Roziman','Согласен'],['Rozi emasman','Не согласен'],
+            ['Tushundim','Я понимаю'],['Tushunmadim','Я не понял'],['Iltimos, qaytaring','Повторите, пожалуйста'],
+            ['Iltimos, kutib turing','Подождите, пожалуйста'],['Sizga qanday yordam bera olaman?','Чем могу помочь?'],
+            ['Qaysi kartani xohlaysiz?','Какую карту вы хотите?'],['Sizga qanday karta kerak?','Какая карта вам нужна?'],
+            ['Iltimos, pasportingizni ko‘rsating.','Покажите паспорт, пожалуйста.'],
+            ['Pasportingiz bormi?','У вас есть паспорт?'],['Pasport kerak.','Нужен паспорт.'],['Pasport yetarli.','Достаточно паспорта.'],
+            ['Pasportim bor.','У меня есть паспорт.'],['Pasportim yo‘q.','У меня нет паспорта.'],
+            ['Pasport kerakmi?','Нужен ли паспорт?'],['Pasport yetarlimi?','Достаточно ли паспорта?'],
+            ['Qaysi hujjatlar kerak?','Какие документы нужны?'],['Qancha turadi?','Сколько стоит?'],
+            ['Karta qancha turadi?','Сколько стоит карта?'],['Bu bepulmi?','Это бесплатно?'],
+            ['Karta chiqarish bepulmi?','Выпуск карты бесплатный?'],['Bepul','Бесплатно'],['Karta chiqarish bepul.','Выпуск карты бесплатный.'],
+            ['Yillik xizmat haqi qancha?','Сколько стоит годовое обслуживание?'],
+            ['Komissiya bormi?','Есть ли комиссия?'],['Qancha vaqt ketadi?','Сколько времени это займёт?'],
+            ['Karta qachon tayyor bo‘ladi?','Когда будет готова карта?'],['Bugun olsam bo‘ladimi?','Можно получить сегодня?'],
+            ['Bugun','Сегодня'],['Ertaga','Завтра'],['Uch ish kuni','Три рабочих дня'],
+            ['Kartani bugun olishingiz mumkin.','Карту можно получить сегодня.'],
+            ['Kartani qayerdan olaman?','Где я получу карту?'],['Kartani shu yerda olasiz.','Вы получите карту здесь.'],
+            ['Karta ochmoqchiman.','Хочу оформить карту.'],['Men karta buyurtma qilmoqchiman.','Хочу заказать карту.'],
+            ['Menga boshqa karta kerak.','Мне нужна другая карта.'],['Menga hozir karta kerak.','Мне нужна карта прямо сейчас.'],
+            ['Menga tezkor karta kerak.','Мне нужна моментальная карта.'],['Men ismli karta olmoqchiman.','Хочу получить именную карту.'],
+            ['Kredit karta xohlamayman.','Я не хочу кредитную карту.'],
+            ['Menga kredit karta emas, debet karta kerak.','Мне нужна дебетовая карта, а не кредитная.'],
+            ['Shartlarga roziman.','Я согласен с условиями.'],['Shartlarga rozi emasman.','Я не согласен с условиями.'],
+            ['Yana savollaringiz bormi?','У вас остались вопросы?'],['Savolim yo‘q.','У меня нет вопросов.'],
+            ['Rus tilini yaxshi bilmayman.','Я плохо знаю русский язык.'],['O‘zbek tilida gaplashaman.','Я говорю по-узбекски.'],
+            ['Pul o‘tkazmoqchiman.','Хочу перевести деньги.'],['Hisob ochmoqchiman.','Хочу открыть счёт.'],
+            ['Kartamni yo‘qotdim.','Я потерял карту.'],['Kartamni bloklamoqchiman.','Я хочу заблокировать карту.']
+        ];
+        const lines={
+            greet:replies[0],
+            ask:replies[1],
+            type:['Sizga darhol beriladigan karta kerakmi yoki ismingiz yozilgan kartami?','Вам нужна моментальная или именная карта?'],
+            passport:['Iltimos, pasportingizni ko‘rsating.','Покажите, пожалуйста, паспорт.'],
+            confirm:['Shartlarni ko‘rib chiqing. Rozi bo‘lsangiz, «Shartlarga roziman» tugmasini bosing.','Проверьте условия на экране. Если всё верно, подтвердите их.'],
+            more:['Yana biror savolingiz bormi?','Остались ли у вас вопросы?'],
+            bye:['Tashrifingiz uchun rahmat. Kuningiz yaxshi o‘tsin!','Спасибо за визит. Всего доброго!']
+        };
+        function known(t,uz){
+            const i=uz?0:1;
+            let x=normalize(t,uz);
+            if(!x)return '';
+            const pairs=[...examples,...replies,...Object.values(lines),...common,...labels,...timing];
+            const lookup=()=>pairs.find(p=>normalize(p[i],uz)===x)?.[1-i];
+            const exact=lookup();if(exact)return exact;
+            if(!uz){
+                const ru=x.replace(/^(?:пожалуйста |скажите пожалуйста |здравствуйте )/,'').replace(/ пожалуйста$/,'');
+                const found=pairs.find(p=>normalize(p[1])===ru);if(found)return found[0];
+                if(/^(?:покажите|предъявите|дайте|покажите пожалуйста) (?:ваш |свой )?паспорт$/.test(ru))return lines.passport[0];
+                if(/^(чем (?:вам |я могу вам |я могу |могу вам )?помочь|что вас привело|по какому вопросу вы пришли)$/.test(ru))return 'Sizga qanday yordam bera olaman?';
+                if(/^(?:оформление|выпуск|выдача)(?: карты)? (?:бесплатн(?:ое|ый|ая)|бесплатно|стоит 0 рублей)$/.test(ru))return 'Karta chiqarish bepul.';
+                if(/^(?:карта |ваша карта |именная карта )?(?:будет готова |готова )?через (три|3) рабочих дня$/.test(ru))return 'Karta uch ish kunida tayyor bo‘ladi.';
+                if(/^(?:можно забрать|можно получить|можно взять) (?:карту )?сегодня$/.test(ru))return 'Kartani bugun olishingiz mumkin.';
+                if(/^(?:вы )?(?:согласны с условиями|подтверждаете условия)$/.test(ru))return 'Shartlarga rozimisiz?';
+                return '';
+            }
+            const greeted=/^(?:assalomu alaykum|assalom alaykum|salom|xayrli kun) /.test(x);
+            x=x.replace(/^(?:assalomu alaykum|assalom alaykum|salom|xayrli kun) /,'').replace(/^iltimos /,'').replace(/ iltimos$/,'');
+            const prefix=greeted?'Здравствуйте! ':'';
+            const match=lookup();if(match)return prefix+match;
+            if(/^(?:karta|kartam) (3|uch) ish kunida tayyor boladimi$/.test(x))return prefix+'Карта будет готова через три рабочих дня?';
+            if(/^(?:menga )?(?:kredit |debet )?karta kerak emas$/.test(x))return prefix+'Мне не нужна '+(x.includes('kredit')?'кредитная ':x.includes('debet')?'дебетовая ':'')+'карта.';
+            if(/^(?:menga )?kredit karta (?:olishni )?xohlamayman$/.test(x))return prefix+'Я не хочу кредитную карту.';
+            if(/^(?:karta|kartani) (?:narxi qancha|necha pul|chiqarish narxi qancha)$/.test(x))return prefix+'Сколько стоит карта?';
+            if(/^(?:karta olish uchun )?(?:qanday|qaysi) (?:hujjat|hujjatlar|dokumentlar) kerak$/.test(x))return prefix+'Какие документы нужны для получения карты?';
+            const m=x.match(/^(?:(?:men|menga) )?(bugun )?(?:yangi )?(?:(ismim yozilgan|ism yozilgan|nomim yozilgan|ismli|nomli|darhol beriladigan|tezkor|bir zumda beriladigan) )?(?:(debet|debit|bank|kredit|plastik) )?karta(?:si)?(?:ni|ga)?(?: (bugun))?(?: (kerak|kerak edi|olmoqchiman|ochmoqchiman|buyurtma qilmoqchiman|buyurtma bermoqchiman|rasmiylashtirmoqchiman|olishni xohlayman|olishni istayman|olmoqchi edim|olsam boladimi|olishim mumkinmi|ochsam boladimi|olish mumkinmi|bering))?$/);
+            if(!m)return '';
+            const kind=m[2]?(/^(ism|nom)/.test(m[2])?'именную ':'моментальную '):'';
+            const type=({debet:'дебетовую ',debit:'дебетовую ',bank:'банковскую ',kredit:'кредитную ',plastik:'пластиковую '})[m[3]]||'';
+            const question=/mi$/.test(m[5]||'');
+            const verb=question?'Можно получить ':m[5]?.startsWith('buyurtma')?'Хочу заказать ':'Хочу получить ';
+            return prefix+verb+kind+type+'карту'+(m[1]||m[4]?' сегодня':'')+(question?'?':'.');
+        }
+
+        return {examples,replies,labels,timing,known,lines};
+    })();
+    const enPack=(()=>{
+        const labels=[['Instant card','Моментальная карта'],['Personalized card','Именная карта']];
+        const timing=[['Today','Сегодня'],['3 business days','3 рабочих дня']];
+        const examples=[
+            ["I would like a debit card.","Хочу заказать дебетовую карту."],
+            ["I need a card today.","Мне нужна карта сегодня."],
+            ["I would like a personalized card.","Мне нужна именная карта."],
+            ["Can I change my choice?","Можно изменить мой выбор?"],
+            ["How much does it cost?","Сколько это стоит?"],
+            ["When can I pick it up?","Когда я смогу её получить?"],
+            ["What documents do I need?","Какие документы мне нужны?"],
+            ["I prefer to type.","Я предпочитаю писать."],
+            ["Thank you!","Спасибо!"],
+            ['No, thank you.','Нет, спасибо.'],
+            ['I have one more question.','У меня есть ещё один вопрос.'],
+            ['Can I get my card today?','Можно получить карту сегодня?'],
+            ['I don’t want a credit card.','Мне не нужна кредитная карта.'],
+            ['I agree to the terms.','Я согласен с условиями.']
+        ];
+        const replies=[
+            ['Hello! Welcome.','Здравствуйте! Рады вас видеть.'],
+            ['What brings you in today?', 'С каким вопросом вы сегодня пришли?'],
+            ["Hello! How can I help you?","Здравствуйте! Чем могу помочь?"],
+            ["Would you like an instant card or a personalized card?","Вам нужна моментальная или именная карта?"],
+            ["You can pick up an instant card today.","Моментальную карту можно получить сегодня."],
+            ["A personalized card takes three business days.","Именная карта будет готова через три рабочих дня."],
+            ["There is no issue fee. Please show your passport.","Выпуск бесплатный. Покажите, пожалуйста, паспорт."],
+            ["Please review the terms on your screen.","Проверьте условия на вашем экране."],
+            ["Could you please rephrase that?","Пожалуйста, уточните ваш запрос."],
+            ["How else can I help you?","Чем ещё могу помочь?"]
+        ];
+        const lines={
+            greet:replies[0],
+            ask:replies[1],
+            type:['Would you like an instant card or a personalized card?','Вам нужна моментальная или именная карта?'],
+            passport:['May I see your passport, please?','Покажите, пожалуйста, паспорт.'],
+            confirm:['Please review the terms on your screen. If you agree, tap Accept terms.','Проверьте условия на экране. Если всё верно, подтвердите их.'],
+            more:['Do you have any questions?','Остались ли у вас вопросы?'],
+            bye:['Thank you for visiting. Have a nice day!','Спасибо за визит. Всего доброго!']
+        };
+        const common=[
+            ['Hello','Здравствуйте'],['Hi','Привет'],['Good morning','Доброе утро'],['Good afternoon','Добрый день'],
+            ['Welcome','Добро пожаловать'],['Goodbye','До свидания'],['Have a nice day','Хорошего дня'],
+            ['Yes','Да'],['No','Нет'],['I agree','Согласен'],['I do not agree','Не согласен'],
+            ['I agree to the terms.','Я согласен с условиями.'],['I disagree with the terms.','Я не согласен с условиями.'],
+            ['Thanks','Спасибо'],['Thank you very much.','Большое спасибо.'],['You’re welcome','Пожалуйста'],
+            ['I understand','Я понимаю'],['I do not understand','Я не понимаю'],['Please repeat that','Повторите, пожалуйста'],
+            ['I don’t speak Russian.','Я не говорю по-русски.'],['I speak English.','Я говорю по-английски.'],
+            ['I am a student.','Я студент.'],['I am an international student.','Я иностранный студент.'],
+            ['Please wait','Подождите, пожалуйста'],['How can I help you?','Чем могу помочь?'],
+            ['Which card would you like?','Какую карту вы хотите?'],['What type of card do you need?','Какая карта вам нужна?'],
+            ['Do you have a passport?','У вас есть паспорт?'],['Is a passport enough?','Достаточно ли паспорта?'],
+            ['A passport is enough.','Достаточно паспорта.'],['You need a passport.','Нужен паспорт.'],
+            ['I have a passport.','У меня есть паспорт.'],['I don’t have a passport.','У меня нет паспорта.'],
+            ['What do I need to bring?','Что нужно взять с собой?'],['Which documents are required?','Какие документы нужны?'],
+            ['What do I need to get a card?','Что нужно для получения карты?'],
+            ['Is there a fee?','Есть ли комиссия?'],['Is it free?','Это бесплатно?'],
+            ['How much is the annual fee?','Сколько стоит годовое обслуживание?'],
+            ['How much is the service fee?','Сколько стоит обслуживание?'],['How much is the card?','Сколько стоит карта?'],
+            ['There is no issue fee.','Выпуск карты бесплатный.'],['Free','Бесплатно'],
+            ['How long will it take?','Сколько времени это займёт?'],['When will my card be ready?','Когда будет готова моя карта?'],
+            ['Can I get it today?','Можно получить сегодня?'],['Today','Сегодня'],['Tomorrow','Завтра'],
+            ['Three business days','Три рабочих дня'],['You can pick up the card today.','Карту можно получить сегодня.'],
+            ['Where can I pick up my card?','Где я могу получить карту?'],['You can pick it up here.','Вы получите карту здесь.'],
+            ['I want to order a card.','Хочу заказать карту.'],['I would like to order a debit card.','Хочу заказать дебетовую карту.'],
+            ['I need a bank card.','Мне нужна банковская карта.'],['I need a debit card.','Мне нужна дебетовая карта.'],
+            ['I need an instant card.','Мне нужна моментальная карта.'],['I need a different card.','Мне нужна другая карта.'],
+            ['I want a debit card, not a credit card.','Мне нужна дебетовая карта, а не кредитная.'],
+            ['Will my card be ready in three business days?','Карта будет готова через три рабочих дня?'],
+            ['I would like to transfer money.','Хочу перевести деньги.'],['I want to open an account.','Хочу открыть счёт.'],
+            ['I lost my card.','Я потерял карту.'],['I need to block my card.','Я хочу заблокировать карту.'],
+            ['No more questions.','У меня больше нет вопросов.'],['Do you have any other questions?','У вас остались вопросы?']
+        ];
+        function known(t,fromClient){
+            const i=fromClient?0:1;
+            const x=normalize(t).replace(/\bpersonalised\b/g,'personalized');
+            const pairs=[...examples,...replies,...Object.values(lines),...common,...labels,...timing];
+            const lookup=q=>pairs.find(p=>normalize(p[i])===q)?.[1-i];
+            const exact=lookup(x);
+            if(exact)return exact;
+            if(!fromClient){
+                const ru=x.replace(/^(?:пожалуйста |скажите пожалуйста |здравствуйте )/,'').replace(/ пожалуйста$/,'');
+                const hit=lookup(ru);if(hit)return hit;
+                if(/^(?:покажите|предъявите|дайте|покажите пожалуйста) (?:ваш |свой )?паспорт$/.test(ru))return lines.passport[0];
+                if(/^(чем (?:вам |я могу вам |я могу |могу вам )?помочь|что вас привело|по какому вопросу вы пришли)$/.test(ru))return 'How can I help you?';
+                if(/^(?:оформление|выпуск|выдача)(?: карты)? (?:бесплатн(?:ое|ый|ая)|бесплатно|стоит 0 рублей)$/.test(ru))return 'There is no issue fee.';
+                if(/^(?:карта |ваша карта |именная карта )?(?:будет готова |готова )?через (три|3) рабочих дня$/.test(ru))return 'Your card will be ready in three business days.';
+                if(/^(?:можно забрать|можно получить|можно взять) (?:карту )?сегодня$/.test(ru))return 'You can pick up the card today.';
+                if(/^(?:вы )?(?:согласны с условиями|подтверждаете условия)$/.test(ru))return 'Do you agree to the terms?';
+                return '';
+            }
+            const greeting=/^(?:hello|hi|good morning|good afternoon) /.test(x)?'Здравствуйте! ':'';
+            const s=x.replace(/^(?:(?:hello|hi|good morning|good afternoon|please) )+/,'').replace(/ please$/,'');
+            const match=lookup(s);if(match)return greeting+match;
+            if(/^i (?:dont|do not) (?:want|need) (?:a )?(credit|debit|bank) card$/.test(s)){
+                const kind=s.includes('credit')?'кредитная':s.includes('debit')?'дебетовая':'банковская';
+                return greeting+'Мне не нужна '+kind+' карта.';
+            }
+            if(/\b(?:not|never|no|dont|cant|without|but|except|wrong|instead)\b/.test(s))return '';
+            if(/^(can|could|may) i (?:get|pick up|collect|receive) (?:the|my|a) card today$/.test(s))return greeting+'Можно получить карту сегодня?';
+            if(/^when (?:can|could|may) i (?:get|pick up|collect|receive) (?:the |my |a )?(?:card|it)$/.test(s))return greeting+'Когда можно получить карту?';
+            if(/^(?:how much is (?:it|the card|a card|the issue fee)|what is the fee|how much does (?:a|the) card cost)$/.test(s))return greeting+'Сколько стоит карта?';
+            if(/^(how long (does|will) it take|when will (it|my card) be ready)$/.test(s))return greeting+'Сколько времени займёт выпуск карты?';
+            if(/^do i need (?:a |my )?passport$/.test(s))return greeting+'Нужен ли паспорт?';
+            if(/^what documents (?:are required|do i need(?: for (?:a |the )?card)?)$/.test(s))return greeting+'Какие документы нужны?';
+            const req=s.match(/^(?:(i want|i need|i would like|id like|can i|could i|may i)(?: to)? )?(?:(?:get|order|have|request|open|apply for) )?(?:(?:a|an|the|new) )*(?:(instant|personalized|named|physical) )?(?:(debit|bank|credit) )?card( with my name on it| with my name)?( today)?$/);
+            if(!req)return '';
+            const type=req[4]?'именную ':({instant:'моментальную ',personalized:'именную ',named:'именную ',physical:'физическую '})[req[2]]||'';
+            const product=({debit:'дебетовую ',bank:'банковскую ',credit:'кредитную '})[req[3]]||'';
+            const question=/^(can|could|may)/.test(req[1]||'');
+            const verb=/\border\b/.test(s)?'заказать ':'получить ';
+            return greeting+(question?'Можно ':'Хочу ')+verb+type+product+'карту'+(req[5]?' сегодня':'')+(question?'?':'.');
+        }
+
+        return {examples,replies,labels,timing,known,lines};
+    })();
+
+    // One selected language per visit. Both tabs load the same vocabulary.
+    const locale={uz:{label:'O‘zbekcha',voice:'uz-UZ',pack:uzPack},en:{label:'English',voice:'en-US',pack:enPack}};
+    let lang='',examples,replies,labels,timing,lines,known,presets;
+    const local=(uz,en)=>lang==='en'?en:uz;
+    const role=(customer,employee)=>client?customer:employee;
+    const translations=new Map();
     async function translate(t){
         const fast=known(t,client);if(fast)return fast;
-        if(!window.Translator)return '';
+        if(!lang||!window.Translator)return '';
+        const opt={sourceLanguage:role(lang,'ru'),targetLanguage:role('ru',lang)};
+        const key=opt.sourceLanguage+'-'+opt.targetLanguage;
         try{
-            const opt={sourceLanguage:enru('en','ru'),targetLanguage:enru('ru','en')};
-            if(!translator){
+            if(!translations.has(key)){
                 const state=await Translator.availability(opt);
                 if(state==='unavailable'||(state!=='available'&&!navigator.userActivation?.isActive))return '';
-                translator=await Translator.create(opt);
+                translations.set(key,Translator.create(opt));
             }
+            const translator=await translations.get(key);
             return (await translator.translate(t)).trim();
-        }catch{return ''}
+        }catch{translations.delete(key);return ''}
     }
-    const prefix='oy-v2-',sid='oy-employee-v2';
+    let customerWindow=null;
+    const prefix='oy-dual-v1-',sid='oy-employee-dual-v1';
     let id=client?url.searchParams.get('client'):sessionStorage.getItem(sid);
     let channel,revision='',shownLog='',previewTimer;
     const read=()=>{try{return JSON.parse(localStorage.getItem(prefix+id))}catch{return null}};
@@ -232,7 +468,7 @@
     function hint(text){el('hint').textContent=text}
     function preview(t){
         clearTimeout(previewTimer);
-        el('live').textContent=t?(client?'Listening… '+t:'Черновик · '+(known(t,true)||t)):'';
+        el('live').textContent=t?(client?local('Tinglayapman… ','Listening… ')+t:'Черновик · '+(known(t,true)||t)):'';
         if(t)previewTimer=setTimeout(()=>{el('live').textContent=''},10000)
     }
     let speechDelay,speechSerial=0;
@@ -264,20 +500,11 @@
         const result=await Promise.race([translate(t),new Promise(r=>setTimeout(()=>r(''),15000))]);
         if(room!==id)return;
         update(v=>{const m=v.log.find(x=>x.key===key);if(!m)return false;m.translation=result;m.pending=false});
-        if(!result)hint(enru('Translation unavailable. Please choose a sample phrase or rephrase.','Перевод недоступен. Используйте готовую фразу или уточните запрос.'));
+        if(!result)hint(role(local('Tarjima topilmadi. Tayyor iborani tanlang yoki fikringizni boshqacha yozing.','Translation unavailable. Choose a sample phrase or rephrase your message.'),'Перевод недоступен. Используйте готовую фразу или уточните запрос.'));
     }
     const button=(a,t,css='',disabled=false)=>'<button type="button" class="'+css+'" data-action="'+a+'" '+(disabled?'disabled':'')+'>'+t+'</button>';
-    const card=(k,large=false)=>'<span class="plastic '+(k?'blue ':'')+(large?'hero':'')+'">'+(large?'<b>'+enru(...labels[k])+'</b>':'')+'</span>';
+    const card=(k,large=false)=>'<span class="plastic '+(k?'blue ':'')+(large?'hero':'')+'">'+(large?'<b>'+role(...labels[k])+'</b>':'')+'</span>';
     const stages=['Приветствие','Выявление потребности','Выбор карты','Проверка документа','Подтверждение условий','Прощание'];
-    const lines={
-        greet:replies[0],
-        ask:replies[1],
-        type:['Would you prefer an instant card or a personalized one?','Вам нужна моментальная или именная карта?'],
-        passport:['May I see your passport, please?','Покажите, пожалуйста, паспорт.'],
-        confirm:['Please review the terms on your screen. If you agree, tap Accept terms.','Проверьте условия на экране. Если всё верно, подтвердите их.'],
-        more:['Is there anything else I can help you with?','Могу я помочь вам ещё чем-нибудь?'],
-        bye:['Thank you for visiting. Have a nice day!','Спасибо за визит. Всего доброго!']
-    };
     const sayAt=['greet','ask','type','passport','confirm','more'];
     function addLine(v,what){
         const [translation,text]=lines[what];
@@ -294,7 +521,7 @@
     function action(a){
         if(a==='start'&&!client&&(!read()||read()?.done)){start();return}
         update(v=>{
-            if(a==='english' && client && !v.language){v.language='en';return}
+            if(client&&!v.language&&(a==='uzbek'||a==='english')){v.language=a==='english'?'en':'uz';return}
             if(!v.language)return false;
             if(client){
                 if(v.offer===null||v.issued||v.step===5)return false;
@@ -397,32 +624,48 @@
     function side(v){
         if(!client)return employeePane(v);
         const k=v.offer;
-        if(v.done)return '<div class="conclusion">'+icon('ok')+'<h2>Thank you for visiting.</h2><p>Have a nice day!</p>'+(v.issued?'<div class="ok">Your request is confirmed.<br>'+labels[k][0]+' · '+timing[k][0]+'</div><small>Practice session. No application was sent.</small>':'<small>This visit has ended.</small>')+'</div>';
-        if(v.step===5&&!v.issued)return '<h2>Any other questions?</h2><p>You can still send a message to your advisor.</p>';
-        if(k===null)return '<h2>How can we help?</h2><p>'+(v.changes?'The advisor received your request. You can tell them what you would like to change.':'Tap the microphone or type a message. Your advisor will see a Russian translation.')+'</p><div class="ok">You can try “I would like a debit card.”</div><p class="note">Your offer will appear here. You decide whether to accept the terms.</p>';
-        const html='<h2>'+(v.issued?'Your request is confirmed.':'Your offer')+'</h2>'+card(k,true)+'<div class="terms"><div>Issue fee<b>0 ₽</b></div><div>Ready<b>'+timing[k][0]+'</b></div><div>Document<b>Passport</b></div></div>';
-        if(v.issued)return html+'<p>Any other questions? You can still talk to your advisor.</p><small>Practice session. No application was sent.</small>';
-        return html+(v.approved?'<div class="ok">Terms accepted. Waiting for your advisor to finish.</div>':button('accept','Accept terms','primary'))+button('change','Request changes');
+        const title=local('Ariza rasmiylashtirildi.','Application completed.');
+        const practice='<small>'+local('Bu mashq. Ariza bankka yuborilmadi.','Practice session. No application was sent to the bank.')+'</small>';
+        const questions=local('Yana savollaringiz bormi?','Any other questions?');
+        if(v.done)return '<div class="conclusion">'+icon('ok')+'<h2>'+local('Tashrifingiz uchun rahmat.','Thank you for visiting.')+'</h2><p>'+local('Kuningiz yaxshi o‘tsin!','Have a nice day!')+'</p>'+(v.issued?'<div class="ok">'+title+'<br>'+labels[k][0]+' · '+timing[k][0]+'</div>'+practice:'<small>'+local('Suhbat yakunlandi.','This visit has ended.')+'</small>')+'</div>';
+        if(v.step===5&&!v.issued)return '<h2>'+questions+'</h2><p>'+local('Xodimga yana xabar yozishingiz mumkin.','You can still send a message to your advisor.')+'</p>';
+        if(k===null){
+            const help=v.changes?local('Xodim so‘rovingizni oldi. Qaysi kartani xohlayotganingizni ayting.','Your advisor received your request. Tell them which card you would like.'):local('Mikrofonni yoqing yoki xabar yozing. Xodim xabaringizni rus tilida o‘qiydi.','Turn on the microphone or type a message. Your advisor will see the Russian translation.');
+            return '<h2>'+local('Sizga qanday yordam bera olamiz?','How can we help?')+'</h2><p>'+help+'</p><div class="ok">'+local('Masalan, «Men debet karta olmoqchiman».','For example, “I would like a debit card.”')+'</div><p class="note">'+local('Taklif shu yerda ko‘rinadi. Shartlarni qabul qilishingiz yoki boshqa kartani tanlashingiz mumkin.','Your offer will appear here. You can accept the terms or choose a different card.')+'</p>';
+        }
+        const html='<h2>'+(v.issued?title:local('Sizga taklif etilgan karta','Your offer'))+'</h2>'+card(k,true)+'<div class="terms"><div>'+local('Chiqarish narxi','Issue fee')+'<b>0 ₽</b></div><div>'+local('Tayyor bo‘lish muddati','Ready')+'<b>'+timing[k][0]+'</b></div><div>'+local('Hujjat','Document')+'<b>'+local('Pasport','Passport')+'</b></div></div>';
+        if(v.issued)return html+'<p>'+questions+' '+local('Xodim bilan suhbatni davom ettirishingiz mumkin.','You can still talk to your advisor.')+'</p>'+practice;
+        return html+(v.approved?'<div class="ok">'+local('Shartlarga rozilik bildirdingiz. Xodim arizani rasmiylashtirishini kuting.','Terms accepted. Please wait for your advisor to complete the application.')+'</div>':button('accept',local('Shartlarga roziman','Accept terms'),'primary'))+button('change',local('Boshqa kartani tanlash','Choose another card'));
+    }
+    function languageScreen(){
+        const arrow='<svg width="24" height="24" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>';
+        return '<h1><span lang="uz">Tilni tanlang</span><span lang="en">Choose your language</span></h1><div class="choices">'+
+            button('uzbek','<span lang="uz">O‘zbekcha</span>'+arrow,'lang primary')+
+            button('english','<span lang="en">English</span>'+arrow,'lang primary')+
+            '</div><div class="inactive"><span lang="uz">Hozircha mavjud emas</span> · <span lang="en">Unavailable</span></div><div class="others">'+
+            ['Тоҷикӣ','Кыргызча','中文'].map(t=>button('',t,'lang',true)).join('')+'</div>';
     }
     function render(){
         const v=read(),ready=!!v?.language,done=!!v?.done;
         if(client&&(!v||done)&&active)stopVoice();
+        if(v)applyLanguage(v.language);else if(!known)applyLanguage('');
         el('open').hidden=client;el('end').hidden=client||!ready||done||v?.step===5;
         el('status').className='status'+(ready?'':' off');
-        el('status').textContent=!v?enru('Visit ended','Визит завершён'):done?enru('Finished','Визит завершён'):ready?enru('English','Язык клиента · EN'):enru('Welcome','Выбор языка');
+        el('status').hidden=client&&!ready;
+        el('status').textContent=!v||done?role(local('Yakunlandi','Finished'),'Визит завершён'):ready?role(locale[lang].label,'Язык клиента · '+lang.toUpperCase()):'Выбор языка';
         const intro=!v||client&&!ready;
         el('welcome').hidden=!intro;el('grid').hidden=intro;
         if(intro){
             el('log').replaceChildren();el('side').replaceChildren();el('entry').value='';revision=shownLog='';hint('');preview('');
-            el('welcome').innerHTML=!v?'<h2>'+enru('This visit has ended.','Визит завершён')+'</h2><p>'+enru('Please ask your advisor to start a new visit.','Можно начать новую консультацию.')+'</p>'+(client?'':button('start','Начать визит','primary')):
-                '<h1>Choose your language</h1><p class="note">Select English to start this practice session.</p>'+button('english','English <span>→</span>','lang primary')+['中文','O‘zbekcha','Тоҷикӣ','العربية'].map(t=>button('',t+' <small>Coming soon</small>','lang',true)).join('');
+            el('welcome').innerHTML=!v?'<h2>'+role(local('Suhbat yakunlandi.','This visit has ended.'),'Визит завершён')+'</h2><p>'+role(local('Yangi suhbat boshlash uchun xodimga murojaat qiling.','Please ask your advisor to start a new visit.'),'Можно начать новую консультацию.')+'</p>'+(client?'':button('start','Начать визит','primary')):
+                languageScreen();
             return;
         }
         const next=JSON.stringify([v.language,v.offer,v.approved,v.doc,v.done,v.changes,v.step,v.issued,v.sent]);
         if(revision!==next){
             el('side').innerHTML=side(v);revision=next;
             el('grid').classList.toggle('hasOffer',v.offer!==null||done);
-            el('badge').textContent=done?enru('Finished','Завершено'):'EN ⇄ RU';
+            el('badge').textContent=done?role(local('Yakunlandi','Finished'),'Завершено'):ready?lang.toUpperCase()+' ⇄ RU':'UZ / EN ⇄ RU';
             el('entry').disabled=el('sendbutton').disabled=el('samples').disabled=!ready||done;
             el('voice').hidden=!client||done;
             el('send').hidden=el('samples').hidden=done;
@@ -435,11 +678,11 @@
             shownLog=current;
             log.innerHTML=v.log.map(m=>{
                 const own=m.from===(client?'c':'e');
-                const waiting=m.pending?enru('Translating…','Переводим…'):enru('Translation unavailable','Перевод недоступен');
+                const waiting=m.pending?role(local('Tarjima qilinmoqda…','Translating…'),'Переводим…'):role(local('Tarjima topilmadi','Translation unavailable'),'Перевод недоступен');
                 const text=own?m.text:(m.translation||waiting);
                 const second=own?(m.pending||!m.translation?waiting:''):m.text;
-                return '<div class="msg '+(own?'mine':'')+'"><b>'+(own?enru('You','Вы'):enru('Advisor','Клиент'))+'</b>'+escapeText(text)+(second?'<small>'+escapeText(second)+'</small>':'')+'</div>';
-            }).join('')||'<div class="empty"><span class="artwork"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 180" fill="none"><defs><linearGradient id="a" x1=".12" x2=".82" y2="1"><stop stop-color="#5AEBBD"/><stop offset=".42" stop-color="#0cc58f"/><stop offset="1" stop-color="#009475"/></linearGradient><linearGradient id="b" x1=".1" x2=".8" y2="1"><stop stop-color="#fff"/><stop offset=".5" stop-color="#e1fff4"/><stop offset="1" stop-color="#a8edd5"/></linearGradient><linearGradient id="r" x1=".1" x2=".6" y2="1"><stop stop-color="#fff" stop-opacity=".85"/><stop offset=".56" stop-color="#fff" stop-opacity=".13"/><stop offset="1" stop-color="#069f78" stop-opacity=".32"/></linearGradient><filter id="blur" x="-80%" y="-180%" width="260%" height="460%"><feGaussianBlur stdDeviation="6"/></filter><filter id="shadow" x="-50%" y="-50%" width="200%" height="220%"><feDropShadow dx="1" dy="9" stdDeviation="7" flood-color="#00855d" flood-opacity=".17"/></filter><path id="bubble" d="M0 34Q0 0 34 0H87Q121 0 121 34V61Q121 95 87 95H52L28 111Q22 115 22 107V94Q0 90 0 61Z"/><path id="star" d="M0 -14Q2 -2 13 0Q2 2 0 14Q-2 2 -13 0Q-2 -2 0 -14"/></defs><ellipse cx="149" cy="159" rx="88" ry="5" filter="url(#blur)" fill="#0db185" opacity=".16"/><g stroke="#c7f2df" stroke-width="1.2"><path d="M28 119Q92 185 235 86T154 24" stroke-dasharray="4 5"/><path d="M43 88q-6 -49 83 -61" stroke-dasharray="3 6"/></g><g filter="url(#shadow)"><g transform="translate(51 33) rotate(-10)"><use href="#bubble" y="4" fill="#048966"/><use href="#bubble" fill="url(#a)" stroke="url(#r)" stroke-width="2"/><path d="M39 71L55 25H67L84 71H73L69 60H52L49 71ZM55 51H66L61 34Z" fill="#fff" fill-rule="evenodd"/></g><g transform="translate(146 40) rotate(10) scale(.89)"><g transform="translate(121 0) scale(-1 1)"><use href="#bubble" y="4" fill="#83daba"/><use href="#bubble" fill="url(#b)" stroke="url(#r)" stroke-width="2"/></g><path d="M80 73H69V55H62L51 73H38L51 53C34 47 37 20 60 20H80ZM69 46V30H60C48 30 48 46 60 46Z" fill="#009e75" fill-rule="evenodd"/></g></g><use href="#star" x="31" y="73" fill="#60DEB1"/><use href="#star" x="237" y="27" fill="#00B887"/><use href="#star" transform="translate(266 117) scale(.67)" fill="#85E9C5"/><use href="#star" transform="translate(113 144) scale(.54)" fill="#2bca9e"/><circle cx="48" cy="125" r="3" fill="#64dcbb"/><circle cx="205" cy="22" r="2.7" fill="#98ebcf"/></svg></span><h3>'+enru('Start a conversation',ready?'Начните разговор':'Ожидаем клиента')+'</h3><p class="note">'+enru('Speak, type a message or use a sample phrase.',ready?'Выберите реплику в сценарии или напишите клиенту своё сообщение.':'После выбора языка здесь появятся сообщения клиента и их перевод на русский язык.')+'</p></div>';
+                return '<div class="msg '+(own?'mine':'')+'"><b>'+(own?role(local('Siz','You'),'Вы'):role(local('Xodim','Advisor'),'Клиент'))+'</b>'+escapeText(text)+(second?'<small>'+escapeText(second)+'</small>':'')+'</div>';
+            }).join('')||'<div class="empty"><span class="artwork"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 180" fill="none"><defs><linearGradient id="a" x1=".12" x2=".82" y2="1"><stop stop-color="#5AEBBD"/><stop offset=".42" stop-color="#0cc58f"/><stop offset="1" stop-color="#009475"/></linearGradient><linearGradient id="b" x1=".1" x2=".8" y2="1"><stop stop-color="#fff"/><stop offset=".5" stop-color="#e1fff4"/><stop offset="1" stop-color="#a8edd5"/></linearGradient><linearGradient id="r" x1=".1" x2=".6" y2="1"><stop stop-color="#fff" stop-opacity=".85"/><stop offset=".56" stop-color="#fff" stop-opacity=".13"/><stop offset="1" stop-color="#069f78" stop-opacity=".32"/></linearGradient><filter id="blur" x="-80%" y="-180%" width="260%" height="460%"><feGaussianBlur stdDeviation="6"/></filter><filter id="shadow" x="-50%" y="-50%" width="200%" height="220%"><feDropShadow dx="1" dy="9" stdDeviation="7" flood-color="#00855d" flood-opacity=".17"/></filter><path id="bubble" d="M0 34Q0 0 34 0H87Q121 0 121 34V61Q121 95 87 95H52L28 111Q22 115 22 107V94Q0 90 0 61Z"/><path id="star" d="M0 -14Q2 -2 13 0Q2 2 0 14Q-2 2 -13 0Q-2 -2 0 -14"/></defs><ellipse cx="149" cy="159" rx="88" ry="5" filter="url(#blur)" fill="#0db185" opacity=".16"/><g stroke="#c7f2df" stroke-width="1.2"><path d="M28 119Q92 185 235 86T154 24" stroke-dasharray="4 5"/><path d="M43 88q-6 -49 83 -61" stroke-dasharray="3 6"/></g><g filter="url(#shadow)"><g transform="translate(51 33) rotate(-10)"><use href="#bubble" y="4" fill="#048966"/><use href="#bubble" fill="url(#a)" stroke="url(#r)" stroke-width="2"/><path d="M39 71L55 25H67L84 71H73L69 60H52L49 71ZM55 51H66L61 34Z" fill="#fff" fill-rule="evenodd"/></g><g transform="translate(146 40) rotate(10) scale(.89)"><g transform="translate(121 0) scale(-1 1)"><use href="#bubble" y="4" fill="#83daba"/><use href="#bubble" fill="url(#b)" stroke="url(#r)" stroke-width="2"/></g><path d="M80 73H69V55H62L51 73H38L51 53C34 47 37 20 60 20H80ZM69 46V30H60C48 30 48 46 60 46Z" fill="#009e75" fill-rule="evenodd"/></g></g><use href="#star" x="31" y="73" fill="#60DEB1"/><use href="#star" x="237" y="27" fill="#00B887"/><use href="#star" transform="translate(266 117) scale(.67)" fill="#85E9C5"/><use href="#star" transform="translate(113 144) scale(.54)" fill="#2bca9e"/><circle cx="48" cy="125" r="3" fill="#64dcbb"/><circle cx="205" cy="22" r="2.7" fill="#98ebcf"/></svg></span><h3>'+role(local('Suhbatni boshlang','Start a conversation'),ready?'Начните разговор':'Ожидаем клиента')+'</h3><p class="note">'+role(local('Gapiring, xabar yozing yoki tayyor iborani tanlang.','Speak, type a message or select a sample phrase.'),ready?'Выберите реплику в сценарии или напишите клиенту своё сообщение.':'После выбора языка здесь появятся сообщения клиента и их перевод на русский язык.')+'</p></div>';
             if(bottom||done)log.scrollTop=log.scrollHeight;
         }
     }
@@ -448,8 +691,8 @@
     function micStatus(msg){
         el('mic').setAttribute('aria-pressed',String(active));
         el('mic').className=active?'on':'primary';
-        el('mic').innerHTML=micIcon+(active?'Turn off microphone':'Turn on microphone');
-        el('micnote').textContent=msg||(active?'Listening until you turn it off.':'Microphone off. Tap once to start.');
+        el('mic').innerHTML=micIcon+(active?local('Mikrofonni o‘chirish','Turn off microphone'):local('Mikrofonni yoqish','Turn on microphone'));
+        el('micnote').textContent=msg||(active?local('Mikrofon yoqilgan. O‘chirmaguningizcha ishlaydi.','Microphone on. Listening until you turn it off.'):local('Mikrofon o‘chiq. Yoqish uchun tugmani bosing.','Microphone off. Tap once to start.'));
     }
     function stopVoice(msg='',finish=false){
         active=false;turn++;clearTimeout(retryTimer);
@@ -465,15 +708,15 @@
     async function startVoice(){
         const Voice=window.SpeechRecognition||window.webkitSpeechRecognition;
         if(!window.isSecureContext||!navigator.mediaDevices?.getUserMedia||!Voice){
-            micStatus('Use Chrome over HTTPS for speech, or type a message.');return;
+            micStatus(local('Ovozli suhbat uchun saytni Chrome brauzerida HTTPS orqali oching yoki xabar yozing.','Open the site in Chrome over HTTPS to use the microphone, or type a message.'));return;
         }
-        active=true;const n=++turn;failures=0;micStatus('Allow microphone access to continue.');
+        active=true;const n=++turn;failures=0;micStatus(local('Mikrofondan foydalanishga ruxsat bering.','Allow microphone access to continue.'));
         try{
             const audio=await navigator.mediaDevices.getUserMedia({audio:true});
             if(!active||n!==turn){audio.getTracks().forEach(t=>t.stop());return}
             stream=audio;
-            audio.getAudioTracks()[0].onended=()=>{if(n===turn)stopVoice('Microphone disconnected. Reconnect and try again.')};
-        }catch{if(n===turn)stopVoice('Microphone unavailable. Check permissions or type a message.');return}
+            audio.getAudioTracks()[0].onended=()=>{if(n===turn)stopVoice(local('Mikrofon uzildi. Uni qayta ulang va yana urinib ko‘ring.','Microphone disconnected. Reconnect and try again.'))};
+        }catch{if(n===turn)stopVoice(local('Mikrofon ishlamayapti. Ruxsatni tekshiring yoki xabar yozing.','Microphone unavailable. Check permissions or type a message.'));return}
         function listen(){
             if(!active||n!==turn)return;
             let rec;
@@ -483,7 +726,7 @@
                 retryTimer=setTimeout(listen,Math.min(8000,300*Math.pow(2,Math.min(5,failures))));
             }
             try{
-                rec=new Voice();recognizer=rec;rec.lang='en-US';rec.continuous=true;rec.interimResults=true;
+                rec=new Voice();recognizer=rec;rec.lang=locale[lang].voice;rec.continuous=true;rec.interimResults=true;
                 rec.onstart=()=>{if(n===turn)micStatus()};
                 rec.onresult=e=>{
                     if(n!==turn && (active||n+1!==turn))return;
@@ -496,30 +739,39 @@
                 };
                 rec.onerror=e=>{
                     if(n!==turn)return;
-                    if(['not-allowed','service-not-allowed','audio-capture','language-not-supported'].includes(e.error)){
-                        stopVoice('Speech unavailable. Check browser permissions or use the keyboard.');return;
+                    if(e.error==='language-not-supported'){stopVoice(local('Brauzer o‘zbekcha nutqni taniy olmaydi. Xabar yozing yoki tayyor iborani tanlang.','This browser does not support English speech recognition. Type a message or choose a sample phrase.'));return}
+                    if(['not-allowed','service-not-allowed','audio-capture'].includes(e.error)){
+                        stopVoice(local('Ovozni aniqlab bo‘lmadi. Brauzer ruxsatini tekshiring yoki xabar yozing.','Speech recognition unavailable. Check browser permissions or type a message.'));return;
                     }
-                    if(e.error!=='no-speech'){failures++;micStatus('Speech service unavailable. Retrying while the microphone is on.')}
+                    if(e.error!=='no-speech'){failures++;micStatus(local('Ovozni aniqlash xizmati ishlamayapti. Mikrofon yoqilgan, qayta urinyapmiz.','Speech service unavailable. Retrying while the microphone is on.'))}
                 };
                 rec.onend=()=>{if(n===turn && recognizer===rec){recognizer=null;draft('');retry()}};
                 rec.start();
-            }catch{failures++;micStatus('Retrying speech recognition. You can still type.');retry()}
+            }catch{failures++;micStatus(local('Ovozni aniqlashga qayta urinyapmiz. Xabar yozishingiz ham mumkin.','Retrying speech recognition. You can still type.'));retry()}
         }
         listen();
     }
-    document.documentElement.lang=enru('en','ru');document.body.classList.toggle('client',client);
-    document.title=enru('Your consultation','Общий язык · Сотрудник');
-    el('brand').textContent=enru('Common Language','Общий язык');
-    el('heading').textContent=enru('Conversation','Диалог с клиентом');
-    el('foot').textContent=enru('Practice only. Do not enter personal data. Speech may be processed by your browser provider.','Учебный прототип. Используйте вымышленные данные. Речь может обрабатываться поставщиком браузера.');
-    if(location.protocol==='file:')el('foot').textContent=enru('To sync both tabs, open the deployed HTTPS link.','Для синхронизации вкладок и микрофона откройте сайт по HTTPS или через localhost.');
-    el('entry').placeholder=enru('Type in English','Напишите по-русски');
-    el('entry').setAttribute('aria-label',el('entry').placeholder);
-    el('sendbutton').innerHTML=enru('Send','Отправить')+icon('plane');
-    const presets=client?examples:[...replies,lines.passport,lines.confirm,lines.more,lines.bye];
-    el('samples').setAttribute('aria-label',enru('Sample phrases','Готовые фразы'));
-    el('samples').innerHTML='<option value="">'+enru('Sample phrases · select to send','Готовые фразы · выберите для отправки')+'</option>'+presets.map((p,i)=>'<option value="'+i+'">'+escapeText(enru(...p))+'</option>').join('');
-    el('samples').onchange=e=>{const i=e.target.value;if(i!=='')send(enru(...presets[i]));e.target.value=''};
+    function applyLanguage(code){
+        if(code===lang&&known)return;
+        lang=code;
+        ({examples,replies,labels,timing,lines,known}=locale[code||'uz'].pack);
+        document.documentElement.lang=role(lang||'uz','ru');
+        document.body.classList.toggle('client',client);
+        const welcome=client&&!code;
+        document.title=role(welcome?'Tilni tanlang · Choose your language':local('Maslahat','Your consultation'),'Общий язык · Сотрудник');
+        el('brand').textContent=role(welcome?'Umumiy til · Common Language':local('Umumiy til','Common Language'),'Общий язык');
+        el('heading').textContent=role(local('Suhbat','Conversation'),'Диалог с клиентом');
+        el('foot').textContent=role(welcome?'Shaxsiy ma’lumotlarni kiritmang. · Do not enter personal data.':local('Bu mashq. Shaxsiy ma’lumotlarni kiritmang. Brauzer xizmat ko‘rsatuvchisi ovozingizni qayta ishlashi mumkin.','Practice session. Do not enter personal data. Your browser provider may process your speech.'),'Учебный прототип. Используйте вымышленные данные. Речь может обрабатываться поставщиком браузера.');
+        if(location.protocol==='file:')el('foot').textContent=role(local('Ikkala oynani ulash uchun saytni HTTPS orqali oching.','To sync both tabs, open the site over HTTPS.'),'Для синхронизации вкладок и микрофона откройте сайт по HTTPS или через localhost.');
+        el('entry').placeholder=role(local('O‘zbekcha yozing','Type in English'),'Напишите по-русски');
+        el('entry').setAttribute('aria-label',el('entry').placeholder);
+        el('sendbutton').innerHTML=role(local('Yuborish','Send'),'Отправить')+icon('plane');
+        presets=client?examples:[...replies,lines.passport,lines.confirm,lines.more,lines.bye];
+        el('samples').setAttribute('aria-label',role(local('Tayyor iboralar','Sample phrases'),'Готовые фразы'));
+        el('samples').innerHTML='<option value="">'+role(local('Tayyor iboralar · yuborish uchun tanlang','Sample phrases · select to send'),'Готовые фразы · выберите для отправки')+'</option>'+presets.map((p,i)=>'<option value="'+i+'">'+escapeText(role(...p))+'</option>').join('');
+        if(client)micStatus();
+    }
+    el('samples').onchange=e=>{const i=e.target.value;if(i!=='')send(role(...presets[i]));e.target.value=''};
     el('send').onsubmit=e=>{e.preventDefault();send(el('entry').value);el('entry').value=''};
     el('mic').onclick=()=>active?stopVoice('',true):startVoice();
     el('open').onclick=()=>{
@@ -527,7 +779,11 @@
         const target=new URL(location.href);
         target.search='';target.hash='';target.searchParams.set('client',id);
         hint('');
-        if(!window.open(target.href,'oyClient'+id.replaceAll('-','')))hint('Разрешите всплывающие окна и повторите попытку.');
+        if(customerWindow && !customerWindow.closed){
+            try{if(customerWindow.location.href===target.href){customerWindow.focus();return}}catch{}
+        }
+        customerWindow=window.open(target.href,'oyClient'+id.replaceAll('-',''));
+        if(!customerWindow)hint('Разрешите всплывающие окна и повторите попытку.');
     };
     el('end').onclick=()=>action('closing');
     document.addEventListener('click',e=>{const btn=e.target.closest('button[data-action]');if(btn&&!btn.disabled)action(btn.dataset.action)});
@@ -535,7 +791,7 @@
     window.addEventListener('storage',e=>{if(e.key===prefix+id||e.key===null)render()});
     window.addEventListener('pagehide',()=>{if(client)stopVoice()});
     window.addEventListener('pageshow',()=>render());
-    if(client){bind();micStatus();render()}else if(!read()||read().done){start()}else{bind();render()}
+    if(client){bind();render()}else if(!read()||read().done){start()}else{bind();render()}
 </script>
 </body>
 </html>
