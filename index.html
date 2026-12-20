@@ -269,6 +269,50 @@
             #entry::placeholder{font-size:14px}
         }
 
+        /* Staff guidance and customer decisions */
+        .translationInfo,.stepWarning{font-size:13px;line-height:1.45;color:#674311;overflow-wrap:anywhere}
+        .translationInfo{margin:-4px 0 12px;padding:9px 12px;border-radius:11px;background:#fff6dd}
+        .stepWarning{margin-top:-5px;text-align:center}
+        .transferReply{display:flex;align-items:center;gap:14px;background:#e9f7f1;border:1px solid #c1e6d7;border-radius:14px;padding:11px 13px;margin-top:12px;color:#163f35;font-size:14px;line-height:1.4;overflow-wrap:anywhere}
+        .transferReply strong{display:block;color:#005c45;font-size:13px;margin-bottom:3px}
+        .transferReply button{margin-left:auto;display:flex;align-items:center;gap:7px;font-size:14px;white-space:nowrap}
+        .clientChoice .selection{display:block;color:#006347;font-weight:650;font-size:13px;margin-bottom:3px}
+        .clientChoice strong{display:block}
+        .clientChoice.chosen{background:#eff9f4;border-color:#59ab90}
+        .keepCard{width:100%;color:#005f49;border-color:#88bdac;background:white}
+        .decision{display:grid;gap:4px;grid-template-columns:minmax(0,1fr)}
+        .decision .decline{background:transparent;border:1px solid transparent;font-size:14px;color:#435b57;font-weight:550;padding:8px 12px;line-height:1.35}
+        .decision .decline:hover{background:#f1f5f4;color:#163631}
+        .declined{display:grid;gap:9px;line-height:1.45;overflow-wrap:anywhere}
+        .declined h2{font-size:20px;line-height:1.25}
+        .declined p{color:#395450;font-size:15px}
+        .declined .refusalMark{display:flex;align-items:center;gap:7px;color:#844210;font-weight:660;font-size:14px}
+        .alternativeName{display:block;margin-top:4px;color:#3a5951;font-size:14px}
+        .declinedActions{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;border-top:1px solid var(--line);padding-top:16px}
+        .declinedActions button{min-height:48px;overflow-wrap:anywhere;line-height:1.35}
+        .declinedActions button:not(.primary){color:#385650}
+        .terms small,.terms>div>span,.client #side small,.client #side .note,.client .clientChoice small,.foot{color:#384f4b}
+        .terms small,.client .terms small{font-size:13px;line-height:1.35}
+        .client .clientChoice>svg{flex:none}
+        .client #side>.hero,.cardPicture{scroll-margin-top:120px}
+        .client #side .ok{font-size:15px}
+        button:focus-visible,a:focus-visible{outline:3px solid #075a92;outline-offset:3px}
+        @media(max-width:660px){
+            .transferReply{flex-wrap:wrap;gap:8px}
+            .transferReply button{margin:0;width:100%;justify-content:center}
+            .declinedActions button{font-size:15px;padding-inline:10px}
+            .stepWarning{font-size:13px;margin-top:-4px}
+            .client .terms small{font-size:12.5px}
+        }
+        @media(max-width:370px){
+            .client .clientChoice .plastic{width:40px;height:27px}
+        }
+        @media(min-width:851px) and (max-height:820px){
+            .client .decision{gap:2px}
+            .client .decision .decline{padding-block:5px;min-height:39px}
+            .client .cardPicture .hero{width:min(100%,205px)}
+        }
+
     </style>
 </head>
 <body>
@@ -290,11 +334,16 @@
     <div id="grid" class="grid" hidden>
         <section class="panel">
             <div class="title"><h2 id="heading"></h2><span id="badge" class="tag"></span></div>
+            <p id="translationInfo" class="translationInfo" role="status" hidden>В этом браузере свободный текст не переводится. Используйте готовые фразы</p>
             <div id="log" role="log" aria-live="polite"></div>
             <div id="live" role="status"></div>
-            <div id="voice" hidden><button id="mic" class="primary"></button><div id="micnote" class="note" aria-live="polite"></div><div id="typeInstead" class="note"></div></div>
+            <div id="voice" hidden><button id="mic" type="button" class="primary" aria-label="Включить микрофон" aria-describedby="micnote typeInstead" hidden></button><div id="micnote" class="note" aria-live="polite"></div><div id="typeInstead" class="note"></div></div>
+            <div class="transferReply" id="transferReply" hidden>
+                <div aria-live="polite"><strong>Ответ о переводе денег</strong><span id="transferText"></span></div>
+                <button type="button" class="primary" id="sendTransfer" aria-describedby="transferText" aria-label="Отправить ответ о переводе денег">Отправить</button>
+            </div>
             <select id="samples"></select>
-            <form id="send"><input type="text" id="entry" autocomplete="off" maxlength="360" required><button class="primary" id="sendbutton"></button></form>
+            <form id="send"><input type="text" id="entry" autocomplete="off" maxlength="360" required><button class="primary" id="sendbutton" type="submit"></button></form>
             <div id="hint" role="status"></div>
         </section>
         <aside id="side" class="panel"></aside>
@@ -564,6 +613,13 @@
 
     const copy={
         uz:{
+            "keep": "Shu kartani qoldirish",
+            "decline": "Bu menga to‘g‘ri kelmaydi",
+            "declined": "Siz taklifni rad etdingiz",
+            "afterDecline": "Ariza rasmiylashtirilmadi. Xodim sizga boshqa kartani taklif qilishi yoki suhbatni yakunlashi mumkin.",
+            "endedWithout": "Suhbat yakunlandi. Ariza rasmiylashtirilmadi.",
+            "currentCard": "Hozirgi tanlov",
+            "chooseOther": "Boshqa kartani tanlasangiz, xodim so‘rovingizni oladi va yangi shartlarni ko‘rsatadi.",
             "intro": "Bank xodimi bilan o‘z tilingizda gaplashing. Savolingizni ovozli yoki yozma tarzda bering. Xodim tarjimani ko‘rib, sizga javob beradi.",
             "micBadge": "Mikrofon yoqilgan",
             "micMore": "Mikrofon yoqilgan, gapirishda davom etishingiz mumkin.",
@@ -631,6 +687,13 @@
             "menu": "Tayyor iboralar · yuborish uchun tanlang"
         },
         en:{
+            "keep": "Keep this card",
+            "decline": "This doesn’t work for me",
+            "declined": "You declined the offer",
+            "afterDecline": "No application was submitted. Your advisor can offer you another card or end the visit.",
+            "endedWithout": "Your visit has ended. No application was submitted.",
+            "currentCard": "Current choice",
+            "chooseOther": "If you choose a different card, your advisor will receive your request and show you the new terms.",
             "intro": "Talk to a bank advisor in your own language. Ask your question aloud or type it. The advisor will see the translation and reply.",
             "micBadge": "Microphone on",
             "micMore": "Microphone on. You can keep speaking.",
@@ -698,6 +761,13 @@
             "menu": "Sample phrases · select to send"
         },
         ky:{
+            "keep": "Ушул картаны калтыруу",
+            "decline": "Бул мага туура келбейт",
+            "declined": "Сиз сунуштан баш тарттыңыз",
+            "afterDecline": "Арыз берилген жок. Кызматкер сизге башка картаны сунуштай алат же маекти аяктай алат.",
+            "endedWithout": "Маек аяктады. Арыз берилген жок.",
+            "currentCard": "Учурдагы тандоо",
+            "chooseOther": "Башка картаны тандасаңыз, кызматкер өтүнүчүңүздү алып, жаңы шарттарды көрсөтөт.",
             "intro": "Банктын кызматкери менен өз тилиңизде сүйлөшүңүз. Сурооңузду оозеки бериңиз же жазыңыз. Кызматкер котормосун көрүп, сизге жооп берет.",
             "micBadge": "Микрофон күйүп турат",
             "micMore": "Микрофон күйүп турат, сүйлөй берсеңиз болот.",
@@ -765,6 +835,13 @@
             "menu": "Даяр сүйлөмдөр · жөнөтүү үчүн тандаңыз"
         },
         kk:{
+            "keep": "Осы картаны қалдыру",
+            "decline": "Бұл маған сәйкес келмейді",
+            "declined": "Сіз ұсыныстан бас тарттыңыз",
+            "afterDecline": "Өтінім берілген жоқ. Қызметкер сізге басқа картаны ұсына алады немесе кеңесті аяқтай алады.",
+            "endedWithout": "Кеңес аяқталды. Өтінім берілген жоқ.",
+            "currentCard": "Қазіргі таңдау",
+            "chooseOther": "Басқа картаны таңдасаңыз, қызметкер сұрауыңызды алып, жаңа шарттарды көрсетеді.",
             "intro": "Банк қызметкерімен өз тіліңізде сөйлесіңіз. Сұрағыңызды ауызша қойыңыз немесе жазыңыз. Қызметкер аударманы көріп, сізге жауап береді.",
             "micBadge": "Микрофон қосулы",
             "micMore": "Микрофон қосулы, сөйлей беріңіз.",
@@ -832,6 +909,13 @@
             "menu": "Дайын сөйлемдер · жіберу үшін таңдаңыз"
         },
         tg:{
+            "keep": "Ҳамин кортро нигоҳ доштан",
+            "decline": "Ин ба ман мувофиқ нест",
+            "declined": "Шумо пешниҳодро рад кардед",
+            "afterDecline": "Дархост ирсол нашуд. Корманд метавонад ба шумо корти дигар пешниҳод кунад ё суҳбатро ба анҷом расонад.",
+            "endedWithout": "Суҳбат ба охир расид. Дархост ирсол нашуд.",
+            "currentCard": "Интихоби ҷорӣ",
+            "chooseOther": "Агар корти дигарро интихоб кунед, корманд дархости шуморо мегирад ва шартҳои навро нишон медиҳад.",
             "intro": "Бо корманди бонк ба забони худ суҳбат кунед. Саволатонро шифоҳӣ диҳед ё нависед. Корманд тарҷумаро мебинад ва ба шумо ҷавоб медиҳад.",
             "micBadge": "Микрофон фаъол аст",
             "micMore": "Микрофон фаъол аст, метавонед суханро давом диҳед.",
@@ -1206,16 +1290,18 @@
         const iso=day||businessDate(new Date(),cards[index].workdays);
         return '<time datetime="'+escapeText(iso)+'">'+escapeText(formatDate(iso,client?lang:'ru'))+'</time>';
     }
+    function monthlyFee(c){
+        return client?local('perMonth').replace('{amount}',money(c.monthly)):money(c.monthly)+' в месяц';
+    }
     function offerDetails(v){
         const k=v.offer, c=cards[k], date=dateText(k,v.pickupDate);
-        const monthly=client?local('perMonth').replace('{amount}',money(c.monthly)):money(c.monthly)+' в месяц';
         const row=(field,name,value)=>'<div data-field="'+field+'"><span>'+name+'</span><b>'+value+'</b></div>';
         const note=date?'<small>'+role(local('exactDate'),'Точную дату уточните у сотрудника')+'</small>':'';
         return '<div class="terms">'+
             row('issue',role(local('fee'),'Выпуск'),money(c.issue))+
             row('ready',role(local('ready'),'Срок получения'),duration(k)+date+note)+
             row('doc',role(local('doc'),'Документ'),role(local(c.document),'Паспорт'))+
-            row('service',role(local('service'),'Обслуживание'),monthly)+'</div>';
+            row('service',role(local('service'),'Обслуживание'),monthlyFee(c))+'</div>';
     }
     let highlightTimer;
     function syncHighlight(v){
@@ -1226,12 +1312,27 @@
         row.classList.toggle('highlight',remaining>0);
         if(remaining>0)highlightTimer=setTimeout(()=>row.classList.remove('highlight'),remaining);
     }
-    function clientChoices(){
-        return '<h2>'+local('chooseTitle')+'</h2><p class="note">'+local('chooseNote')+'</p>'+
-            cards.map((c,n)=>button('request-'+n,card(n)+'<span><strong>'+labels[n][0]+'</strong>'+
-            '<small>'+local('fee')+' · '+money(c.issue)+'</small><small>'+duration(n)+
-            (c.workdays?' · '+dateText(n):'')+'</small></span>'+icon('next'),'option clientChoice')).join('');
+    // Comparing cards is private to this tab, until the customer requests a different one.
+    let comparing=null;
+    function choiceKey(v){
+        if(!v||v.done||v.declined||v.issued||v.step===5)return null;
+        const current=v.offer??v.requested;
+        return current==null?null:[id,v.offerVersion||0,v.offer,v.requested].join(':');
     }
+    function clientChoices(v){
+        const current=v.offer??v.requested;
+        return '<h2>'+local('chooseTitle')+'</h2><p class="note">'+local('chooseOther')+'</p>'+
+            cards.map((c,n)=>{
+                const same=n===current;
+                const selected=same?'<span class="selection">'+local('currentCard')+'</span>':'';
+                return button(same?'keep':'request-'+n,card(n)+'<span>'+selected+'<strong>'+labels[n][0]+'</strong>'+
+                    '<small>'+local('fee')+' · '+money(c.issue)+'</small>'+
+                    '<small>'+duration(n)+(c.workdays?' · '+dateText(n,same?v.pickupDate:''):'')+'</small>'+
+                    '<small>'+local('service')+' · '+monthlyFee(c)+'</small></span>'+icon(same?'ok':'next'),
+                    'option clientChoice'+(same?' chosen':''));
+            }).join('')+(current==null?'':button('keep',local('keep'),'keepCard'));
+    }
+
     function requestSent(v){
         return '<div class="requestSent" role="status"><span>'+icon('ok')+local('sentTitle')+'</span><h2>'+
             labels[v.requested][0]+'</h2><p>'+local('sentNote')+'</p></div>'+button('change',local('change'),'changeCard');
@@ -1246,21 +1347,61 @@
     }
 
     const translations=new Map();
-    async function translate(t){
+    let checkedRoom='';
+    const pairKey=opt=>opt.sourceLanguage+'-'+opt.targetLanguage;
+    const direction=(fromClient=client)=>({
+        sourceLanguage:fromClient?lang:'ru',targetLanguage:fromClient?'ru':lang
+    });
+    const availablePairs=new Map();
+    async function supportsPair(opt){
+        const room=id,code=lang,api=window.Translator;
+        let timer,ready=false;
+        try{
+            if(api?.availability&&api.create){
+                const timeout=new Promise(resolve=>{timer=setTimeout(()=>resolve('unavailable'),500)});
+                ready=await Promise.race([api.availability(opt),timeout])==='available';
+            }
+        }catch{ready=false}finally{clearTimeout(timer)}
+        if(room!==id||lang!==code||read()?.done)return false;
+        if(!client){
+            availablePairs.set(pairKey(opt),ready);
+            el('translationInfo').hidden=![...availablePairs.values()].includes(false);
+        }
+        return ready;
+    }
+    function checkVisit(v){
+        const visit=v?.language&&!v.done?id+':'+v.language:'';
+        if(visit===checkedRoom)return;
+        checkedRoom=visit;
+        availablePairs.clear();
+        el('translationInfo').hidden=true;
+        if(visit&&!client){
+            supportsPair(direction(true));
+            supportsPair(direction(false));
+        }
+    }
+    async function translate(t,readyPair){
         const fast=known(t,client);if(fast)return fast;
         if(!lang||!window.Translator)return '';
-        const opt={sourceLanguage:role(lang,'ru'),targetLanguage:role('ru',lang)};
-        const key=opt.sourceLanguage+'-'+opt.targetLanguage;
+        const opt=readyPair||direction(),key=pairKey(opt);
+        if(!readyPair&&!await supportsPair(opt))return '';
         try{
-            if(!translations.has(key)){
-                const state=await Translator.availability(opt);
-                if(state==='unavailable'||(state!=='available'&&!navigator.userActivation?.isActive))return '';
-                translations.set(key,Translator.create(opt));
-            }
+            if(!translations.has(key))translations.set(key,Translator.create(opt));
             const translator=await translations.get(key);
             return (await translator.translate(t)).trim();
         }catch{translations.delete(key);return ''}
     }
+    function needsTransferReply(v){
+        if(client||!v?.language||v.done)return false;
+        const answer=normalize(transferPhrases[2][1]);
+        for(let i=v.log.length-1;i>=0;i--){
+            const m=v.log[i];
+            if(m.from==='e'&&normalize(m.text)===answer)return false;
+            if(m.from==='c'&&(m.text===local('sendHome')||m.text===local('getsMoney')))return true;
+        }
+        return false;
+    }
+
     let openTimer, pendingVisit;
     const openLink=el('open');
     const linkHelp=el('linkHelp');
@@ -1339,7 +1480,7 @@
         id=pendingVisit||crypto.randomUUID();pendingVisit=null;
         hideLinkHelp();sessionStorage.setItem(sid,id);
         localStorage.setItem(prefix+id,JSON.stringify({
-            opened:false,language:'',offer:null,approved:false,doc:false,done:false,log:[],changes:false,
+            opened:false,language:'',offer:null,offerVersion:0,declined:false,approved:false,doc:false,done:false,log:[],changes:false,
             step:0,issued:false,sent:[],resume:0,requested:null,previousOffer:null,pickupDate:'',highlightUntil:0
         }));
         bind();revision='';shownLog='';el('entry').value='';hint('');preview('');render();
@@ -1441,8 +1582,11 @@
         const t=input.trim().slice(0,360);
         if(!t)return;
         const room=id,key=crypto.randomUUID(),fast=known(t,client);
-        const pending=!fast&&!!window.Translator;
-        const deadline=pending?Date.now()+TRANSLATION_LIMIT:0;
+        const opt=direction(),started=Date.now();
+        // Unsupported pairs never publish a pending status to either screen.
+        const pending=!fast&&!!window.Translator&&await supportsPair(opt);
+        if(id!==room)return;
+        const deadline=pending?started+TRANSLATION_LIMIT:0;
         const message={key,from:client?'c':'e',text:t,translation:fast,pending,deadline};
         if(!update(v=>{
             if(!v.language)return false;
@@ -1456,7 +1600,7 @@
         if(!pending)return;
         let timer;
         const timeout=new Promise(resolve=>{timer=setTimeout(()=>resolve(''),Math.max(0,deadline-Date.now()))});
-        const result=await Promise.race([translate(t),timeout]);
+        const result=await Promise.race([translate(t,opt),timeout]);
         clearTimeout(timer);
         if(room!==id)return;
         update(v=>{
@@ -1483,46 +1627,77 @@
         v.doc=false;
         v.sent=v.sent.filter(k=>k!=='confirm'&&k!=='passport');
     }
+    function presentOffer(v,n){
+        const previous=v.offer??v.previousOffer;
+        if(v.offer!==n||v.declined){
+            resetOffer(v);
+            v.offerVersion=(v.offerVersion||0)+1;
+            v.pickupDate=cards[n].workdays?businessDate(new Date(),cards[n].workdays):'';
+            v.highlightUntil=previous!=null&&previous!==n?Date.now()+3000:0;
+        }
+        v.offer=n;v.requested=null;v.previousOffer=null;
+        v.declined=false;v.step=3;v.changes=false;
+    }
+    function finishVisit(v){
+        if(v.log.at(-1)?.from!=='e'||v.log.at(-1)?.text!==lines.bye[1]){
+            v.sent=v.sent.filter(k=>k!=='bye');
+            addLine(v,'bye');
+        }
+        for(const m of v.log)m.pending=false;
+        v.step=5;v.done=true;
+    }
     function action(a){
         if(a==='start'&&!client&&(!read()||read()?.done)){start();return}
+        if(client&&(a==='change'||a==='keep')){
+            const key=choiceKey(read());
+            if(!key||key!==displayedChoice)return;
+            comparing=a==='change'?key:null;
+            render();
+            const target=a==='change'?'.clientChoice:not(.chosen)':'.changeCard';
+            el('side').querySelector(target)?.focus({preventScroll:true});
+            return;
+        }
         update(v=>{
             if(client&&!v.language){
                 const chosen=Object.keys(locale).find(code=>locale[code].action===a);
                 if(!chosen)return false;
                 v.language=chosen;return;
             }
-            if(!v.language)return false;
             if(client){
-                if(v.issued||v.step===5)return false;
-                if(a==='change'&&(v.offer!==null||v.changes)){
+                if(v.issued||v.declined||v.step===5||choiceKey(v)!==displayedChoice)return false;
+                if(/^request-[01]$/.test(a)&&(comparing!==null||(v.changes&&v.requested==null))){
+                    const requested=Number(a.slice(-1));
+                    if(requested===(v.offer??v.requested))return false;
                     if(v.offer!==null)v.previousOffer=v.offer;
                     resetOffer(v);
-                    v.offer=null;v.requested=null;v.step=2;v.changes=true;
+                    v.offer=null;v.requested=requested;v.step=2;v.changes=true;
                     v.pickupDate='';v.highlightUntil=0;
-                    v.sent=v.sent.filter(k=>k!=='type');return;
+                    v.sent=v.sent.filter(k=>k!=='type');
+                    comparing=null;return;
                 }
-                if(v.changes&&v.offer===null&&/^request-[01]$/.test(a)){
-                    v.requested=Number(a.slice(-1));v.step=2;
-                    resetOffer(v);return;
+                if(v.offer===null||v.changes||comparing!==null)return false;
+                if(a==='decline'){
+                    resetOffer(v);
+                    v.declined=true;v.highlightUntil=0;
+                    return;
                 }
-                if(a==='accept'&&v.offer!==null&&!v.changes&&!v.approved&&v.offer===displayedOffer){
-                    v.approved=true;return;
-                }
+                if(a==='accept'&&!v.approved){v.approved=true;return}
                 return false;
             }
-            if(a==='say'){
+            // No navigation, document check or completion can bypass a refusal.
+            if(v.declined){
+                if(a==='alternative'&&v.offer!==null&&v.offer===displayedOffer){
+                    presentOffer(v,1-v.offer);return;
+                }
+                if(a==='finish-declined'&&!v.issued){finishVisit(v);return}
+                return false;
+            }
+            if(a==='say'&&v.language){
                 addLine(v,sayAt[v.step]);return;
             }
-            if(a==='goodbye'&&v.step===5){
-                if(v.log.at(-1)?.from!=='e'||v.log.at(-1)?.text!==lines.bye[1]){
-                    v.sent=v.sent.filter(k=>k!=='bye');
-                    addLine(v,'bye');
-                }
-                v.log.forEach(m=>{if(m.pending)m.pending=false});
-                v.done=true;return;
-            }
+            if(a==='goodbye'&&v.step===5){finishVisit(v);return}
             if(v.issued)return false;
-            if(a==='closing'&&v.step<5){
+            if(a==='closing'&&v.language&&v.step<5){
                 v.resume=v.step;v.step=5;return;
             }
             if(a==='back'&&v.step>0){
@@ -1534,18 +1709,12 @@
             if(a==='next'&&(v.step<2||(v.step===3&&v.doc))){
                 v.step++;return;
             }
+            if(!v.language)return false;
             if(v.step===2&&(a==='0'||a==='1')){
                 if(v.changes&&v.requested==null)return false;
-                const n=Number(a),previous=v.offer??v.previousOffer;
-                if(v.offer!==n){
-                    resetOffer(v);
-                    v.pickupDate=cards[n].workdays?businessDate(new Date(),cards[n].workdays):'';
-                    v.highlightUntil=previous!=null&&previous!==n?Date.now()+3000:0;
-                }
-                v.offer=n;v.requested=null;v.previousOffer=null;
-                v.step=3;v.changes=false;return;
+                presentOffer(v,Number(a));return;
             }
-            if(v.offer===null)return false;
+            if(v.offer===null||v.changes||choiceKey(v)!==displayedChoice)return false;
             if(a==='doc'&&v.step===3){v.doc=!v.doc;return}
             if(a==='complete'&&v.step===4&&v.approved&&v.doc){
                 v.issued=true;v.step=5;return;
@@ -1553,6 +1722,7 @@
             return false;
         });
     }
+
     const icons={
         plane:'M21 3 10 14m11-11-7 18-4-7-7-4Z',
         next:'M4 12h16m-7-7 7 7-7 7',
@@ -1569,15 +1739,24 @@
         const title='<div class="flowTitle"><h2>Сценарий обслуживания</h2><span class="tag" role="status">'+count+'</span></div>';
         const product='<div class="product"><div class="'+(k===1?'named':'')+'"><h3>'+(k===null?'Дебетовая карта':labels[k][1])+'</h3><p>'+(k===null?'Выпуск · '+money(cards[0].issue):'Условия карты')+'</p></div><div class="art"><svg viewBox="0 0 360 226" aria-hidden="true"><defs><linearGradient id="base" x1="0" y1="0" x2="1" y2=".8"><stop stop-color="#00b981"/><stop offset=".4" stop-color="#009367"/><stop offset="1" stop-color="#00493e"/></linearGradient><linearGradient id="band" x1=".9" y1="0" x2=".05" y2=".65"><stop stop-color="#a7ffc5"/><stop offset=".5" stop-color="#0ff7a1" stop-opacity=".58"/><stop offset="1" stop-color="#00976b" stop-opacity="0"/></linearGradient><linearGradient id="chip"><stop stop-color="#cea664"/><stop offset=".35" stop-color="#fff1b9"/><stop offset="1" stop-color="#ffcd80"/></linearGradient><clipPath id="frame"><rect width="360" height="226" rx="19"/></clipPath><path id="wave" d="M-20 185C157 262 161 36 276 5S400 -116 445 -110" fill="none" stroke="#c7ffe1" stroke-width=".9"/></defs><g clip-path="url(#frame)"><rect width="360" height="226" fill="url(#base)"/><path d="M-80 135C222 313 93 22 411 -54L371 20C190 30 128 335 -80 135" fill="url(#band)"/><path d="M-90 148C216 397 220 -117 539 -53L411 100C183 105 130 361 -90 148" fill="url(#band)" opacity=".48"/><g opacity=".38"><use href="#wave" transform="translate(2 3)"/><use href="#wave" transform="translate(4 6)"/><use href="#wave" transform="translate(6 9)"/><use href="#wave" transform="translate(8 12)"/><use href="#wave" transform="translate(10 15)"/><use href="#wave" transform="translate(12 18)"/><use href="#wave" transform="translate(14 21)"/><use href="#wave" transform="translate(16 24)"/><use href="#wave" transform="translate(18 27)"/><use href="#wave" transform="translate(20 30)"/><use href="#wave" transform="translate(22 33)"/><use href="#wave" transform="translate(24 36)"/><use href="#wave" transform="translate(26 39)"/><use href="#wave" transform="translate(28 42)"/><use href="#wave" transform="translate(30 45)"/><use href="#wave" transform="translate(32 48)"/><use href="#wave" transform="translate(34 51)"/><use href="#wave" transform="translate(36 54)"/><use href="#wave" transform="translate(38 57)"/><use href="#wave" transform="translate(40 60)"/><use href="#wave" transform="translate(42 63)"/><use href="#wave" transform="translate(44 66)"/><use href="#wave" transform="translate(46 69)"/><use href="#wave" transform="translate(48 72)"/><use href="#wave" transform="translate(50 75)"/><use href="#wave" transform="translate(52 78)"/><use href="#wave" transform="translate(54 81)"/><use href="#wave" transform="translate(56 84)"/><use href="#wave" transform="translate(58 87)"/><use href="#wave" transform="translate(60 90)"/><use href="#wave" transform="translate(62 93)"/><use href="#wave" transform="translate(64 96)"/><use href="#wave" transform="translate(66 99)"/><use href="#wave" transform="translate(68 102)"/><use href="#wave" transform="translate(70 105)"/><use href="#wave" transform="translate(72 108)"/><use href="#wave" transform="translate(74 111)"/><use href="#wave" transform="translate(76 114)"/><use href="#wave" transform="translate(78 117)"/><use href="#wave" transform="translate(80 120)"/></g><g transform="translate(28 88)"><rect width="54" height="42" rx="8" fill="url(#chip)"/><path d="M12 0L22 12H32L42 0M12 42L22 30H32L42 42M0 12H15V30H0M0 21H15M54 12H39V30H54M54 21H39M22 12L18 21L22 30M32 30L36 21L32 12" fill="none" stroke="#927446" stroke-width="1.2"/></g><g transform="translate(94 108)" stroke="white" stroke-width="2.7" fill="none" stroke-linecap="round"><path d="M0 -6Q4 0 0 6M6 -9Q12 0 6 9M12 -12Q20 0 12 12M18 -15Q28 0 18 15"/></g><rect x="1" y="1" rx="18" width="358" height="224" stroke="#fff" stroke-opacity=".32" stroke-width="2" fill="none"/></g></svg></div></div>';
         if(v.done)return title+'<div class="conclusion">'+icon('ok')+'<h2>Визит завершён</h2><p>Прощание отправлено клиенту.</p><p class="note">'+(v.issued?labels[k][1]+' · '+duration(k):'Без оформления карты')+'</p></div>'+button('start','Новый визит '+icon('next'),'primary');
+        if(v.declined){
+            const alternative=1-k;
+            return title+product+'<div class="declined" role="status"><h2>Клиент отказался от предложения</h2>'+
+                '<p>Оформление остановлено. Предложите другую карту или завершите визит без заявки.</p></div>'+
+                '<div class="declinedActions"><div><b>'+labels[alternative][1]+'</b><span class="alternativeName">'+
+                duration(alternative)+' · Выпуск '+money(cards[alternative].issue)+' · Обслуживание '+monthlyFee(cards[alternative])+'</span></div>'+
+                button('alternative','Предложить другую карту','primary')+
+                button('finish-declined','Завершить визит без заявки')+'</div>';
+        }
         const current=sayAt[i],said=v.sent.includes(current);
-        const phrase=button('say','<span>'+lines[current][1]+'</span><strong>'+icon(said?'ok':'plane')+'<span>'+(said?'Отправлено':'Отправить')+'</span></strong>','phrase'+(said?' sent':''),said);
-        let info='',label='Следующий шаг',act='next',disabled=!ready;
+        const phrase=button('say','<span>'+lines[current][1]+'</span><strong>'+icon(said?'ok':'plane')+'<span>'+(said?'Отправлено':'Отправить')+'</span></strong>','phrase'+(said?' sent':''),said||!ready);
+        let info='',label='Следующий шаг',act='next',disabled=false;
         if(i===0){
             info=ready?'<p>Поприветствуйте клиента в чате или лично.</p>'+phrase:'<p>Откройте экран клиента и предложите выбрать язык. Вы увидите вопрос по-русски, а клиент прочитает ваш ответ на своём языке</p>';
         }
         if(i===1){
             info='<p>Уточните, зачем пришёл клиент. Если он уже объяснил цель визита, переходите дальше.</p>'+phrase;
-            label='Перейти к выбору карты';
+            if(!ready)info='<p>Дождитесь выбора языка, чтобы отправить вопрос клиенту.</p>'+phrase;
         }
         if(i===2){
             const requested=v.changes?v.requested:null;
@@ -1585,11 +1764,12 @@
             info=choosing?'<p class="requestNote" role="status">Клиент выбирает карту на своём экране. Дождитесь выбора.</p>':
                 requested!=null?'<p class="requestNote" role="status">Клиент просит другую карту. Выбор клиента — <b>'+labels[requested][1]+'</b>. Нажмите на карту, чтобы показать условия.</p>':
                 '<p>'+(k!==null?'При смене карты потребуется новое согласие. ':'')+'Выберите карту, чтобы показать условия клиенту.</p>';
+            if(!ready)info='<p>Клиенту нужно выбрать язык, чтобы увидеть условия карты.</p>';
             info+=cards.map((c,n)=>button(n,card(n)+'<span>'+labels[n][1]+
                 '<small>'+duration(n)+(c.workdays?' · '+dateText(n):'')+' · '+money(c.issue)+'</small></span>'+
-                icon('next'),'option'+(requested===n||k===n?' chosen':''),choosing)).join('');
+                icon('next'),'option'+(requested===n||k===n?' chosen':''),choosing||!ready)).join('');
             label='';
-            if(!v.changes)info+=button('say',icon(said?'ok':'plane')+(said?'Вопрос отправлен':'Уточнить тип карты в чате'),'textbutton',said);
+            if(!v.changes)info+=button('say',icon(said?'ok':'plane')+(said?'Вопрос отправлен':'Уточнить тип карты в чате'),'textbutton',said||!ready);
         }
         if(i===3){
             info='<p>Сверьте документ без ввода личных данных.</p>'+phrase+'<label><input type="checkbox" data-action="doc" '+(v.doc?'checked':'')+'>Документ проверен</label>';
@@ -1612,7 +1792,10 @@
             return '<li class="'+status+'" '+(i===n?'aria-current="step"':'')+'>'+(changeable?button('jump-'+n,heading,'stepTitle'):'<div class="stepTitle">'+heading+'</div>')+(n===i?'<div class="stepInfo">'+info+'</div>':'')+'</li>';
         }).join('');
         const back=i&&!v.issued?'<button type="button" data-action="back" title="Вернуться назад" aria-label="Назад">'+icon('prev')+(i===2?' Назад':'')+'</button>':'';
-        return title+product+(k!==null?offerDetails(v):'')+'<ol class="timeline">'+list+'</ol><div class="flowNav">'+back+(label?button(act,label+icon(act==='goodbye'?'plane':act==='complete'?'ok':'next'),'primary',disabled):'')+'</div>';
+        const unsent=i<2&&!said;
+        const warning=unsent?'<p class="stepWarning" id="stepWarning" role="status">'+
+            (i===0?'Приветствие не отправлено. Клиент его не увидит':'Вопрос о цели визита не отправлен. Клиент его не увидит')+'</p>':'';
+        return title+product+(k!==null?offerDetails(v):'')+'<ol class="timeline">'+list+'</ol><div class="flowNav">'+back+(label?button(act,label+icon(act==='goodbye'?'plane':act==='complete'?'ok':'next'),'primary',disabled):'')+'</div>'+warning;
     }
     function side(v){
         if(!client)return employeePane(v);
@@ -1620,16 +1803,19 @@
         const title=local('issued');
         const practice='<small>'+local('demo')+'</small>';
         const questions=local('questions');
-        if(v.done)return '<div class="conclusion">'+icon('ok')+'<h2>'+local('thanks')+'</h2><p>'+local('wish')+'</p>'+(v.issued?'<div class="ok">'+title+'<br>'+labels[k][0]+' · '+duration(k)+(v.pickupDate?' · '+dateText(k,v.pickupDate):'')+'</div>'+practice:'<small>'+local('ended')+'</small>')+'</div>';
+        if(v.done)return '<div class="conclusion">'+icon('ok')+'<h2>'+local('thanks')+'</h2><p>'+local('wish')+'</p>'+(v.issued?'<div class="ok">'+title+'<br>'+labels[k][0]+' · '+duration(k)+(v.pickupDate?' · '+dateText(k,v.pickupDate):'')+'</div>'+practice:'<small>'+local(v.declined?'endedWithout':'ended')+'</small>')+'</div>';
         if(v.step===5&&!v.issued)return '<h2>'+questions+'</h2><p>'+local('canSend')+'</p>';
+        if(v.declined)return '<div class="declined" role="status"><h2>'+local('declined')+'</h2><p>'+local('afterDecline')+'</p></div>';
+        if(comparing!==null)return clientChoices(v);
         if(k===null){
-            if(v.changes)return v.requested==null?clientChoices():requestSent(v);
+            if(v.changes)return v.requested==null?clientChoices(v):requestSent(v);
             const help=local('howTo');
             return '<h2>'+local('help')+'</h2><p>'+help+'</p><div class="ok">'+local('example')+'</div><p class="note">'+local('offerHelp')+'</p>';
         }
         const html=clientOffer(v);
         if(v.issued)return html+'<p>'+questions+' '+local('continue')+'</p>'+practice;
-        return html+(v.approved?'<div class="ok" role="status">'+local('wait')+'</div>':button('accept',local('agree'),'primary'));
+        const consent=v.approved?'<div class="ok" role="status">'+local('wait')+'</div>':button('accept',local('agree'),'primary');
+        return html+'<div class="decision">'+consent+button('decline',local('decline'),'decline')+'</div>';
     }
     function languageScreen(){
         const arrow='<svg width="24" height="24" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>';
@@ -1641,12 +1827,15 @@
               '<span class="languageName">'+item.label+'<small lang="ru">'+item.name+'</small></span>'+
               '<span id="intro-'+key+'" class="introText">'+copy[key].intro+'</span>'+arrow+'</button>').join('')+'</div>';
     }
-    let displayedOffer=null;
+    let displayedOffer=null,displayedChoice=null;
     function render(){
         const v=read(),ready=!!v?.language,done=!!v?.done;
         watchTranslations(v);
         if(client&&(!v||done)&&active)stopVoice();
         if(v)applyLanguage(v.language);else if(!known)applyLanguage('');
+        if(comparing!==null&&comparing!==choiceKey(v))comparing=null;
+        checkVisit(v);
+        if(!client)el('transferReply').hidden=!needsTransferReply(v);
         el('launch').hidden=client;
         if(!client){
             const launchText=done?'Начать новый визит':v?.opened||ready?'Вернуться к диалогу':'Открыть экран клиента';
@@ -1659,7 +1848,7 @@
                 setClientLink(pendingVisit||id);
             }
         }
-        el('end').hidden=client||!ready||done||v?.step===5;
+        el('end').hidden=client||!ready||done||v?.step===5||!!v?.declined;
         el('status').title=ready?role(locale[lang].label,locale[lang].name):'';
         el('status').className='status'+(ready?'':' off');
         el('status').hidden=client&&!ready;
@@ -1672,10 +1861,13 @@
                 languageScreen();
             return;
         }
-        const next=JSON.stringify([v.language,v.offer,v.approved,v.doc,v.done,v.changes,v.requested,v.pickupDate,v.highlightUntil,v.step,v.issued,v.sent]);
+        const next=JSON.stringify([v.language,v.offer,v.approved,v.doc,v.done,v.declined,v.offerVersion,comparing,v.changes,v.requested,v.pickupDate,v.highlightUntil,v.step,v.issued,v.sent]);
         if(revision!==next){
-            displayedOffer=v.offer;
+            displayedOffer=v.offer;displayedChoice=choiceKey(v);
             el('side').innerHTML=side(v);revision=next;
+            if(!client&&el('stepWarning')){
+                el('side').querySelector('[data-action="next"]').setAttribute('aria-describedby','stepWarning');
+            }
             syncHighlight(v);
             el('grid').classList.toggle('hasOffer',v.offer!==null||v.changes||done);
             el('badge').textContent=done?role(local('finished'),'Завершено'):ready?lang.toUpperCase()+' ⇄ RU':'5 языков';
@@ -1705,6 +1897,8 @@
     }
     function micStatus(msg){
         syncMic();
+        el('mic').hidden=false;
+        el('mic').setAttribute('aria-label',active?local('micOff'):local('micOn'));
         el('mic').setAttribute('aria-pressed',String(active));
         el('mic').className=active?'on':'primary';
         el('mic').innerHTML=micIcon+(active?local('micOff'):local('micOn'));
@@ -1796,6 +1990,11 @@
     el('send').onsubmit=e=>{e.preventDefault();send(el('entry').value);el('entry').value=''};
     el('mic').onclick=()=>active?stopVoice('',true):startVoice();
     if(!client){
+        el('transferText').textContent=transferPhrases[2][1];
+        el('sendTransfer').innerHTML='Отправить'+icon('plane');
+        el('sendTransfer').onclick=()=>{
+            if(needsTransferReply(read()))send(transferPhrases[2][1]);
+        };
         // The actual navigation belongs to the browser's link click, including Ctrl/⌘+click.
         openLink.addEventListener('click',()=>{
             ensureVisit();
