@@ -388,7 +388,6 @@
             ['Sizga darhol beriladigan karta kerakmi yoki ismingiz yozilgan kartami?','Вам нужна моментальная или именная карта?'],
             ['Darhol beriladigan kartani bugun olishingiz mumkin.','Моментальную карту можно получить сегодня.'],
             ['Ismingiz yozilgan karta uch ish kunida tayyor bo‘ladi.','Именная карта будет готова через три рабочих дня.'],
-            ['Karta chiqarish bepul. Iltimos, pasportingizni ko‘rsating.','Выпуск бесплатный. Покажите, пожалуйста, паспорт.'],
             ['Ekrandagi shartlarni ko‘rib chiqing.','Проверьте условия на вашем экране.'],
             ['Iltimos, savolingizni boshqacha ayta olasizmi?','Пожалуйста, уточните ваш запрос.'],
             ['Yana qanday yordam bera olaman?','Чем ещё могу помочь?']
@@ -429,7 +428,7 @@
             ['Pasport kerakmi?','Нужен ли паспорт?'],['Pasport yetarlimi?','Достаточно ли паспорта?'],
             ['Qaysi hujjatlar kerak?','Какие документы нужны?'],['Qancha turadi?','Сколько стоит?'],
             ['Karta qancha turadi?','Сколько стоит карта?'],['Bu bepulmi?','Это бесплатно?'],
-            ['Karta chiqarish bepulmi?','Выпуск карты бесплатный?'],['Bepul','Бесплатно'],['Karta chiqarish bepul.','Выпуск карты бесплатный.'],
+            ['Karta chiqarish bepulmi?','Выпуск карты бесплатный?'],
             ['Yillik xizmat haqi qancha?','Сколько стоит годовое обслуживание?'],
             ['Komissiya bormi?','Есть ли комиссия?'],['Qancha vaqt ketadi?','Сколько времени это займёт?'],
             ['Karta qachon tayyor bo‘ladi?','Когда будет готова карта?'],['Bugun olsam bo‘ladimi?','Можно получить сегодня?'],
@@ -468,7 +467,6 @@
                 const found=pairs.find(p=>normalize(p[1])===ru);if(found)return found[0];
                 if(/^(?:покажите|предъявите|дайте|покажите пожалуйста) (?:ваш |свой )?паспорт$/.test(ru))return lines.passport[0];
                 if(/^(чем (?:вам |я могу вам |я могу |могу вам )?помочь|что вас привело|по какому вопросу вы пришли)$/.test(ru))return 'Sizga qanday yordam bera olaman?';
-                if(/^(?:оформление|выпуск|выдача)(?: карты)? (?:бесплатн(?:ое|ый|ая)|бесплатно|стоит 0 рублей)$/.test(ru))return 'Karta chiqarish bepul.';
                 if(/^(?:карта |ваша карта |именная карта )?(?:будет готова |готова )?через (три|3) рабочих дня$/.test(ru))return 'Karta uch ish kunida tayyor bo‘ladi.';
                 if(/^(?:можно забрать|можно получить|можно взять) (?:карту )?сегодня$/.test(ru))return 'Kartani bugun olishingiz mumkin.';
                 if(/^(?:вы )?(?:согласны с условиями|подтверждаете условия)$/.test(ru))return 'Shartlarga rozimisiz?';
@@ -520,7 +518,6 @@
             ["Would you like an instant card or a personalized card?","Вам нужна моментальная или именная карта?"],
             ["You can pick up an instant card today.","Моментальную карту можно получить сегодня."],
             ["A personalized card takes three business days.","Именная карта будет готова через три рабочих дня."],
-            ["There is no issue fee. Please show your passport.","Выпуск бесплатный. Покажите, пожалуйста, паспорт."],
             ["Please review the terms on your screen.","Проверьте условия на вашем экране."],
             ["Could you please rephrase that?","Пожалуйста, уточните ваш запрос."],
             ["How else can I help you?","Чем ещё могу помочь?"]
@@ -553,7 +550,6 @@
             ['Is there a fee?','Есть ли комиссия?'],['Is it free?','Это бесплатно?'],
             ['How much is the annual fee?','Сколько стоит годовое обслуживание?'],
             ['How much is the service fee?','Сколько стоит обслуживание?'],['How much is the card?','Сколько стоит карта?'],
-            ['There is no issue fee.','Выпуск карты бесплатный.'],['Free','Бесплатно'],
             ['How long will it take?','Сколько времени это займёт?'],['When will my card be ready?','Когда будет готова моя карта?'],
             ['Can I get it today?','Можно получить сегодня?'],['Today','Сегодня'],['Tomorrow','Завтра'],
             ['Three business days','Три рабочих дня'],['You can pick up the card today.','Карту можно получить сегодня.'],
@@ -579,7 +575,6 @@
                 const hit=lookup(ru);if(hit)return hit;
                 if(/^(?:покажите|предъявите|дайте|покажите пожалуйста) (?:ваш |свой )?паспорт$/.test(ru))return lines.passport[0];
                 if(/^(чем (?:вам |я могу вам |я могу |могу вам )?помочь|что вас привело|по какому вопросу вы пришли)$/.test(ru))return 'How can I help you?';
-                if(/^(?:оформление|выпуск|выдача)(?: карты)? (?:бесплатн(?:ое|ый|ая)|бесплатно|стоит 0 рублей)$/.test(ru))return 'There is no issue fee.';
                 if(/^(?:карта |ваша карта |именная карта )?(?:будет готова |готова )?через (три|3) рабочих дня$/.test(ru))return 'Your card will be ready in three business days.';
                 if(/^(?:можно забрать|можно получить|можно взять) (?:карту )?сегодня$/.test(ru))return 'You can pick up the card today.';
                 if(/^(?:вы )?(?:согласны с условиями|подтверждаете условия)$/.test(ru))return 'Do you agree to the terms?';
@@ -1015,7 +1010,6 @@
             ["Вам нужна моментальная или именная карта?", "Сизге дароо берилүүчү карта керекпи же аты-жөнүңүз жазылган картабы?", "Сізге бірден берілетін карта керек пе, әлде аты-жөніңіз жазылған карта ма?", "Ба шумо корти фаврӣ лозим аст ё корти номӣ?"],
             ["Моментальную карту можно получить сегодня.", "Дароо берилүүчү картаны бүгүн алсаңыз болот.", "Бірден берілетін картаны бүгін ала аласыз.", "Корти фавриро имрӯз гирифта метавонед."],
             ["Именная карта будет готова через три рабочих дня.", "Аты-жөнүңүз жазылган карта үч жумуш күнүндө даяр болот.", "Аты-жөніңіз жазылған карта үш жұмыс күнінде дайын болады.", "Корти номӣ баъди се рӯзи корӣ омода мешавад."],
-            ["Выпуск бесплатный. Покажите, пожалуйста, паспорт.", "Карта акысыз чыгарылат. Паспортуңузду көрсөтүңүзчү.", "Карта тегін шығарылады. Төлқұжатыңызды көрсетіңізші.", "Корт ройгон бароварда мешавад. Лутфан, шиносномаатонро нишон диҳед."],
             ["Проверьте условия на вашем экране.", "Экраныңыздагы шарттарды текшериңиз.", "Экрандағы шарттарды тексеріңіз.", "Шартҳоро дар экрани худ санҷед."],
             ["Пожалуйста, уточните ваш запрос.", "Сураныч, өтүнүчүңүздү тактап бериңиз.", "Өтінішіңізді нақтылаңызшы.", "Лутфан, дархости худро дақиқтар баён кунед."],
             ["Чем ещё могу помочь?", "Дагы кандай жардам бере алам?", "Тағы қалай көмектесе аламын?", "Боз чӣ гуна кумак карда метавонам?"]
@@ -1068,8 +1062,6 @@
             ["Сколько стоит годовое обслуживание?", "Жылдык тейлөө акысы канча?", "Жылдық қызмет көрсету ақысы қанша?", "Ҳаққи хизматрасонии солона чанд пул аст?"],
             ["Есть ли комиссия?", "Комиссия барбы?", "Комиссия бар ма?", "Ҳаққи хизмат ҳаст?"],
             ["Это бесплатно?", "Бул бекерби?", "Бұл тегін бе?", "Ин ройгон аст?"],
-            ["Бесплатно", "Акысыз", "Тегін", "Ройгон"],
-            ["Выпуск карты бесплатный.", "Карта акысыз чыгарылат.", "Карта тегін шығарылады.", "Корт ройгон бароварда мешавад."],
             ["Сколько это займёт времени?", "Канча убакыт кетет?", "Қанша уақыт кетеді?", "Ин чӣ қадар вақт мегирад?"],
             ["Завтра", "Эртең", "Ертең", "Пагоҳ"],
             ["Карта будет готова через три рабочих дня?", "Карта үч жумуш күнүндө даяр болобу?", "Карта үш жұмыс күнінде дайын бола ма?", "Корт баъди се рӯзи корӣ омода мешавад?"],
@@ -1133,7 +1125,6 @@
             ["Дебетовая карта", "Дебеттик карта", "Дебеттік карта", "Корти дебетӣ"],
             ["Банковская карта", "Банк картасы", "Банк картасы", "Корти бонкӣ"],
             ["Кредитная карта", "Кредиттик карта", "Кредиттік карта", "Корти қарзӣ"],
-            ["Выпуск бесплатный.", "Карта чыгаруу акысыз.", "Карта шығару тегін.", "Барориши корт ройгон аст."],
             ["Вы можете получить карту сегодня.", "Картаны бүгүн алып кетсеңиз болот.", "Картаны бүгін алып кете аласыз.", "Шумо метавонед кортро имрӯз гиред."],
             ["Карта будет готова через три рабочих дня.", "Карта үч жумуш күнүндө даяр болот.", "Карта үш жұмыс күнінде дайын болады.", "Корт баъди се рӯзи корӣ омода хоҳад шуд."]
         ]
@@ -1168,7 +1159,6 @@
             ['Покажите, пожалуйста, паспорт.',['покажите паспорт','предъявите паспорт','покажите ваш паспорт','дайте паспорт','покажите свой паспорт']],
             ['Требуется паспорт.',['нужен паспорт','вам нужен паспорт','для оформления нужен паспорт']],
             ['У вас есть паспорт?',['есть паспорт','у вас с собой паспорт']],
-            ['Выпуск карты бесплатный.',['карта бесплатная','выпуск карты бесплатно','выпуск карты стоит 0 рублей','оформление карты бесплатно','выпуск карты бесплатный']],
             ['Карту можно получить сегодня.',['можно получить сегодня','карту можно забрать сегодня','можно забрать сегодня','можете забрать карту сегодня']],
             ['Карта будет готова через три рабочих дня.',['карта будет готова через 3 рабочих дня','будет готова через три рабочих дня','через 3 рабочих дня']],
             ['Остались ли у вас вопросы?',['у вас остались вопросы','еще вопросы','есть еще вопросы','остались вопросы']],
@@ -1243,7 +1233,7 @@
     // Both views use these sample conditions. Prices are in roubles.
     const cards=[
         {issue:0, monthly:0, workdays:0, document:'passport'},
-        {issue:0, monthly:0, workdays:3, document:'passport'}
+        {issue:0, monthly:150, workdays:3, document:'passport'}
     ];
     const money=n=>n+' ₽';
     function businessDate(start,days){
@@ -1290,18 +1280,91 @@
         const iso=day||businessDate(new Date(),cards[index].workdays);
         return '<time datetime="'+escapeText(iso)+'">'+escapeText(formatDate(iso,client?lang:'ru'))+'</time>';
     }
-    function monthlyFee(c){
-        return client?local('perMonth').replace('{amount}',money(c.monthly)):money(c.monthly)+' в месяц';
+    // Keep both tabs on the terms of one visit, including visits started before the update.
+    function priceAt(v,n){
+        if(!v)return cards[n];
+        return v.prices?.[n] ?? {issue:cards[n].issue,monthly:v.monthlyFees?.[n]??0};
+    }
+    const issueFee=(v,n)=>money(priceAt(v,n).issue);
+    function monthlyFee(v,n,code=client?lang:'ru'){
+        const fee=money(priceAt(v,n).monthly);
+        return code==='ru'?fee+' в месяц':copy[code].perMonth.replace('{amount}',fee);
+    }
+
+    // Old wordings are input aliases only. Outgoing prices always come from the visit.
+    function pricedPack(code,v){
+        const pack=locale[code].pack;
+        const terms=copy[code];
+        const parts=cards.map((_,n)=>{
+            const [name,ruName]=pack.labels[n];
+            const issue=issueFee(v,n),fee=monthlyFee(v,n,code),ruFee=monthlyFee(v,n,'ru');
+            return [
+                name+' — '+terms.fee.toLowerCase()+' '+issue+', '+terms.service.toLowerCase()+' '+fee+'.',
+                ruName+' — выпуск '+issue+', обслуживание '+ruFee+'.'
+            ];
+        });
+        const comparison=[0,1].map(i=>parts.map(pair=>pair[i]).join(' '));
+        const passport=code==='en'?'Please show your passport.':pack.lines.passport[0];
+        const reply=[comparison[0]+' '+passport,comparison[1]+' '+pack.lines.passport[1]];
+        const replies=pack.replies.slice();
+        replies.splice(6,0,reply);
+        const words={
+            uz:['Bepul','Karta chiqarish bepul.'],
+            en:['Free','There is no issue fee.'],
+            ky:['Акысыз','Карта акысыз чыгарылат.','Карта чыгаруу акысыз.'],
+            kk:['Тегін','Карта тегін шығарылады.','Карта шығару тегін.'],
+            tg:['Ройгон','Корт ройгон бароварда мешавад.','Барориши корт ройгон аст.']
+        }[code];
+        const key=(t,fromClient)=>normalize(t,fromClient&&code==='uz').replace(/\s*[—–-]\s*/g,' ').replace(/\s+/g,' ').trim();
+        const dictionary=[new Map(),new Map()];
+        function pair([text,ru]){
+            dictionary[0].set(key(text,true),ru);
+            dictionary[1].set(key(ru,false),text);
+        }
+        for(const item of [reply,comparison,...parts])pair(item);
+        const sameIssue=priceAt(v,0).issue===priceAt(v,1).issue;
+        if(sameIssue){
+            const cost=issueFee(v,0);
+            const issue=[terms.fee+' — '+cost+'.','Выпуск карты — '+cost+'.'];
+            pair(issue);
+            if(priceAt(v,0).issue===0){
+                dictionary[0].set(key(words[0],true),cost);
+                dictionary[1].set('бесплатно',cost);
+                for(const text of words.slice(1)){
+                    dictionary[0].set(key(text,true),issue[1]);
+                    dictionary[0].set(key(text+' '+passport,true),issue[1]+' '+pack.lines.passport[1]);
+                }
+                dictionary[1].set('карта бесплатная',comparison[0]);
+                dictionary[1].set(key('Выпуск бесплатный. '+pack.lines.passport[1],false),issue[0]+' '+passport);
+            }
+        }
+        function known(text,fromClient){
+            const q=key(text,fromClient);
+            const answer=dictionary[fromClient?0:1].get(q);
+            if(answer)return answer;
+            if(!fromClient&&sameIssue){
+                const ru=q.replace(/^(?:пожалуйста |скажите пожалуйста |здравствуйте )/,'').replace(/ пожалуйста$/,'');
+                const numeric=ru.match(/^(?:оформление|выпуск|выдача)(?: карты)? (?:стоит )?(\d+) (?:₽|рублей|рубля|рубль)$/);
+                const free=/^(?:оформление|выпуск|выдача)(?: карты)? (?:бесплатн(?:ое|ый|ая)|бесплатно)$/.test(ru);
+                const amount=priceAt(v,0).issue;
+                if((numeric&&Number(numeric[1])===amount)||(free&&amount===0)){
+                    if(text.trim().endsWith('?')&&amount===0&&code==='uz')return 'Karta chiqarish bepulmi?';
+                    return terms.fee+' — '+issueFee(v,0)+(text.trim().endsWith('?')?'?':'.');
+                }
+            }
+            return pack.known(text,fromClient);
+        }
+        return {...pack,replies,known};
     }
     function offerDetails(v){
         const k=v.offer, c=cards[k], date=dateText(k,v.pickupDate);
         const row=(field,name,value)=>'<div data-field="'+field+'"><span>'+name+'</span><b>'+value+'</b></div>';
         const note=date?'<small>'+role(local('exactDate'),'Точную дату уточните у сотрудника')+'</small>':'';
         return '<div class="terms">'+
-            row('issue',role(local('fee'),'Выпуск'),money(c.issue))+
+            row('issue',role(local('fee'),'Выпуск'),issueFee(v,k))+
             row('ready',role(local('ready'),'Срок получения'),duration(k)+date+note)+
             row('doc',role(local('doc'),'Документ'),role(local(c.document),'Паспорт'))+
-            row('service',role(local('service'),'Обслуживание'),monthlyFee(c))+'</div>';
+            row('service',role(local('service'),'Обслуживание'),monthlyFee(v,k))+'</div>';
     }
     let highlightTimer;
     function syncHighlight(v){
@@ -1326,9 +1389,9 @@
                 const same=n===current;
                 const selected=same?'<span class="selection">'+local('currentCard')+'</span>':'';
                 return button(same?'keep':'request-'+n,card(n)+'<span>'+selected+'<strong>'+labels[n][0]+'</strong>'+
-                    '<small>'+local('fee')+' · '+money(c.issue)+'</small>'+
+                    '<small>'+local('fee')+' · '+issueFee(v,n)+'</small>'+
                     '<small>'+duration(n)+(c.workdays?' · '+dateText(n,same?v.pickupDate:''):'')+'</small>'+
-                    '<small>'+local('service')+' · '+monthlyFee(c)+'</small></span>'+icon(same?'ok':'next'),
+                    '<small>'+local('service')+' · '+monthlyFee(v,n)+'</small></span>'+icon(same?'ok':'next'),
                     'option clientChoice'+(same?' chosen':''));
             }).join('')+(current==null?'':button('keep',local('keep'),'keepCard'));
     }
@@ -1480,6 +1543,7 @@
         id=pendingVisit||crypto.randomUUID();pendingVisit=null;
         hideLinkHelp();sessionStorage.setItem(sid,id);
         localStorage.setItem(prefix+id,JSON.stringify({
+            prices:cards.map(({issue,monthly})=>({issue,monthly})),
             opened:false,language:'',offer:null,offerVersion:0,declined:false,approved:false,doc:false,done:false,log:[],changes:false,
             step:0,issued:false,sent:[],resume:0,requested:null,previousOffer:null,pickupDate:'',highlightUntil:0
         }));
@@ -1737,14 +1801,16 @@
         const i=v.step,k=v.offer,ready=!!v.language;
         const count=v.done?'Завершено':'Шаг '+(i+1)+' из 6';
         const title='<div class="flowTitle"><h2>Сценарий обслуживания</h2><span class="tag" role="status">'+count+'</span></div>';
-        const product='<div class="product"><div class="'+(k===1?'named':'')+'"><h3>'+(k===null?'Дебетовая карта':labels[k][1])+'</h3><p>'+(k===null?'Выпуск · '+money(cards[0].issue):'Условия карты')+'</p></div><div class="art"><svg viewBox="0 0 360 226" aria-hidden="true"><defs><linearGradient id="base" x1="0" y1="0" x2="1" y2=".8"><stop stop-color="#00b981"/><stop offset=".4" stop-color="#009367"/><stop offset="1" stop-color="#00493e"/></linearGradient><linearGradient id="band" x1=".9" y1="0" x2=".05" y2=".65"><stop stop-color="#a7ffc5"/><stop offset=".5" stop-color="#0ff7a1" stop-opacity=".58"/><stop offset="1" stop-color="#00976b" stop-opacity="0"/></linearGradient><linearGradient id="chip"><stop stop-color="#cea664"/><stop offset=".35" stop-color="#fff1b9"/><stop offset="1" stop-color="#ffcd80"/></linearGradient><clipPath id="frame"><rect width="360" height="226" rx="19"/></clipPath><path id="wave" d="M-20 185C157 262 161 36 276 5S400 -116 445 -110" fill="none" stroke="#c7ffe1" stroke-width=".9"/></defs><g clip-path="url(#frame)"><rect width="360" height="226" fill="url(#base)"/><path d="M-80 135C222 313 93 22 411 -54L371 20C190 30 128 335 -80 135" fill="url(#band)"/><path d="M-90 148C216 397 220 -117 539 -53L411 100C183 105 130 361 -90 148" fill="url(#band)" opacity=".48"/><g opacity=".38"><use href="#wave" transform="translate(2 3)"/><use href="#wave" transform="translate(4 6)"/><use href="#wave" transform="translate(6 9)"/><use href="#wave" transform="translate(8 12)"/><use href="#wave" transform="translate(10 15)"/><use href="#wave" transform="translate(12 18)"/><use href="#wave" transform="translate(14 21)"/><use href="#wave" transform="translate(16 24)"/><use href="#wave" transform="translate(18 27)"/><use href="#wave" transform="translate(20 30)"/><use href="#wave" transform="translate(22 33)"/><use href="#wave" transform="translate(24 36)"/><use href="#wave" transform="translate(26 39)"/><use href="#wave" transform="translate(28 42)"/><use href="#wave" transform="translate(30 45)"/><use href="#wave" transform="translate(32 48)"/><use href="#wave" transform="translate(34 51)"/><use href="#wave" transform="translate(36 54)"/><use href="#wave" transform="translate(38 57)"/><use href="#wave" transform="translate(40 60)"/><use href="#wave" transform="translate(42 63)"/><use href="#wave" transform="translate(44 66)"/><use href="#wave" transform="translate(46 69)"/><use href="#wave" transform="translate(48 72)"/><use href="#wave" transform="translate(50 75)"/><use href="#wave" transform="translate(52 78)"/><use href="#wave" transform="translate(54 81)"/><use href="#wave" transform="translate(56 84)"/><use href="#wave" transform="translate(58 87)"/><use href="#wave" transform="translate(60 90)"/><use href="#wave" transform="translate(62 93)"/><use href="#wave" transform="translate(64 96)"/><use href="#wave" transform="translate(66 99)"/><use href="#wave" transform="translate(68 102)"/><use href="#wave" transform="translate(70 105)"/><use href="#wave" transform="translate(72 108)"/><use href="#wave" transform="translate(74 111)"/><use href="#wave" transform="translate(76 114)"/><use href="#wave" transform="translate(78 117)"/><use href="#wave" transform="translate(80 120)"/></g><g transform="translate(28 88)"><rect width="54" height="42" rx="8" fill="url(#chip)"/><path d="M12 0L22 12H32L42 0M12 42L22 30H32L42 42M0 12H15V30H0M0 21H15M54 12H39V30H54M54 21H39M22 12L18 21L22 30M32 30L36 21L32 12" fill="none" stroke="#927446" stroke-width="1.2"/></g><g transform="translate(94 108)" stroke="white" stroke-width="2.7" fill="none" stroke-linecap="round"><path d="M0 -6Q4 0 0 6M6 -9Q12 0 6 9M12 -12Q20 0 12 12M18 -15Q28 0 18 15"/></g><rect x="1" y="1" rx="18" width="358" height="224" stroke="#fff" stroke-opacity=".32" stroke-width="2" fill="none"/></g></svg></div></div>';
+        const product='<div class="product"><div class="'+(k===1?'named':'')+'"><h3>'+(k===null?'Дебетовая карта':labels[k][1])+'</h3><p>'+(k===null?'Выпуск · '+issueFee(v,0):'Условия карты')+'</p></div><div class="art"><svg viewBox="0 0 360 226" aria-hidden="true"><defs><linearGradient id="base" x1="0" y1="0" x2="1" y2=".8"><stop stop-color="#00b981"/><stop offset=".4" stop-color="#009367"/><stop offset="1" stop-color="#00493e"/></linearGradient><linearGradient id="band" x1=".9" y1="0" x2=".05" y2=".65"><stop stop-color="#a7ffc5"/><stop offset=".5" stop-color="#0ff7a1" stop-opacity=".58"/><stop offset="1" stop-color="#00976b" stop-opacity="0"/></linearGradient><linearGradient id="chip"><stop stop-color="#cea664"/><stop offset=".35" stop-color="#fff1b9"/><stop offset="1" stop-color="#ffcd80"/></linearGradient><clipPath id="frame"><rect width="360" height="226" rx="19"/></clipPath><path id="wave" d="M-20 185C157 262 161 36 276 5S400 -116 445 -110" fill="none" stroke="#c7ffe1" stroke-width=".9"/></defs><g clip-path="url(#frame)"><rect width="360" height="226" fill="url(#base)"/><path d="M-80 135C222 313 93 22 411 -54L371 20C190 30 128 335 -80 135" fill="url(#band)"/><path d="M-90 148C216 397 220 -117 539 -53L411 100C183 105 130 361 -90 148" fill="url(#band)" opacity=".48"/><g opacity=".38"><use href="#wave" transform="translate(2 3)"/><use href="#wave" transform="translate(4 6)"/><use href="#wave" transform="translate(6 9)"/><use href="#wave" transform="translate(8 12)"/><use href="#wave" transform="translate(10 15)"/><use href="#wave" transform="translate(12 18)"/><use href="#wave" transform="translate(14 21)"/><use href="#wave" transform="translate(16 24)"/><use href="#wave" transform="translate(18 27)"/><use href="#wave" transform="translate(20 30)"/><use href="#wave" transform="translate(22 33)"/><use href="#wave" transform="translate(24 36)"/><use href="#wave" transform="translate(26 39)"/><use href="#wave" transform="translate(28 42)"/><use href="#wave" transform="translate(30 45)"/><use href="#wave" transform="translate(32 48)"/><use href="#wave" transform="translate(34 51)"/><use href="#wave" transform="translate(36 54)"/><use href="#wave" transform="translate(38 57)"/><use href="#wave" transform="translate(40 60)"/><use href="#wave" transform="translate(42 63)"/><use href="#wave" transform="translate(44 66)"/><use href="#wave" transform="translate(46 69)"/><use href="#wave" transform="translate(48 72)"/><use href="#wave" transform="translate(50 75)"/><use href="#wave" transform="translate(52 78)"/><use href="#wave" transform="translate(54 81)"/><use href="#wave" transform="translate(56 84)"/><use href="#wave" transform="translate(58 87)"/><use href="#wave" transform="translate(60 90)"/><use href="#wave" transform="translate(62 93)"/><use href="#wave" transform="translate(64 96)"/><use href="#wave" transform="translate(66 99)"/><use href="#wave" transform="translate(68 102)"/><use href="#wave" transform="translate(70 105)"/><use href="#wave" transform="translate(72 108)"/><use href="#wave" transform="translate(74 111)"/><use href="#wave" transform="translate(76 114)"/><use href="#wave" transform="translate(78 117)"/><use href="#wave" transform="translate(80 120)"/></g><g transform="translate(28 88)"><rect width="54" height="42" rx="8" fill="url(#chip)"/><path d="M12 0L22 12H32L42 0M12 42L22 30H32L42 42M0 12H15V30H0M0 21H15M54 12H39V30H54M54 21H39M22 12L18 21L22 30M32 30L36 21L32 12" fill="none" stroke="#927446" stroke-width="1.2"/></g><g transform="translate(94 108)" stroke="white" stroke-width="2.7" fill="none" stroke-linecap="round"><path d="M0 -6Q4 0 0 6M6 -9Q12 0 6 9M12 -12Q20 0 12 12M18 -15Q28 0 18 15"/></g><rect x="1" y="1" rx="18" width="358" height="224" stroke="#fff" stroke-opacity=".32" stroke-width="2" fill="none"/></g></svg></div></div>';
         if(v.done)return title+'<div class="conclusion">'+icon('ok')+'<h2>Визит завершён</h2><p>Прощание отправлено клиенту.</p><p class="note">'+(v.issued?labels[k][1]+' · '+duration(k):'Без оформления карты')+'</p></div>'+button('start','Новый визит '+icon('next'),'primary');
         if(v.declined){
             const alternative=1-k;
+            const guidance=i===4?'<div class="now" aria-current="step"><div class="stepTitle"><span class="marker">5</span>'+stages[i]+'</div>'+
+                '<p>Если клиент отказался, предложите другой вариант или завершите визит без заявки</p></div>':'';
             return title+product+'<div class="declined" role="status"><h2>Клиент отказался от предложения</h2>'+
-                '<p>Оформление остановлено. Предложите другую карту или завершите визит без заявки.</p></div>'+
+                guidance+'</div>'+
                 '<div class="declinedActions"><div><b>'+labels[alternative][1]+'</b><span class="alternativeName">'+
-                duration(alternative)+' · Выпуск '+money(cards[alternative].issue)+' · Обслуживание '+monthlyFee(cards[alternative])+'</span></div>'+
+                duration(alternative)+' · Выпуск '+issueFee(v,alternative)+' · Обслуживание '+monthlyFee(v,alternative)+'</span></div>'+
                 button('alternative','Предложить другую карту','primary')+
                 button('finish-declined','Завершить визит без заявки')+'</div>';
         }
@@ -1766,7 +1832,9 @@
                 '<p>'+(k!==null?'При смене карты потребуется новое согласие. ':'')+'Выберите карту, чтобы показать условия клиенту.</p>';
             if(!ready)info='<p>Клиенту нужно выбрать язык, чтобы увидеть условия карты.</p>';
             info+=cards.map((c,n)=>button(n,card(n)+'<span>'+labels[n][1]+
-                '<small>'+duration(n)+(c.workdays?' · '+dateText(n):'')+' · '+money(c.issue)+'</small></span>'+
+                '<small>'+duration(n)+(c.workdays?' · '+dateText(n):'')+'</small>'+
+                '<small>Выпуск · '+issueFee(v,n)+'</small>'+
+                '<small>Обслуживание · '+monthlyFee(v,n)+'</small></span>'+
                 icon('next'),'option'+(requested===n||k===n?' chosen':''),choosing||!ready)).join('');
             label='';
             if(!v.changes)info+=button('say',icon(said?'ok':'plane')+(said?'Вопрос отправлен':'Уточнить тип карты в чате'),'textbutton',said||!ready);
@@ -1832,7 +1900,7 @@
         const v=read(),ready=!!v?.language,done=!!v?.done;
         watchTranslations(v);
         if(client&&(!v||done)&&active)stopVoice();
-        if(v)applyLanguage(v.language);else if(!known)applyLanguage('');
+        if(v)applyLanguage(v.language,v);else if(!known)applyLanguage('');
         if(comparing!==null&&comparing!==choiceKey(v))comparing=null;
         checkVisit(v);
         if(!client)el('transferReply').hidden=!needsTransferReply(v);
@@ -1961,10 +2029,10 @@
         }
         listen();
     }
-    function applyLanguage(code){
+    function applyLanguage(code,v){
         if(code===lang&&known)return;
         lang=code;
-        ({examples,replies,labels,timing,lines,known}=locale[code||'uz'].pack);
+        ({examples,replies,labels,timing,lines,known}=pricedPack(code||'uz',v));
         document.documentElement.lang=role(lang||'ru','ru');
         document.body.classList.toggle('client',client);
         const welcome=client&&!code;
