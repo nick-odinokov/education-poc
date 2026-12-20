@@ -158,21 +158,132 @@
         #copyAgain{flex-shrink:0;font-size:14px;color:var(--green)}
         @media(max-width:540px){.launch{flex:1;min-width:0}#open{flex:1;padding:8px 10px;font-size:13px;min-height:42px}
         .linkHelp{padding:12px 14px 16px}.linkTools{flex-direction:column;gap:9px}.linkTools button{width:100%}
-        #copyLink{width:40px;flex-basis:40px}#end{flex:0 1 auto;max-width:30%}.row{gap:7px}.helpHeading h3{font-size:16px}}
+        #copyLink{width:40px;flex-basis:40px}#end{flex:0 0 auto;max-width:35%;padding-inline:5px}.row{gap:7px}.helpHeading h3{font-size:16px}}
+        /* The language list is also the introduction in each visitor's language. */
+        .client .welcome{max-width:855px;padding:28px 34px;margin:6px auto 20px}
+        .pickTitle{margin:0 0 13px}.welcome h1{font-size:30px}
+        .welcome .introText{font-size:14px;line-height:1.43;color:#48635d;font-weight:400;letter-spacing:0;overflow-wrap:anywhere}
+        .welcome p.introText{margin:0 0 18px;color:#324f49;font-size:15px}
+        .welcome .choices{gap:8px}
+        .welcome .choices .lang{grid-template-columns:124px minmax(0,1fr) 22px;gap:18px;margin:0;padding:13px 17px;font-size:18px;line-height:1.25}
+        .choices .languageName small{display:block;text-align:left;font-size:12px;color:var(--muted);font-weight:500;margin-top:4px}
+        .choices .lang:hover .languageName{color:var(--green)}
+        #clientLink{display:flex;gap:16px;align-items:center;justify-content:space-between;border:1px solid #8ecdbc;background:var(--mint);color:var(--green);text-decoration:none;font-size:14px;font-weight:600;padding:12px 14px;border-radius:13px;overflow-wrap:anywhere;margin-bottom:8px}
+        #clientLink:hover{border-color:var(--green);text-decoration:underline}#clientLink svg,.requestSent svg{flex:none}
+        #clientLink:focus-visible{outline:3px solid #1b90cb;outline-offset:2px}
+        #micBadge{display:inline-flex;align-items:center;gap:7px;padding:8px 13px;color:#9f2431;border:1px solid #f1b5ba;background:#ffe8ea;border-radius:30px;font-size:14px;line-height:1.25;font-weight:700}
+        #micBadge svg{height:19px;width:19px;flex-shrink:0}
+        .client.listening header{position:sticky;top:0;background:#f2f6f5f7;z-index:12}
+        .client #typeInstead{color:#415c56;font-size:13px;text-align:center;margin:3px 0 0}
+        .client .msg .stillListening{font-size:13px;color:#992636;font-weight:650;border-top:1px solid #c3ded1;padding-top:6px;margin-top:7px}
+        .untranslated{color:#774609!important;font-size:13px}.pending{font-size:13px}
+        .client .cardTitle{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+        .cardTitle>div{flex:1 1 155px}.cardTitle h2{line-height:1.2;font-size:20px;margin-top:4px}
+        .cardTitle .note{font-size:13px}.changeCard{font-size:14px;color:var(--green);background:#eef9f4;border-color:#c4e7db;padding:10px 12px;min-height:42px}
+        .cardPicture{display:block;border:0;padding:0;max-width:100%;min-width:0;border-radius:16px;margin:0 auto;width:100%;background:none}
+        .cardPicture:hover:not(:disabled){background:transparent}.cardPicture:hover .hero{box-shadow:0 0 0 3px #65c8aa,0 10px 18px #09343210}
+        .client .cardPicture .hero,.client #side>.hero{width:min(100%,244px);margin:0 auto 4px}
+        .client .cardPicture .hero b,.client #side>.hero b{font-size:15px}
+        .client #side>.cardTitle~.terms{margin-top:2px}
+        .clientChoice,.requestSent{min-width:0}.clientChoice{color:var(--ink);width:100%;padding:14px}
+        .clientChoice small{display:block;font-weight:450;font-size:14px;margin-top:4px}.clientChoice:hover{border-color:var(--green)}
+        .clientChoice>span:nth-child(2){flex:1;min-width:0;overflow-wrap:anywhere}
+        .requestSent{background:#ecf9f2;border-radius:14px;padding:18px;display:grid;gap:10px}
+        .requestSent>span{display:flex;align-items:center;gap:7px;color:#00694e;font-weight:650;font-size:14px}
+        .requestSent p{font-size:15px;line-height:1.45}
+        .requestNote{background:var(--mint);padding:10px;border-radius:12px;color:var(--ink)}
+        .waitingNote{margin-left:25px}
+        .terms{display:grid;gap:0;line-height:1.35;padding:7px 0}
+        .terms>div{min-width:0;margin:0 -6px;padding:6px;column-gap:10px;border-radius:8px;align-items:baseline}
+        .terms>div>b{min-width:0;overflow-wrap:anywhere;max-width:70%}
+        .terms>div>span{color:var(--muted)}
+        .terms time{display:block;color:var(--green);font-weight:650;margin-top:2px}
+        .terms small{display:block;margin-top:3px;font-size:12px;font-weight:450;color:var(--muted)}
+        .terms>div.highlight{background:#fff1bf;box-shadow:inset 3px 0 #d99819}
+        body:not(.client) .terms{display:grid;grid-template-columns:1fr 1.15fr;border-top:0;border-bottom:1px solid var(--line);margin-top:-6px;column-gap:14px;row-gap:6px;padding:0 0 10px}
+        body:not(.client) .terms>div{display:block;padding:4px 6px;font-size:13px}
+        body:not(.client) .terms>div>b{display:block;max-width:none;font-size:14px;text-align:left;margin-top:2px}
+        body:not(.client) .terms>div[data-field="doc"]{grid-column:2;grid-row:2}
+        body:not(.client) .terms>div[data-field="service"]{grid-column:1;grid-row:2}
+        body:not(.client) .terms>div[data-field="ready"] small{line-height:1.2}
+        body:not(.client) .terms>div[data-field="issue"] b{font-size:17px}
+        body:not(.client) #side:has(.terms){gap:10px}
+        body:not(.client) #side:has(.terms) .product{min-height:70px;padding:11px 15px}
+        body:not(.client) #side:has(.terms) .timeline li:not(:last-child){padding-bottom:5px}
+        .terms,.cardTitle,.changeCard,.client #side button{overflow-wrap:anywhere}
+        #side{grid-template-columns:minmax(0,1fr)}.client .terms{font-size:15px}
+        .client #side{gap:13px}
+        .client .terms>div[data-field="ready"]>span{flex:1 1 100px}
+        .client .terms>div[data-field="ready"]>b{flex:1 1 138px}
+        .client .row{max-width:none}
+        @media(min-width:851px) and (max-height:820px){
+            .client #side{gap:10px}.client .terms>div{padding:5px 6px}
+            .client .cardPicture .hero,.client #side>.hero{width:min(100%,217px)}
+            .client #log{height:clamp(215px,36vh,330px)}
+            #mic{padding:12px}.client #samples{margin-top:10px}
+            body:not(.client) #side:has(.terms) .product{min-height:58px;padding:8px 13px}
+            body:not(.client) #side:has(.terms) .product p{display:none}
+            body:not(.client) #side:has(.terms) .product h3{line-height:42px}
+            body:not(.client) #side:has(.terms) .flowNav{padding-top:9px}
+        }
+        @media(max-width:850px){
+            .client .grid.hasOffer .cardPicture .hero,.client .grid.hasOffer #side>.hero{width:100%;margin:0;max-width:100%}
+            .client .cardPicture{max-width:380px}
+            .client .grid.hasOffer .hero b{bottom:50%;transform:translateY(50%)}
+            .client .terms>div[data-field="ready"]>b{flex:1 1 48%}
+            .client .welcome{padding:22px}
+        }
+        @media(max-width:660px){
+            .client .welcome{padding:17px;margin-top:0}.welcome .pickTitle{margin-bottom:13px}
+            .welcome h1{font-size:23px}.welcome p.introText{font-size:14px;margin-bottom:13px}
+            .welcome .choices .lang{grid-template-columns:minmax(0,1fr) 20px;gap:6px;padding:12px 13px}
+            .welcome .choices .lang svg{grid-column:2;grid-row:1}
+            .choices .languageName small{display:inline-block;margin:0 0 0 9px}
+            .welcome .choices .introText{grid-column:1/-1;font-size:13px;line-height:1.39}
+            .client #micBadge{font-size:12px;padding:7px 9px}
+            .client.listening header .row{align-items:center;justify-content:space-between;flex-wrap:wrap;width:100%}
+            .client.listening header .status{position:static}.client.listening header{gap:5px;padding-block:10px}
+            .client .terms{font-size:14px}.client .terms>div>b{max-width:63%}
+            .client .terms>div[data-field="ready"]>span{flex-basis:38%}
+            .client .terms>div[data-field="ready"]>b{flex-basis:50%}
+            .client #side{gap:12px}.client .cardTitle h2{font-size:18px}
+            .client .changeCard{font-size:13px;min-height:40px;padding:8px 10px}
+            .client .clientChoice{padding:12px 10px;gap:9px}.clientChoice .plastic{width:45px;height:30px}
+            .clientChoice strong{font-size:15px}.clientChoice small{font-size:13px}
+            .clientChoice>svg{width:15px}.client .clientChoice>span{overflow-wrap:anywhere}
+            .client .grid.hasOffer .hero{height:68px}
+            body:not(.client) #side:has(.terms) .product{min-height:66px;padding:9px 12px}
+        }
+        @media(max-width:370px){
+            .client .terms{font-size:13px}.client .terms small{font-size:11.5px}
+            .client .terms>div[data-field="ready"]>span{flex-basis:35%}
+            .client .terms>div[data-field="ready"]>b{flex-basis:52%}
+            .client .row{max-width:100%}.client .clientChoice{gap:8px}
+            .clientChoice>svg{display:none}
+        }
+        #samples{text-overflow:ellipsis}
+        @media(max-width:410px){
+            #sendbutton svg{display:none}
+            #sendbutton,.client #sendbutton{padding-inline:9px}
+            #entry,.client #entry{padding-inline:7px}
+            #entry::placeholder{font-size:14px}
+        }
+
     </style>
 </head>
 <body>
 <header>
     <div class="brand"><svg viewBox="0 0 44 44" aria-hidden="true"><path fill="#06644d" d="M2 12Q2 4 10 4H27Q35 4 35 12V21Q35 29 26 29H16L6 37V28Q2 26 2 20Z"/><path fill="#76dcad" d="M16 21Q16 14 23 14H35Q42 14 42 21V28Q42 34 38 35V41L30 35H23Q16 35 16 28Z"/><path stroke="#073f35" stroke-width="2.5" stroke-linecap="round" d="M23 24h12m-12 5h7"/></svg><span id="brand">Общий язык</span></div>
-    <div class="row"><span id="status" class="status off"></span><div class="launch" id="launch" hidden>
-        <a id="open" class="primary" referrerpolicy="no-referrer" title="Открыть экран клиента в новой вкладке">Открыть экран клиента <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+    <div class="row"><span id="micBadge" hidden role="status"></span><span id="status" class="status off"></span><div class="launch" id="launch" hidden>
+        <a id="open" class="primary" referrerpolicy="no-referrer" title="Открыть экран клиента в новой вкладке"><span id="launchLabel">Открыть экран клиента</span> <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
         <button id="copyLink" type="button" title="Скопировать ссылку на экран клиента" aria-label="Скопировать ссылку на экран клиента"><svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><rect x="8.5" y="8.5" width="12" height="12" rx="2.5"/><path d="M15 5.5v-.3A2.2 2.2 0 0 0 12.8 3H5.2A2.2 2.2 0 0 0 3 5.2v7.6A2.2 2.2 0 0 0 5.2 15h.3"/></svg></button>
     </div><button id="end" hidden>Завершить визит</button></div>
 </header>
 <main>
     <section id="linkHelp" class="linkHelp" aria-labelledby="helpTitle" hidden>
-        <div class="helpHeading"><h3 id="helpTitle" role="status">Вкладка клиента не открылась?</h3><button type="button" id="dismissHelp" aria-label="Скрыть подсказку"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12 M18 6 6 18"/></svg></button></div>
+        <div class="helpHeading"><h3 id="helpTitle" role="status">Ссылка на экран клиента</h3><button type="button" id="dismissHelp" aria-label="Скрыть подсказку"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12 M18 6 6 18"/></svg></button></div>
         <p id="helpSteps"></p>
+        <a id="clientLink" referrerpolicy="no-referrer"><span></span><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="2" fill="none"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
         <div class="linkTools"><input id="clientAddress" type="text" readonly spellcheck="false" aria-label="Ссылка на экран клиента"><button type="button" id="copyAgain">Скопировать ссылку</button></div>
     </section>
     <section id="welcome" class="welcome" hidden></section>
@@ -181,7 +292,7 @@
             <div class="title"><h2 id="heading"></h2><span id="badge" class="tag"></span></div>
             <div id="log" role="log" aria-live="polite"></div>
             <div id="live" role="status"></div>
-            <div id="voice" hidden><button id="mic" class="primary"></button><div id="micnote" class="note" aria-live="polite"></div></div>
+            <div id="voice" hidden><button id="mic" class="primary"></button><div id="micnote" class="note" aria-live="polite"></div><div id="typeInstead" class="note"></div></div>
             <select id="samples"></select>
             <form id="send"><input type="text" id="entry" autocomplete="off" maxlength="360" required><button class="primary" id="sendbutton"></button></form>
             <div id="hint" role="status"></div>
@@ -453,8 +564,22 @@
 
     const copy={
         uz:{
+            "intro": "Bank xodimi bilan o‘z tilingizda gaplashing. Savolingizni ovozli yoki yozma tarzda bering. Xodim tarjimani ko‘rib, sizga javob beradi.",
+            "micBadge": "Mikrofon yoqilgan",
+            "micMore": "Mikrofon yoqilgan, gapirishda davom etishingiz mumkin.",
+            "typeInstead": "Gapirish o‘rniga xabar yozishingiz ham mumkin.",
+            "exactDate": "Aniq sanani xodimdan so‘rang.",
+            "service": "Xizmat ko‘rsatish",
+            "perMonth": "oyiga {amount}",
+            "chooseTitle": "Kartani tanlang",
+            "chooseNote": "Tanlovingiz xodimga yuboriladi. Xodim sizga shartlarni ko‘rsatadi.",
+            "sentTitle": "So‘rov yuborildi",
+            "sentNote": "Xodim tanlangan karta shartlarini ko‘rsatishini kuting.",
+            "phraseTip": "Tayyor iborani tanlang.",
+            "sendHome": "Uyga pul yuborish qancha turadi?",
+            "getsMoney": "Oluvchi qancha pul oladi?",
+            "showFee": "Komissiya va oluvchi oladigan summani ekranda ko‘rsataman.",
             "listening": "Tinglayapman… ",
-            "unavailable": "Tarjima topilmadi. Tayyor iborani tanlang yoki fikringizni boshqacha yozing.",
             "issued": "Ariza rasmiylashtirildi.",
             "demo": "Bu mashq. Ariza bankka yuborilmadi.",
             "questions": "Yana savollaringiz bormi?",
@@ -462,7 +587,6 @@
             "wish": "Kuningiz yaxshi o‘tsin!",
             "ended": "Suhbat yakunlandi.",
             "canSend": "Xodimga yana xabar yozishingiz mumkin.",
-            "received": "Xodim so‘rovingizni oldi. Qaysi kartani xohlayotganingizni ayting.",
             "howTo": "Mikrofonni yoqing yoki xabar yozing. Xodim xabaringizni rus tilida o‘qiydi.",
             "help": "Sizga qanday yordam bera olamiz?",
             "example": "Masalan, «Men debet karta olmoqchiman».",
@@ -479,7 +603,7 @@
             "finished": "Yakunlandi",
             "newVisit": "Yangi suhbat boshlash uchun xodimga murojaat qiling.",
             "translating": "Tarjima qilinmoqda…",
-            "noTranslation": "Tarjima topilmadi",
+            "noTranslation": "Tarjima hozir mavjud emas",
             "you": "Siz",
             "staff": "Xodim",
             "begin": "Suhbatni boshlang",
@@ -507,8 +631,22 @@
             "menu": "Tayyor iboralar · yuborish uchun tanlang"
         },
         en:{
+            "intro": "Talk to a bank advisor in your own language. Ask your question aloud or type it. The advisor will see the translation and reply.",
+            "micBadge": "Microphone on",
+            "micMore": "Microphone on. You can keep speaking.",
+            "typeInstead": "You can type instead of speaking.",
+            "exactDate": "Check the exact date with your advisor.",
+            "service": "Service fee",
+            "perMonth": "{amount} per month",
+            "chooseTitle": "Choose a card",
+            "chooseNote": "Your choice will be sent to the advisor, who will show you the terms.",
+            "sentTitle": "Request sent",
+            "sentNote": "Please wait for the advisor to show you the terms for this card.",
+            "phraseTip": "Choose a sample phrase.",
+            "sendHome": "How much does it cost to send money home?",
+            "getsMoney": "How much will the recipient receive?",
+            "showFee": "I’ll show you the fee and the amount the recipient will receive on the screen.",
             "listening": "Listening… ",
-            "unavailable": "Translation unavailable. Choose a sample phrase or rephrase your message.",
             "issued": "Application completed.",
             "demo": "Practice session. No application was sent to the bank.",
             "questions": "Any other questions?",
@@ -516,7 +654,6 @@
             "wish": "Have a nice day!",
             "ended": "This visit has ended.",
             "canSend": "You can still send a message to your advisor.",
-            "received": "Your advisor received your request. Tell them which card you would like.",
             "howTo": "Turn on the microphone or type a message. Your advisor will see the Russian translation.",
             "help": "How can we help?",
             "example": "For example, “I would like a debit card.”",
@@ -561,8 +698,22 @@
             "menu": "Sample phrases · select to send"
         },
         ky:{
+            "intro": "Банктын кызматкери менен өз тилиңизде сүйлөшүңүз. Сурооңузду оозеки бериңиз же жазыңыз. Кызматкер котормосун көрүп, сизге жооп берет.",
+            "micBadge": "Микрофон күйүп турат",
+            "micMore": "Микрофон күйүп турат, сүйлөй берсеңиз болот.",
+            "typeInstead": "Сүйлөөнүн ордуна билдирүү жазсаңыз да болот.",
+            "exactDate": "Так күнүн кызматкерден сураңыз.",
+            "service": "Тейлөө акысы",
+            "perMonth": "айына {amount}",
+            "chooseTitle": "Картаны тандаңыз",
+            "chooseNote": "Тандооңуз кызматкерге жөнөтүлөт. Ал сизге шарттарды көрсөтөт.",
+            "sentTitle": "Өтүнүч жөнөтүлдү",
+            "sentNote": "Кызматкер бул картанын шарттарын көрсөткөнчө күтө туруңуз.",
+            "phraseTip": "Даяр сүйлөмдү тандаңыз.",
+            "sendHome": "Үйгө акча которуу канча турат?",
+            "getsMoney": "Алуучу канча акча алат?",
+            "showFee": "Комиссияны жана алуучу ала турган сумманы экрандан көрсөтөм.",
             "listening": "Угуп жатам… ",
-            "unavailable": "Которуу мүмкүн болгон жок. Даяр сүйлөмдү тандаңыз же башкача жазыңыз.",
             "issued": "Арыз таризделди.",
             "demo": "Бул машыгуу. Арыз банкка жөнөтүлгөн жок.",
             "questions": "Дагы суроолоруңуз барбы?",
@@ -570,7 +721,6 @@
             "wish": "Күнүңүз жакшы өтсүн!",
             "ended": "Маек аяктады.",
             "canSend": "Кызматкерге дагы билдирүү жаза аласыз.",
-            "received": "Кызматкер өтүнүчүңүздү алды. Кайсы картаны каалаганыңызды айтыңыз.",
             "howTo": "Микрофонду күйгүзүңүз же билдирүү жазыңыз. Кызматкер орусча котормосун көрөт.",
             "help": "Сизге кандай жардам бере алабыз?",
             "example": "Мисалы, «Мен дебеттик карта алгым келет».",
@@ -587,7 +737,7 @@
             "finished": "Аяктады",
             "newVisit": "Жаңы маек баштоо үчүн кызматкерге кайрылыңыз.",
             "translating": "Которулууда…",
-            "noTranslation": "Котормо табылган жок",
+            "noTranslation": "Азыр которуу мүмкүн эмес",
             "you": "Сиз",
             "staff": "Кызматкер",
             "begin": "Маекти баштаңыз",
@@ -615,8 +765,22 @@
             "menu": "Даяр сүйлөмдөр · жөнөтүү үчүн тандаңыз"
         },
         kk:{
+            "intro": "Банк қызметкерімен өз тіліңізде сөйлесіңіз. Сұрағыңызды ауызша қойыңыз немесе жазыңыз. Қызметкер аударманы көріп, сізге жауап береді.",
+            "micBadge": "Микрофон қосулы",
+            "micMore": "Микрофон қосулы, сөйлей беріңіз.",
+            "typeInstead": "Сөйлесудің орнына хабарлама жаза аласыз.",
+            "exactDate": "Нақты күнін қызметкерден біліңіз.",
+            "service": "Қызмет көрсету ақысы",
+            "perMonth": "айына {amount}",
+            "chooseTitle": "Картаны таңдаңыз",
+            "chooseNote": "Таңдауыңыз қызметкерге жіберіледі. Ол сізге шарттарды көрсетеді.",
+            "sentTitle": "Сұрау жіберілді",
+            "sentNote": "Қызметкер осы картаның шарттарын көрсеткенше күтіңіз.",
+            "phraseTip": "Дайын сөйлемді таңдаңыз.",
+            "sendHome": "Үйге ақша аудару қанша тұрады?",
+            "getsMoney": "Алушы қанша ақша алады?",
+            "showFee": "Комиссия мен алушыға түсетін соманы экранда көрсетемін.",
             "listening": "Тыңдап тұрмын… ",
-            "unavailable": "Аударма табылмады. Дайын сөйлемді таңдаңыз немесе басқаша жазыңыз.",
             "issued": "Өтінім рәсімделді.",
             "demo": "Бұл оқу үлгісі. Өтінім банкке жіберілген жоқ.",
             "questions": "Тағы сұрақтарыңыз бар ма?",
@@ -624,7 +788,6 @@
             "wish": "Күніңіз сәтті өтсін!",
             "ended": "Әңгіме аяқталды.",
             "canSend": "Қызметкерге тағы хабарлама жаза аласыз.",
-            "received": "Қызметкер өтінішіңізді алды. Қай картаны қалайтыныңызды айтыңыз.",
             "howTo": "Микрофонды қосыңыз немесе хабарлама жазыңыз. Қызметкер орысша аудармасын көреді.",
             "help": "Сізге қалай көмектесе аламыз?",
             "example": "Мысалы, «Мен дебеттік карта алғым келеді».",
@@ -641,7 +804,7 @@
             "finished": "Аяқталды",
             "newVisit": "Жаңа әңгіме бастау үшін қызметкерге хабарласыңыз.",
             "translating": "Аударылып жатыр…",
-            "noTranslation": "Аударма табылмады",
+            "noTranslation": "Аударма қолжетімсіз",
             "you": "Сіз",
             "staff": "Қызметкер",
             "begin": "Әңгімені бастаңыз",
@@ -669,8 +832,22 @@
             "menu": "Дайын сөйлемдер · жіберу үшін таңдаңыз"
         },
         tg:{
+            "intro": "Бо корманди бонк ба забони худ суҳбат кунед. Саволатонро шифоҳӣ диҳед ё нависед. Корманд тарҷумаро мебинад ва ба шумо ҷавоб медиҳад.",
+            "micBadge": "Микрофон фаъол аст",
+            "micMore": "Микрофон фаъол аст, метавонед суханро давом диҳед.",
+            "typeInstead": "Ба ҷойи гап задан метавонед паём нависед.",
+            "exactDate": "Санаи дақиқро аз корманд пурсед.",
+            "service": "Ҳаққи хизматрасонӣ",
+            "perMonth": "{amount} дар як моҳ",
+            "chooseTitle": "Кортро интихоб кунед",
+            "chooseNote": "Интихоби шумо ба корманд фиристода мешавад. Корманд шартҳоро ба шумо нишон медиҳад.",
+            "sentTitle": "Дархост фиристода шуд",
+            "sentNote": "Лутфан, интизор шавед, то корманд шартҳои ин кортро нишон диҳад.",
+            "phraseTip": "Ибораи тайёрро интихоб кунед.",
+            "sendHome": "Ба хона пул фиристодан чанд пул аст?",
+            "getsMoney": "Гиранда чӣ қадар пул мегирад?",
+            "showFee": "Ман дар экран ҳаққи хизмат ва маблағеро, ки гиранда мегирад, нишон медиҳам.",
             "listening": "Гӯш мекунам… ",
-            "unavailable": "Тарҷума ёфт нашуд. Ибораи тайёрро интихоб кунед ё фикратонро дигар хел нависед.",
             "issued": "Дархост ба расмият дароварда шуд.",
             "demo": "Ин машқ аст. Дархост ба бонк фиристода нашуд.",
             "questions": "Боз саволе доред?",
@@ -678,7 +855,6 @@
             "wish": "Рӯзатон хуш бод!",
             "ended": "Суҳбат ба охир расид.",
             "canSend": "Шумо ҳоло ҳам метавонед ба корманд паём нависед.",
-            "received": "Корманд дархости шуморо гирифт. Бигӯед, ки кадом кортро мехоҳед.",
             "howTo": "Микрофонро фаъол кунед ё паём нависед. Корманд тарҷумаи русии паёмро мебинад.",
             "help": "Ба шумо чӣ гуна кумак карда метавонем?",
             "example": "Масалан, «Ман мехоҳам корти дебетӣ гирам».",
@@ -695,7 +871,7 @@
             "finished": "Анҷом ёфт",
             "newVisit": "Барои оғози суҳбати нав ба корманд муроҷиат кунед.",
             "translating": "Тарҷума шуда истодааст…",
-            "noTranslation": "Тарҷума ёфт нашуд",
+            "noTranslation": "Тарҷума дастрас нест",
             "you": "Шумо",
             "staff": "Корманд",
             "begin": "Суҳбатро оғоз кунед",
@@ -962,6 +1138,113 @@
 
 
     const role=(customer,employee)=>client?customer:employee;
+    const transferPhrases=[
+        ['sendHome','Сколько стоит перевод денег домой?'],
+        ['getsMoney','Сколько денег получит адресат?'],
+        ['showFee','Комиссию и сумму к получению я покажу на экране']
+    ];
+    for(const [code,{pack}] of Object.entries(locale)){
+        const extra=transferPhrases.map(([field,ru])=>[copy[code][field],ru]);
+        pack.examples.push(extra[0],extra[1]);
+        pack.transfer=extra[2];
+        const lookup=pack.known;
+        pack.known=(text,fromClient)=>{
+            const i=fromClient?0:1;
+            const term=normalize(text,fromClient&&code==='uz');
+            const match=extra.find(pair=>normalize(pair[i],fromClient&&code==='uz')===term);
+            return match?match[1-i]:lookup(text,fromClient);
+        };
+    }
+
+    // Both views use these sample conditions. Prices are in roubles.
+    const cards=[
+        {issue:0, monthly:0, workdays:0, document:'passport'},
+        {issue:0, monthly:0, workdays:3, document:'passport'}
+    ];
+    const money=n=>n+' ₽';
+    function businessDate(start,days){
+        // Calendar arithmetic at local noon avoids UTC date shifts and midnight DST changes.
+        const d=new Date(start.getFullYear(),start.getMonth(),start.getDate(),12);
+        while(days>0){
+            d.setDate(d.getDate()+1);
+            if(d.getDay()!==0&&d.getDay()!==6)days--;
+        }
+        return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+    }
+    function formatDate(day,code){
+        const [year,month,date]=day.split('-').map(Number);
+        const dateValue=new Date(year,month-1,date,12);
+        const regional=code==='ru'?'ru-RU':locale[code].voice;
+        if(Intl.DateTimeFormat.supportedLocalesOf([regional]).length){
+            const fmt=new Intl.DateTimeFormat(regional,{year:'numeric',month:'long',day:'numeric'});
+            const value=fmt.format(dateValue);
+            // In a reduced ICU build, even a supported locale can produce a placeholder like M12.
+            if(fmt.resolvedOptions().locale.split('-')[0]===code&&!/M[0-9]{1,2}/.test(value))return value;
+        }
+        // Some browser builds omit Central Asian locales.
+        const names={
+            tg:'январи феврали марти апрели майи июни июли августи сентябри октябри ноябри декабри',
+            ky:'январь февраль март апрель май июнь июль август сентябрь октябрь ноябрь декабрь',
+            kk:'қаңтар ақпан наурыз сәуір мамыр маусым шілде тамыз қыркүйек қазан қараша желтоқсан',
+            uz:'yanvar fevral mart aprel may iyun iyul avgust sentabr oktabr noyabr dekabr',
+            ru:'января февраля марта апреля мая июня июля августа сентября октября ноября декабря',
+            en:'January February March April May June July August September October November December'
+        };
+        const name=names[code].split(' ')[month-1];
+        if(code==='en')return name+' '+date+', '+year;
+        if(code==='ky')return year+'-ж., '+date+'-'+name;
+        if(code==='kk')return year+' ж. '+date+' '+name;
+        if(code==='uz')return year+'-yil '+date+'-'+name;
+        return date+' '+name+' '+year;
+    }
+    function duration(index){
+        const days=cards[index].workdays;
+        return role(...timing[days?1:0]).replace('3',String(days));
+    }
+    function dateText(index,day){
+        if(!cards[index].workdays)return '';
+        const iso=day||businessDate(new Date(),cards[index].workdays);
+        return '<time datetime="'+escapeText(iso)+'">'+escapeText(formatDate(iso,client?lang:'ru'))+'</time>';
+    }
+    function offerDetails(v){
+        const k=v.offer, c=cards[k], date=dateText(k,v.pickupDate);
+        const monthly=client?local('perMonth').replace('{amount}',money(c.monthly)):money(c.monthly)+' в месяц';
+        const row=(field,name,value)=>'<div data-field="'+field+'"><span>'+name+'</span><b>'+value+'</b></div>';
+        const note=date?'<small>'+role(local('exactDate'),'Точную дату уточните у сотрудника')+'</small>':'';
+        return '<div class="terms">'+
+            row('issue',role(local('fee'),'Выпуск'),money(c.issue))+
+            row('ready',role(local('ready'),'Срок получения'),duration(k)+date+note)+
+            row('doc',role(local('doc'),'Документ'),role(local(c.document),'Паспорт'))+
+            row('service',role(local('service'),'Обслуживание'),monthly)+'</div>';
+    }
+    let highlightTimer;
+    function syncHighlight(v){
+        clearTimeout(highlightTimer);
+        const row=el('side').querySelector('[data-field="ready"]');
+        if(!row)return;
+        const remaining=(v.highlightUntil||0)-Date.now();
+        row.classList.toggle('highlight',remaining>0);
+        if(remaining>0)highlightTimer=setTimeout(()=>row.classList.remove('highlight'),remaining);
+    }
+    function clientChoices(){
+        return '<h2>'+local('chooseTitle')+'</h2><p class="note">'+local('chooseNote')+'</p>'+
+            cards.map((c,n)=>button('request-'+n,card(n)+'<span><strong>'+labels[n][0]+'</strong>'+
+            '<small>'+local('fee')+' · '+money(c.issue)+'</small><small>'+duration(n)+
+            (c.workdays?' · '+dateText(n):'')+'</small></span>'+icon('next'),'option clientChoice')).join('');
+    }
+    function requestSent(v){
+        return '<div class="requestSent" role="status"><span>'+icon('ok')+local('sentTitle')+'</span><h2>'+
+            labels[v.requested][0]+'</h2><p>'+local('sentNote')+'</p></div>'+button('change',local('change'),'changeCard');
+    }
+    function clientOffer(v){
+        const k=v.offer, editable=!v.issued;
+        const heading='<div class="cardTitle"><div><p class="note">'+(editable?local('offer'):local('issued'))+
+            '</p><h2>'+labels[k][0]+'</h2></div>'+(editable?button('change',local('change'),'changeCard'):'')+'</div>';
+        const picture=editable?'<button type="button" class="cardPicture" data-action="change" aria-label="'+
+            escapeText(local('change')+' · '+labels[k][0])+'">'+card(k,true)+'</button>':card(k,true);
+        return heading+picture+offerDetails(v);
+    }
+
     const translations=new Map();
     async function translate(t){
         const fast=known(t,client);if(fast)return fast;
@@ -996,11 +1279,19 @@
         openLink.href=target.href;
         openLink.target='oyClient'+visit.replaceAll('-','');
         el('clientAddress').value=target.href;
+        const backup=el('clientLink');
+        backup.href=target.href;backup.target=openLink.target;
+        backup.querySelector('span').textContent=target.href;
     }
     function showLinkHelp(state){
         const steps='Откройте новую вкладку ('+newTab+') в том же профиле браузера, вставьте ссылку ('+paste+') и нажмите Enter.';
-        el('helpTitle').textContent=state==='copied'?'Ссылка на экран клиента скопирована':state==='manual'?'Скопируйте ссылку вручную':'Вкладка клиента не открылась?';
-        el('helpSteps').textContent=(state==='manual'?'Нажмите '+copyKey+'. ':state==='waiting'?'Скопируйте ссылку. ':'')+steps;
+        el('helpTitle').textContent=state==='copied'?'Ссылка на экран клиента скопирована':state==='manual'?'Скопируйте ссылку вручную':'Ссылка на экран клиента';
+        el('helpSteps').textContent=state==='waiting'
+            ?'Нажмите на адрес, чтобы открыть экран клиента. Если браузер блокирует вкладку, скопируйте ссылку. '+steps
+            :(state==='manual'?'Нажмите '+copyKey+'. ':'')+steps;
+        el('clientAddress').hidden=state!=='manual';
+        el('clientLink').hidden=state==='manual';
+        el('copyAgain').hidden=state==='copied';
         linkHelp.hidden=false;
         if(state==='manual'){el('clientAddress').focus();el('clientAddress').select()}
     }
@@ -1036,13 +1327,21 @@
         }
     }
     function signalReady(){
-        if(client&&channel&&!read()?.done)channel.postMessage({type:'client-ready'});
+        if(!client)return;
+        const v=read();
+        if(!v||v.done)return;
+        if(!v.opened)update(state=>{state.opened=true});
+        channel?.postMessage({type:'client-ready'});
     }
     function start(){
+        clearTimeout(expiryTimer);clearTimeout(highlightTimer);
         if(id&&!client)localStorage.removeItem(prefix+id);
         id=pendingVisit||crypto.randomUUID();pendingVisit=null;
         hideLinkHelp();sessionStorage.setItem(sid,id);
-        localStorage.setItem(prefix+id,JSON.stringify({language:'',offer:null,approved:false,doc:false,done:false,log:[],changes:false,step:0,issued:false,sent:[],resume:0}));
+        localStorage.setItem(prefix+id,JSON.stringify({
+            opened:false,language:'',offer:null,approved:false,doc:false,done:false,log:[],changes:false,
+            step:0,issued:false,sent:[],resume:0,requested:null,previousOffer:null,pickupDate:'',highlightUntil:0
+        }));
         bind();revision='';shownLog='';el('entry').value='';hint('');preview('');render();
     }
     function update(fn){
@@ -1069,26 +1368,105 @@
             if(ru && serial===speechSerial && active)channel?.postMessage({type:'speech',text:ru});
         },420);
     }
-    async function send(input){
+    const TRANSLATION_LIMIT=3000;
+    // Leave the browser a short paint budget. A result is still accepted up to the full deadline.
+    const PAINT_BUDGET=150;
+    let expiryTimer, lastSpeechKey='';
+    function fallbackText(){
+        const notice=role(local('noTranslation'),'Перевод недоступен');
+        const tip=role(local('phraseTip'),'Выберите готовую фразу.');
+        return '<strong>'+notice+'</strong> · '+tip;
+    }
+    function updateNotices(){
+        const log=el('log');
+        let atEnd=false;
+        for(const node of log.querySelectorAll('.pending')){
+            if(+node.dataset.until>Date.now())continue;
+            if(log.scrollHeight-log.clientHeight-log.scrollTop<65)atEnd=true;
+            node.className='untranslated';
+            node.innerHTML=fallbackText();
+        }
+        if(atEnd)log.scrollTop=log.scrollHeight;
+    }
+    // Both tabs check the same deadline. A suspended or closed sender cannot leave a spinner behind.
+    function watchTranslations(v){
+        clearTimeout(expiryTimer);
+        if(!v||v.done)return;
+        const pending=v.log.filter(m=>m.pending);
+        if(!pending.length)return;
+        const due=Math.min(...pending.map(m=>m.deadline||0));
+        const room=id;
+        const noticeAt=due-PAINT_BUDGET;
+        function expire(){
+            if(id!==room)return;
+            updateNotices();
+            const now=Date.now();
+            if(now<due){
+                expiryTimer=setTimeout(expire,(now<noticeAt?noticeAt:due)-now);
+                return;
+            }
+            const changed=update(state=>{
+                let any=false;
+                for(const m of state.log){
+                    if(m.pending&&(!m.deadline||m.deadline<=now)){
+                        m.pending=false;
+                        any=true;
+                    }
+                }
+                return any;
+            });
+            if(!changed)render();
+        }
+        expiryTimer=setTimeout(expire,Math.max(0,noticeAt-Date.now()));
+    }
+    function messageMarkup(m){
+        const own=m.from===(client?'c':'e');
+        const name=own?role(local('you'),'Вы'):role(local('staff'),'Клиент');
+        const noticeAt=m.deadline-PAINT_BUDGET;
+        const pending=m.pending&&noticeAt>Date.now();
+        const original=escapeText(m.text);
+        let content=original;
+        if(m.translation){
+            if(!own)content=escapeText(m.translation)+'<small>'+original+'</small>';
+        }else if(pending){
+            content+='<small class="pending" data-until="'+noticeAt+'">'+role(local('translating'),'Переводим…')+'</small>';
+        }else{
+            content+='<small class="untranslated">'+fallbackText()+'</small>';
+        }
+        const last=client&&m.key===lastSpeechKey;
+        return '<div class="msg '+(own?'mine':'')+'"'+(last?' data-last-speech':'')+'><b>'+name+'</b>'+content+
+            (last?'<small class="stillListening" hidden>'+local('micMore')+'</small>':'')+'</div>';
+    }
+    async function send(input,spoken=false){
         const t=input.trim().slice(0,360);
         if(!t)return;
-        const room=id, key=crypto.randomUUID(),fast=known(t,client);
-        const message={key,from:client?'c':'e',text:t,translation:fast,pending:!fast};
+        const room=id,key=crypto.randomUUID(),fast=known(t,client);
+        const pending=!fast&&!!window.Translator;
+        const deadline=pending?Date.now()+TRANSLATION_LIMIT:0;
+        const message={key,from:client?'c':'e',text:t,translation:fast,pending,deadline};
         if(!update(v=>{
             if(!v.language)return false;
             if(!client){
                 const match=Object.keys(lines).find(k=>normalize(lines[k][1])===normalize(t));
                 if(match&&!v.sent.includes(match))v.sent.push(match);
-            }
+            }else if(spoken&&active&&stream)lastSpeechKey=key;
             v.log.push(message);
         }))return;
         hint('');
-        if(fast)return;
-        const result=await Promise.race([translate(t),new Promise(r=>setTimeout(()=>r(''),15000))]);
+        if(!pending)return;
+        let timer;
+        const timeout=new Promise(resolve=>{timer=setTimeout(()=>resolve(''),Math.max(0,deadline-Date.now()))});
+        const result=await Promise.race([translate(t),timeout]);
+        clearTimeout(timer);
         if(room!==id)return;
-        update(v=>{const m=v.log.find(x=>x.key===key);if(!m)return false;m.translation=result;m.pending=false});
-        if(!result)hint(role(local('unavailable'),'Перевод недоступен. Используйте готовую фразу или уточните запрос.'));
+        update(v=>{
+            const m=v.log.find(x=>x.key===key);
+            if(!m?.pending)return false;
+            m.translation=Date.now()<deadline?result:'';
+            m.pending=false;
+        });
     }
+
     const button=(a,t,css='',disabled=false)=>'<button type="button" class="'+css+'" data-action="'+a+'" '+(disabled?'disabled':'')+'>'+t+'</button>';
     const card=(k,large=false)=>'<span class="plastic '+(k?'blue ':'')+(large?'hero':'')+'">'+(large?'<b>'+role(...labels[k])+'</b>':'')+'</span>';
     const stages=['Приветствие','Выявление потребности','Выбор карты','Проверка документа','Подтверждение условий','Прощание'];
@@ -1115,11 +1493,20 @@
             }
             if(!v.language)return false;
             if(client){
-                if(v.offer===null||v.issued||v.step===5)return false;
-                if(a==='accept'){v.approved=true;return}
-                if(a==='change'){
-                    resetOffer(v);v.offer=null;v.step=2;v.changes=true;
+                if(v.issued||v.step===5)return false;
+                if(a==='change'&&(v.offer!==null||v.changes)){
+                    if(v.offer!==null)v.previousOffer=v.offer;
+                    resetOffer(v);
+                    v.offer=null;v.requested=null;v.step=2;v.changes=true;
+                    v.pickupDate='';v.highlightUntil=0;
                     v.sent=v.sent.filter(k=>k!=='type');return;
+                }
+                if(v.changes&&v.offer===null&&/^request-[01]$/.test(a)){
+                    v.requested=Number(a.slice(-1));v.step=2;
+                    resetOffer(v);return;
+                }
+                if(a==='accept'&&v.offer!==null&&!v.changes&&!v.approved&&v.offer===displayedOffer){
+                    v.approved=true;return;
                 }
                 return false;
             }
@@ -1131,6 +1518,7 @@
                     v.sent=v.sent.filter(k=>k!=='bye');
                     addLine(v,'bye');
                 }
+                v.log.forEach(m=>{if(m.pending)m.pending=false});
                 v.done=true;return;
             }
             if(v.issued)return false;
@@ -1147,8 +1535,15 @@
                 v.step++;return;
             }
             if(v.step===2&&(a==='0'||a==='1')){
-                if(v.offer!==Number(a))resetOffer(v);
-                v.offer=Number(a);v.step=3;v.changes=false;return;
+                if(v.changes&&v.requested==null)return false;
+                const n=Number(a),previous=v.offer??v.previousOffer;
+                if(v.offer!==n){
+                    resetOffer(v);
+                    v.pickupDate=cards[n].workdays?businessDate(new Date(),cards[n].workdays):'';
+                    v.highlightUntil=previous!=null&&previous!==n?Date.now()+3000:0;
+                }
+                v.offer=n;v.requested=null;v.previousOffer=null;
+                v.step=3;v.changes=false;return;
             }
             if(v.offer===null)return false;
             if(a==='doc'&&v.step===3){v.doc=!v.doc;return}
@@ -1172,22 +1567,29 @@
         const i=v.step,k=v.offer,ready=!!v.language;
         const count=v.done?'Завершено':'Шаг '+(i+1)+' из 6';
         const title='<div class="flowTitle"><h2>Сценарий обслуживания</h2><span class="tag" role="status">'+count+'</span></div>';
-        const product='<div class="product"><div class="'+(k===1?'named':'')+'"><h3>'+(k===null?'Дебетовая карта':labels[k][1])+'</h3><p>'+(k===null?'Бесплатный выпуск':timing[k][1]+' · Выпуск 0 ₽')+'</p></div><div class="art"><svg viewBox="0 0 360 226" aria-hidden="true"><defs><linearGradient id="base" x1="0" y1="0" x2="1" y2=".8"><stop stop-color="#00b981"/><stop offset=".4" stop-color="#009367"/><stop offset="1" stop-color="#00493e"/></linearGradient><linearGradient id="band" x1=".9" y1="0" x2=".05" y2=".65"><stop stop-color="#a7ffc5"/><stop offset=".5" stop-color="#0ff7a1" stop-opacity=".58"/><stop offset="1" stop-color="#00976b" stop-opacity="0"/></linearGradient><linearGradient id="chip"><stop stop-color="#cea664"/><stop offset=".35" stop-color="#fff1b9"/><stop offset="1" stop-color="#ffcd80"/></linearGradient><clipPath id="frame"><rect width="360" height="226" rx="19"/></clipPath><path id="wave" d="M-20 185C157 262 161 36 276 5S400 -116 445 -110" fill="none" stroke="#c7ffe1" stroke-width=".9"/></defs><g clip-path="url(#frame)"><rect width="360" height="226" fill="url(#base)"/><path d="M-80 135C222 313 93 22 411 -54L371 20C190 30 128 335 -80 135" fill="url(#band)"/><path d="M-90 148C216 397 220 -117 539 -53L411 100C183 105 130 361 -90 148" fill="url(#band)" opacity=".48"/><g opacity=".38"><use href="#wave" transform="translate(2 3)"/><use href="#wave" transform="translate(4 6)"/><use href="#wave" transform="translate(6 9)"/><use href="#wave" transform="translate(8 12)"/><use href="#wave" transform="translate(10 15)"/><use href="#wave" transform="translate(12 18)"/><use href="#wave" transform="translate(14 21)"/><use href="#wave" transform="translate(16 24)"/><use href="#wave" transform="translate(18 27)"/><use href="#wave" transform="translate(20 30)"/><use href="#wave" transform="translate(22 33)"/><use href="#wave" transform="translate(24 36)"/><use href="#wave" transform="translate(26 39)"/><use href="#wave" transform="translate(28 42)"/><use href="#wave" transform="translate(30 45)"/><use href="#wave" transform="translate(32 48)"/><use href="#wave" transform="translate(34 51)"/><use href="#wave" transform="translate(36 54)"/><use href="#wave" transform="translate(38 57)"/><use href="#wave" transform="translate(40 60)"/><use href="#wave" transform="translate(42 63)"/><use href="#wave" transform="translate(44 66)"/><use href="#wave" transform="translate(46 69)"/><use href="#wave" transform="translate(48 72)"/><use href="#wave" transform="translate(50 75)"/><use href="#wave" transform="translate(52 78)"/><use href="#wave" transform="translate(54 81)"/><use href="#wave" transform="translate(56 84)"/><use href="#wave" transform="translate(58 87)"/><use href="#wave" transform="translate(60 90)"/><use href="#wave" transform="translate(62 93)"/><use href="#wave" transform="translate(64 96)"/><use href="#wave" transform="translate(66 99)"/><use href="#wave" transform="translate(68 102)"/><use href="#wave" transform="translate(70 105)"/><use href="#wave" transform="translate(72 108)"/><use href="#wave" transform="translate(74 111)"/><use href="#wave" transform="translate(76 114)"/><use href="#wave" transform="translate(78 117)"/><use href="#wave" transform="translate(80 120)"/></g><g transform="translate(28 88)"><rect width="54" height="42" rx="8" fill="url(#chip)"/><path d="M12 0L22 12H32L42 0M12 42L22 30H32L42 42M0 12H15V30H0M0 21H15M54 12H39V30H54M54 21H39M22 12L18 21L22 30M32 30L36 21L32 12" fill="none" stroke="#927446" stroke-width="1.2"/></g><g transform="translate(94 108)" stroke="white" stroke-width="2.7" fill="none" stroke-linecap="round"><path d="M0 -6Q4 0 0 6M6 -9Q12 0 6 9M12 -12Q20 0 12 12M18 -15Q28 0 18 15"/></g><rect x="1" y="1" rx="18" width="358" height="224" stroke="#fff" stroke-opacity=".32" stroke-width="2" fill="none"/></g></svg></div></div>';
-        if(v.done)return title+'<div class="conclusion">'+icon('ok')+'<h2>Визит завершён</h2><p>Прощание отправлено клиенту.</p><p class="note">'+(v.issued?labels[k][1]+' · '+timing[k][1]:'Без оформления карты')+'</p></div>'+button('start','Новый визит '+icon('next'),'primary');
+        const product='<div class="product"><div class="'+(k===1?'named':'')+'"><h3>'+(k===null?'Дебетовая карта':labels[k][1])+'</h3><p>'+(k===null?'Выпуск · '+money(cards[0].issue):'Условия карты')+'</p></div><div class="art"><svg viewBox="0 0 360 226" aria-hidden="true"><defs><linearGradient id="base" x1="0" y1="0" x2="1" y2=".8"><stop stop-color="#00b981"/><stop offset=".4" stop-color="#009367"/><stop offset="1" stop-color="#00493e"/></linearGradient><linearGradient id="band" x1=".9" y1="0" x2=".05" y2=".65"><stop stop-color="#a7ffc5"/><stop offset=".5" stop-color="#0ff7a1" stop-opacity=".58"/><stop offset="1" stop-color="#00976b" stop-opacity="0"/></linearGradient><linearGradient id="chip"><stop stop-color="#cea664"/><stop offset=".35" stop-color="#fff1b9"/><stop offset="1" stop-color="#ffcd80"/></linearGradient><clipPath id="frame"><rect width="360" height="226" rx="19"/></clipPath><path id="wave" d="M-20 185C157 262 161 36 276 5S400 -116 445 -110" fill="none" stroke="#c7ffe1" stroke-width=".9"/></defs><g clip-path="url(#frame)"><rect width="360" height="226" fill="url(#base)"/><path d="M-80 135C222 313 93 22 411 -54L371 20C190 30 128 335 -80 135" fill="url(#band)"/><path d="M-90 148C216 397 220 -117 539 -53L411 100C183 105 130 361 -90 148" fill="url(#band)" opacity=".48"/><g opacity=".38"><use href="#wave" transform="translate(2 3)"/><use href="#wave" transform="translate(4 6)"/><use href="#wave" transform="translate(6 9)"/><use href="#wave" transform="translate(8 12)"/><use href="#wave" transform="translate(10 15)"/><use href="#wave" transform="translate(12 18)"/><use href="#wave" transform="translate(14 21)"/><use href="#wave" transform="translate(16 24)"/><use href="#wave" transform="translate(18 27)"/><use href="#wave" transform="translate(20 30)"/><use href="#wave" transform="translate(22 33)"/><use href="#wave" transform="translate(24 36)"/><use href="#wave" transform="translate(26 39)"/><use href="#wave" transform="translate(28 42)"/><use href="#wave" transform="translate(30 45)"/><use href="#wave" transform="translate(32 48)"/><use href="#wave" transform="translate(34 51)"/><use href="#wave" transform="translate(36 54)"/><use href="#wave" transform="translate(38 57)"/><use href="#wave" transform="translate(40 60)"/><use href="#wave" transform="translate(42 63)"/><use href="#wave" transform="translate(44 66)"/><use href="#wave" transform="translate(46 69)"/><use href="#wave" transform="translate(48 72)"/><use href="#wave" transform="translate(50 75)"/><use href="#wave" transform="translate(52 78)"/><use href="#wave" transform="translate(54 81)"/><use href="#wave" transform="translate(56 84)"/><use href="#wave" transform="translate(58 87)"/><use href="#wave" transform="translate(60 90)"/><use href="#wave" transform="translate(62 93)"/><use href="#wave" transform="translate(64 96)"/><use href="#wave" transform="translate(66 99)"/><use href="#wave" transform="translate(68 102)"/><use href="#wave" transform="translate(70 105)"/><use href="#wave" transform="translate(72 108)"/><use href="#wave" transform="translate(74 111)"/><use href="#wave" transform="translate(76 114)"/><use href="#wave" transform="translate(78 117)"/><use href="#wave" transform="translate(80 120)"/></g><g transform="translate(28 88)"><rect width="54" height="42" rx="8" fill="url(#chip)"/><path d="M12 0L22 12H32L42 0M12 42L22 30H32L42 42M0 12H15V30H0M0 21H15M54 12H39V30H54M54 21H39M22 12L18 21L22 30M32 30L36 21L32 12" fill="none" stroke="#927446" stroke-width="1.2"/></g><g transform="translate(94 108)" stroke="white" stroke-width="2.7" fill="none" stroke-linecap="round"><path d="M0 -6Q4 0 0 6M6 -9Q12 0 6 9M12 -12Q20 0 12 12M18 -15Q28 0 18 15"/></g><rect x="1" y="1" rx="18" width="358" height="224" stroke="#fff" stroke-opacity=".32" stroke-width="2" fill="none"/></g></svg></div></div>';
+        if(v.done)return title+'<div class="conclusion">'+icon('ok')+'<h2>Визит завершён</h2><p>Прощание отправлено клиенту.</p><p class="note">'+(v.issued?labels[k][1]+' · '+duration(k):'Без оформления карты')+'</p></div>'+button('start','Новый визит '+icon('next'),'primary');
         const current=sayAt[i],said=v.sent.includes(current);
         const phrase=button('say','<span>'+lines[current][1]+'</span><strong>'+icon(said?'ok':'plane')+'<span>'+(said?'Отправлено':'Отправить')+'</span></strong>','phrase'+(said?' sent':''),said);
         let info='',label='Следующий шаг',act='next',disabled=!ready;
         if(i===0){
-            info=ready?'<p>Поприветствуйте клиента в чате или лично.</p>'+phrase:'<p>Откройте экран клиента и предложите выбрать язык. Затем отправьте приветствие.</p>';
+            info=ready?'<p>Поприветствуйте клиента в чате или лично.</p>'+phrase:'<p>Откройте экран клиента и предложите выбрать язык. Вы увидите вопрос по-русски, а клиент прочитает ваш ответ на своём языке</p>';
         }
         if(i===1){
             info='<p>Уточните, зачем пришёл клиент. Если он уже объяснил цель визита, переходите дальше.</p>'+phrase;
             label='Перейти к выбору карты';
         }
         if(i===2){
-            info='<p>'+(v.changes?'Клиент просит изменить предложение. ':k!==null?'При смене карты потребуется новое согласие. ':'')+'Выберите карту, чтобы показать условия клиенту.</p>';
-            info+=[0,1].map(n=>button(n,card(n)+'<span>'+labels[n][1]+'<small>'+timing[n][1]+' · 0 ₽</small></span>'+icon('next'),'option'+(k===n?' chosen':''))).join('');
-            label='';info+=button('say',icon(said?'ok':'plane')+(said?'Вопрос отправлен':'Уточнить тип карты в чате'),'textbutton',said);
+            const requested=v.changes?v.requested:null;
+            const choosing=v.changes&&requested==null;
+            info=choosing?'<p class="requestNote" role="status">Клиент выбирает карту на своём экране. Дождитесь выбора.</p>':
+                requested!=null?'<p class="requestNote" role="status">Клиент просит другую карту. Выбор клиента — <b>'+labels[requested][1]+'</b>. Нажмите на карту, чтобы показать условия.</p>':
+                '<p>'+(k!==null?'При смене карты потребуется новое согласие. ':'')+'Выберите карту, чтобы показать условия клиенту.</p>';
+            info+=cards.map((c,n)=>button(n,card(n)+'<span>'+labels[n][1]+
+                '<small>'+duration(n)+(c.workdays?' · '+dateText(n):'')+' · '+money(c.issue)+'</small></span>'+
+                icon('next'),'option'+(requested===n||k===n?' chosen':''),choosing)).join('');
+            label='';
+            if(!v.changes)info+=button('say',icon(said?'ok':'plane')+(said?'Вопрос отправлен':'Уточнить тип карты в чате'),'textbutton',said);
         }
         if(i===3){
             info='<p>Сверьте документ без ввода личных данных.</p>'+phrase+'<label><input type="checkbox" data-action="doc" '+(v.doc?'checked':'')+'>Документ проверен</label>';
@@ -1195,7 +1597,7 @@
         }
         if(i===4){
             info='<p class="approval">'+icon(v.approved?'ok':'ready')+(v.approved?'Клиент принял условия':'Ожидаем согласия клиента')+'</p>';
-            info+=v.approved?'<p>Паспорт проверен. Можно завершить оформление.</p>':phrase;
+            info+=v.approved?'<p class="waitingNote">Клиент видит просьбу подождать, пока вы оформляете заявку</p>':phrase;
             label='Завершить оформление';act='complete';disabled=!v.approved||!v.doc;
         }
         if(i===5){
@@ -1210,7 +1612,7 @@
             return '<li class="'+status+'" '+(i===n?'aria-current="step"':'')+'>'+(changeable?button('jump-'+n,heading,'stepTitle'):'<div class="stepTitle">'+heading+'</div>')+(n===i?'<div class="stepInfo">'+info+'</div>':'')+'</li>';
         }).join('');
         const back=i&&!v.issued?'<button type="button" data-action="back" title="Вернуться назад" aria-label="Назад">'+icon('prev')+(i===2?' Назад':'')+'</button>':'';
-        return title+product+'<ol class="timeline">'+list+'</ol><div class="flowNav">'+back+(label?button(act,label+icon(act==='goodbye'?'plane':act==='complete'?'ok':'next'),'primary',disabled):'')+'</div>';
+        return title+product+(k!==null?offerDetails(v):'')+'<ol class="timeline">'+list+'</ol><div class="flowNav">'+back+(label?button(act,label+icon(act==='goodbye'?'plane':act==='complete'?'ok':'next'),'primary',disabled):'')+'</div>';
     }
     function side(v){
         if(!client)return employeePane(v);
@@ -1218,29 +1620,37 @@
         const title=local('issued');
         const practice='<small>'+local('demo')+'</small>';
         const questions=local('questions');
-        if(v.done)return '<div class="conclusion">'+icon('ok')+'<h2>'+local('thanks')+'</h2><p>'+local('wish')+'</p>'+(v.issued?'<div class="ok">'+title+'<br>'+labels[k][0]+' · '+timing[k][0]+'</div>'+practice:'<small>'+local('ended')+'</small>')+'</div>';
+        if(v.done)return '<div class="conclusion">'+icon('ok')+'<h2>'+local('thanks')+'</h2><p>'+local('wish')+'</p>'+(v.issued?'<div class="ok">'+title+'<br>'+labels[k][0]+' · '+duration(k)+(v.pickupDate?' · '+dateText(k,v.pickupDate):'')+'</div>'+practice:'<small>'+local('ended')+'</small>')+'</div>';
         if(v.step===5&&!v.issued)return '<h2>'+questions+'</h2><p>'+local('canSend')+'</p>';
         if(k===null){
-            const help=v.changes?local('received'):local('howTo');
+            if(v.changes)return v.requested==null?clientChoices():requestSent(v);
+            const help=local('howTo');
             return '<h2>'+local('help')+'</h2><p>'+help+'</p><div class="ok">'+local('example')+'</div><p class="note">'+local('offerHelp')+'</p>';
         }
-        const html='<h2>'+(v.issued?title:local('offer'))+'</h2>'+card(k,true)+'<div class="terms"><div>'+local('fee')+'<b>0 ₽</b></div><div>'+local('ready')+'<b>'+timing[k][0]+'</b></div><div>'+local('doc')+'<b>'+local('passport')+'</b></div></div>';
+        const html=clientOffer(v);
         if(v.issued)return html+'<p>'+questions+' '+local('continue')+'</p>'+practice;
-        return html+(v.approved?'<div class="ok">'+local('wait')+'</div>':button('accept',local('agree'),'primary'))+button('change',local('change'));
+        return html+(v.approved?'<div class="ok" role="status">'+local('wait')+'</div>':button('accept',local('agree'),'primary'));
     }
     function languageScreen(){
         const arrow='<svg width="24" height="24" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>';
         const globe='<svg aria-hidden="true" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.25" ry="9.5"/><path d="M2.5 12h19M4.1 6.6Q12 9.4 19.9 6.6M4.1 17.4Q12 14.6 19.9 17.4"/></svg>';
-        return '<div class="pickTitle"><span class="globe">'+globe+'</span><h1><span lang="ru">Выберите язык</span><span lang="en">Choose your language</span></h1></div><div class="choices">'+
-            Object.entries(locale).map(([key,item])=>button(item.action,
-              '<span lang="'+key+'">'+item.label+'</span><span class="native" lang="ru">'+item.name+'</span>'+arrow,'lang')).join('')+'</div>';
+        return '<div class="pickTitle"><span class="globe">'+globe+'</span><h1><span lang="ru">Выберите язык</span><span lang="en">Choose your language</span></h1></div>'+
+            '<p class="introText" lang="ru">Поговорите с сотрудником банка на своём языке. Задайте вопрос голосом или напишите. Сотрудник увидит перевод и ответит вам</p>'+
+            '<div class="choices">'+Object.entries(locale).map(([key,item])=>
+              '<button type="button" class="lang" data-action="'+item.action+'" lang="'+key+'" aria-label="'+item.label+'" aria-describedby="intro-'+key+'">'+
+              '<span class="languageName">'+item.label+'<small lang="ru">'+item.name+'</small></span>'+
+              '<span id="intro-'+key+'" class="introText">'+copy[key].intro+'</span>'+arrow+'</button>').join('')+'</div>';
     }
+    let displayedOffer=null;
     function render(){
         const v=read(),ready=!!v?.language,done=!!v?.done;
+        watchTranslations(v);
         if(client&&(!v||done)&&active)stopVoice();
         if(v)applyLanguage(v.language);else if(!known)applyLanguage('');
         el('launch').hidden=client;
         if(!client){
+            const launchText=done?'Начать новый визит':v?.opened||ready?'Вернуться к диалогу':'Открыть экран клиента';
+            el('launchLabel').textContent=launchText;openLink.title=launchText;
             // Never offer a completed consultation's URL for a new visitor.
             if(!v||done){hideLinkHelp();pendingVisit??=crypto.randomUUID()}
             else pendingVisit=null;
@@ -1262,10 +1672,12 @@
                 languageScreen();
             return;
         }
-        const next=JSON.stringify([v.language,v.offer,v.approved,v.doc,v.done,v.changes,v.step,v.issued,v.sent]);
+        const next=JSON.stringify([v.language,v.offer,v.approved,v.doc,v.done,v.changes,v.requested,v.pickupDate,v.highlightUntil,v.step,v.issued,v.sent]);
         if(revision!==next){
+            displayedOffer=v.offer;
             el('side').innerHTML=side(v);revision=next;
-            el('grid').classList.toggle('hasOffer',v.offer!==null||done);
+            syncHighlight(v);
+            el('grid').classList.toggle('hasOffer',v.offer!==null||v.changes||done);
             el('badge').textContent=done?role(local('finished'),'Завершено'):ready?lang.toUpperCase()+' ⇄ RU':'5 языков';
             el('entry').disabled=el('sendbutton').disabled=el('samples').disabled=!ready||done;
             el('voice').hidden=!client||done;
@@ -1277,26 +1689,29 @@
             const log=el('log');
             const bottom=log.scrollHeight-log.scrollTop-log.clientHeight<65||!shownLog||shownLog==='[true,[]]';
             shownLog=current;
-            log.innerHTML=v.log.map(m=>{
-                const own=m.from===(client?'c':'e');
-                const waiting=m.pending?role(local('translating'),'Переводим…'):role(local('noTranslation'),'Перевод недоступен');
-                const text=own?m.text:(m.translation||waiting);
-                const second=own?(m.pending||!m.translation?waiting:''):m.text;
-                return '<div class="msg '+(own?'mine':'')+'"><b>'+(own?role(local('you'),'Вы'):role(local('staff'),'Клиент'))+'</b>'+escapeText(text)+(second?'<small>'+escapeText(second)+'</small>':'')+'</div>';
-            }).join('')||'<div class="empty"><span class="artwork"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 180" fill="none"><defs><linearGradient id="a" x1=".12" x2=".82" y2="1"><stop stop-color="#5AEBBD"/><stop offset=".42" stop-color="#0cc58f"/><stop offset="1" stop-color="#009475"/></linearGradient><linearGradient id="b" x1=".1" x2=".8" y2="1"><stop stop-color="#fff"/><stop offset=".5" stop-color="#e1fff4"/><stop offset="1" stop-color="#a8edd5"/></linearGradient><linearGradient id="r" x1=".1" x2=".6" y2="1"><stop stop-color="#fff" stop-opacity=".85"/><stop offset=".56" stop-color="#fff" stop-opacity=".13"/><stop offset="1" stop-color="#069f78" stop-opacity=".32"/></linearGradient><filter id="blur" x="-80%" y="-180%" width="260%" height="460%"><feGaussianBlur stdDeviation="6"/></filter><filter id="shadow" x="-50%" y="-50%" width="200%" height="220%"><feDropShadow dx="1" dy="9" stdDeviation="7" flood-color="#00855d" flood-opacity=".17"/></filter><path id="bubble" d="M0 34Q0 0 34 0H87Q121 0 121 34V61Q121 95 87 95H52L28 111Q22 115 22 107V94Q0 90 0 61Z"/><path id="star" d="M0 -14Q2 -2 13 0Q2 2 0 14Q-2 2 -13 0Q-2 -2 0 -14"/></defs><ellipse cx="149" cy="159" rx="88" ry="5" filter="url(#blur)" fill="#0db185" opacity=".16"/><g stroke="#c7f2df" stroke-width="1.2"><path d="M28 119Q92 185 235 86T154 24" stroke-dasharray="4 5"/><path d="M43 88q-6 -49 83 -61" stroke-dasharray="3 6"/></g><g filter="url(#shadow)"><g transform="translate(51 33) rotate(-10)"><use href="#bubble" y="4" fill="#048966"/><use href="#bubble" fill="url(#a)" stroke="url(#r)" stroke-width="2"/><path d="M39 71L55 25H67L84 71H73L69 60H52L49 71ZM55 51H66L61 34Z" fill="#fff" fill-rule="evenodd"/></g><g transform="translate(146 40) rotate(10) scale(.89)"><g transform="translate(121 0) scale(-1 1)"><use href="#bubble" y="4" fill="#83daba"/><use href="#bubble" fill="url(#b)" stroke="url(#r)" stroke-width="2"/></g><path d="M80 73H69V55H62L51 73H38L51 53C34 47 37 20 60 20H80ZM69 46V30H60C48 30 48 46 60 46Z" fill="#009e75" fill-rule="evenodd"/></g></g><use href="#star" x="31" y="73" fill="#60DEB1"/><use href="#star" x="237" y="27" fill="#00B887"/><use href="#star" transform="translate(266 117) scale(.67)" fill="#85E9C5"/><use href="#star" transform="translate(113 144) scale(.54)" fill="#2bca9e"/><circle cx="48" cy="125" r="3" fill="#64dcbb"/><circle cx="205" cy="22" r="2.7" fill="#98ebcf"/></svg></span><h3>'+role(local('begin'),ready?'Начните разговор':'Ожидаем клиента')+'</h3><p class="note">'+role(local('prompt'),ready?'Выберите реплику в сценарии или напишите клиенту своё сообщение.':'После выбора языка здесь появятся сообщения клиента и их перевод на русский язык.')+'</p></div>';
+            log.innerHTML=v.log.map(messageMarkup).join('')||'<div class="empty"><span class="artwork"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 180" fill="none"><defs><linearGradient id="a" x1=".12" x2=".82" y2="1"><stop stop-color="#5AEBBD"/><stop offset=".42" stop-color="#0cc58f"/><stop offset="1" stop-color="#009475"/></linearGradient><linearGradient id="b" x1=".1" x2=".8" y2="1"><stop stop-color="#fff"/><stop offset=".5" stop-color="#e1fff4"/><stop offset="1" stop-color="#a8edd5"/></linearGradient><linearGradient id="r" x1=".1" x2=".6" y2="1"><stop stop-color="#fff" stop-opacity=".85"/><stop offset=".56" stop-color="#fff" stop-opacity=".13"/><stop offset="1" stop-color="#069f78" stop-opacity=".32"/></linearGradient><filter id="blur" x="-80%" y="-180%" width="260%" height="460%"><feGaussianBlur stdDeviation="6"/></filter><filter id="shadow" x="-50%" y="-50%" width="200%" height="220%"><feDropShadow dx="1" dy="9" stdDeviation="7" flood-color="#00855d" flood-opacity=".17"/></filter><path id="bubble" d="M0 34Q0 0 34 0H87Q121 0 121 34V61Q121 95 87 95H52L28 111Q22 115 22 107V94Q0 90 0 61Z"/><path id="star" d="M0 -14Q2 -2 13 0Q2 2 0 14Q-2 2 -13 0Q-2 -2 0 -14"/></defs><ellipse cx="149" cy="159" rx="88" ry="5" filter="url(#blur)" fill="#0db185" opacity=".16"/><g stroke="#c7f2df" stroke-width="1.2"><path d="M28 119Q92 185 235 86T154 24" stroke-dasharray="4 5"/><path d="M43 88q-6 -49 83 -61" stroke-dasharray="3 6"/></g><g filter="url(#shadow)"><g transform="translate(51 33) rotate(-10)"><use href="#bubble" y="4" fill="#048966"/><use href="#bubble" fill="url(#a)" stroke="url(#r)" stroke-width="2"/><path d="M39 71L55 25H67L84 71H73L69 60H52L49 71ZM55 51H66L61 34Z" fill="#fff" fill-rule="evenodd"/></g><g transform="translate(146 40) rotate(10) scale(.89)"><g transform="translate(121 0) scale(-1 1)"><use href="#bubble" y="4" fill="#83daba"/><use href="#bubble" fill="url(#b)" stroke="url(#r)" stroke-width="2"/></g><path d="M80 73H69V55H62L51 73H38L51 53C34 47 37 20 60 20H80ZM69 46V30H60C48 30 48 46 60 46Z" fill="#009e75" fill-rule="evenodd"/></g></g><use href="#star" x="31" y="73" fill="#60DEB1"/><use href="#star" x="237" y="27" fill="#00B887"/><use href="#star" transform="translate(266 117) scale(.67)" fill="#85E9C5"/><use href="#star" transform="translate(113 144) scale(.54)" fill="#2bca9e"/><circle cx="48" cy="125" r="3" fill="#64dcbb"/><circle cx="205" cy="22" r="2.7" fill="#98ebcf"/></svg></span><h3>'+role(local('begin'),ready?'Начните разговор':'Ожидаем клиента')+'</h3><p class="note">'+role(local('prompt'),ready?'Выберите реплику в сценарии или напишите клиенту своё сообщение.':'После выбора языка здесь появятся сообщения клиента и их перевод на русский язык.')+'</p></div>';
+            if(client)syncMic();
             if(bottom||done)log.scrollTop=log.scrollHeight;
         }
     }
     let active=false,stream=null,recognizer=null,retryTimer,turn=0,failures=0;
     const micIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3"/></svg>';
+    function syncMic(){
+        const listening=!!(active&&stream);
+        el('micBadge').hidden=!listening;
+        document.body.classList.toggle('listening',listening);
+        const note=el('log').querySelector('.stillListening');
+        if(note)note.hidden=!(listening&&lastSpeechKey);
+    }
     function micStatus(msg){
+        syncMic();
         el('mic').setAttribute('aria-pressed',String(active));
         el('mic').className=active?'on':'primary';
         el('mic').innerHTML=micIcon+(active?local('micOff'):local('micOn'));
         el('micnote').textContent=msg||(active?local('micActive'):local('micIdle'));
     }
     function stopVoice(msg='',finish=false){
-        active=false;turn++;clearTimeout(retryTimer);
+        active=false;turn++;lastSpeechKey='';clearTimeout(retryTimer);
         const rec=recognizer;recognizer=null;
         if(rec){
             rec.onend=rec.onerror=null;
@@ -1315,7 +1730,7 @@
         try{
             const audio=await navigator.mediaDevices.getUserMedia({audio:true});
             if(!active||n!==turn){audio.getTracks().forEach(t=>t.stop());return}
-            stream=audio;
+            stream=audio;micStatus();
             audio.getAudioTracks()[0].onended=()=>{if(n===turn)stopVoice(local('disconnected'))};
         }catch{if(n===turn)stopVoice(local('denied'));return}
         function listen(){
@@ -1334,7 +1749,7 @@
                     failures=0;let interim='';
                     for(let j=e.resultIndex;j<e.results.length;j++){
                         const r=e.results[j],t=r[0].transcript.trim();
-                        if(r.isFinal){if(t)send(t)}else interim+=t+' ';
+                        if(r.isFinal){if(t)send(t,true)}else interim+=t+' ';
                     }
                     if(n===turn)draft(interim.trim());
                 };
@@ -1368,7 +1783,11 @@
         el('entry').setAttribute('aria-label',el('entry').placeholder);
         el('entry').lang=client?(lang||'ru'):'ru';
         el('sendbutton').innerHTML=role(local('send'),'Отправить')+icon('plane');
-        presets=client?examples:[...replies,lines.passport,lines.confirm,lines.more,lines.bye];
+        presets=client?examples:[...replies,lines.passport,lines.confirm,lines.more,lines.bye,locale[code||'uz'].pack.transfer];
+        if(client){
+            el('micBadge').innerHTML=micIcon+'<span>'+escapeText(local('micBadge'))+'</span>';
+            el('typeInstead').textContent=local('typeInstead');
+        }
         el('samples').setAttribute('aria-label',role(local('samples'),'Готовые фразы'));
         el('samples').innerHTML='<option value="">'+role(local('menu'),'Готовые фразы · выберите для отправки')+'</option>'+presets.map((p,i)=>'<option value="'+i+'">'+escapeText(role(...p))+'</option>').join('');
         if(client)micStatus();
@@ -1400,6 +1819,9 @@
     window.addEventListener('storage',e=>{if(e.key===prefix+id||e.key===null)render()});
     window.addEventListener('pagehide',()=>{if(client)stopVoice()});
     window.addEventListener('pageshow',()=>{render();signalReady()});
+    document.addEventListener('visibilitychange',()=>{
+        if(!document.hidden){render();const state=read();if(state)syncHighlight(state)}
+    });
     if(client){bind();render();signalReady()}else if(!read()||read().done){start()}else{bind();render()}
 </script>
 </body>
